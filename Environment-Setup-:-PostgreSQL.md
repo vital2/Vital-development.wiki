@@ -23,5 +23,5 @@ On installation postgreSQL creates an account called "postgres" on the server. W
 
 **To check if this configuration worked**     
 Use Navicat to remote access the database.
-[Navicat setup](https://github.com/richiedjohnson/vital2.0/blob/master/blog-resources/NAVICAT.pdf)         
+[Navicat setup](https://github.com/vital2/virtual_lab/blob/master/vital_site/blog-resources/NAVICAT.pdf)         
 Note - To get navicat licence details, talk to the Prof Tom     
