@@ -17,7 +17,7 @@ On installation postgreSQL creates an account called "postgres" on the server. W
 2. Then type in `\password postgres` to set a new password for postgres database account. It is advised **not** to create password for the corresponding unix account to allow login. To exit psql after this - type /q
 
 3. Change /etc/postgresql/<version>/main/pg_hba.conf similar to below    
-<img src="https://github.com/richiedjohnson/vital2.0/blob/master/blog-resources/postgres-setup.png" width=350px height=250px />       
+<img src="https://github.com/vital2/virtual_lab/blob/master/vital_site/blog-resources/postgres-setup.png" width=350px height=250px />       
 
 4. Also change `listen_addresses = '*'` in /etc/postgresql/<version>/main/postgresql.conf
 
