@@ -121,7 +121,8 @@ If the user has forgotten his/her password, they can use the Can't access accoun
 
 ***
 
-***What should you do in case of error ?***
+***What should you do in case of error ?***  
+
 For queries regarding to assignments and class work, please contact concerned TAs only. 
 
 For errors on the vital platform, contact vital admins. It would be easier for to find cause of issue if you give us the steps you did to receive the error, screenshot of the error and the time at which the error happened.
