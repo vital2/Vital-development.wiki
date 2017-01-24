@@ -56,4 +56,51 @@ A course registration code will be provided to the student by the instructor. Th
 
 <img src="https://github.com/vital2/virtual_lab/blob/master/vital_site/blog-resources/course_added.png" width="600">
 
-After the course is successfully added, it appears on the Registered Courses Section. Once the course is complete, students can choose to de-register from the course to keep their profile clutter free. However, it should be noted that de-registering from the course deletes all user data from the VMs and **cannot be recovered**. The VMs and the private cloud created for the user will also be removed from the system. Registering back to the course will give you a new private cloud and virtual machines. Registration to courses is also restricted by number of students as advised by the instructor - In the case where you cannot register to the course dues to capacity errors, contact your instructor and Vital admins.
+After the course is successfully added, it appears on the Registered Courses Section. Once the course is complete, students can choose to de-register from the course to keep their profile clutter free. However, it should be noted that de-registering from the course deletes all user data from the VMs and **cannot be recovered**. The VMs and the private cloud created for the user will also be removed from the system. Registering back to the course will give you a new private cloud and virtual machines. Registration to courses is also restricted by number of students as advised by the instructor - In the case where you cannot register to the course dues to capacity errors, contact your instructor and Vital admins. 
+
+More courses can also be added by following the same above step.
+
+***
+
+***Accessing Course VMs***
+
+<img src="https://github.com/vital2/virtual_lab/blob/master/vital_site/blog-resources/course_landing.png" width="600">
+
+On clicking the required course from the Registered Courses section, the user can see all VMs allocated for that particular course. The VMs are listed with names specified by the course author. The green line below the VM indicates that the VM is started. Where as the red line indicates that the VM is stopped. Use **course manual** provided by the instructor to access and use these VMs.
+
+***
+
+***Starting a VM***
+
+<img src="https://github.com/vital2/virtual_lab/blob/master/vital_site/blog-resources/vm1.png" width="600">
+
+On hovering above the listed VMs, the user will get options to start/stop, view console and rebase each VM.
+Clicking on the green power on button will start the VM and required networks.
+
+***
+
+***Stopping a VM***
+
+<img src="https://github.com/vital2/virtual_lab/blob/master/vital_site/blog-resources/vm2.png" width="600">
+
+Clicking on the red power off button will stop the VM and required networks.
+
+
+***
+
+***Viewing a VM***
+
+<img src="https://github.com/vital2/virtual_lab/blob/master/vital_site/blog-resources/vm2.png" width="600">
+
+Clicking on the black console button will give you access to the VM.
+
+<img src="https://github.com/vital2/virtual_lab/blob/master/vital_site/blog-resources/vm_console.png" width="600">
+
+***
+
+***Rebasing a VM***
+
+<img src="https://github.com/vital2/virtual_lab/blob/master/vital_site/blog-resources/vm2.png" width="600">
+
+Clicking on the blue rebase button will rebase the selected VM to its initial state. However, note that all the data stored in that particular VM will be lost and **cannot be recovered**.
+ 
