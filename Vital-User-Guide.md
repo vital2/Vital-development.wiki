@@ -1,5 +1,3 @@
-# Vital User Guide
-
 ___Vital platform___ provides students a private cloud of virtual machines to have a hands-on experience of topics covered in class. Vital will act as a single hands-on platform for multiple courses. Vital can be accessed at [http://vital.poly.edu/vital](http://vital.poly.edu/vital)
 
 _Courses currently supported_  
@@ -32,7 +30,7 @@ Registering with Vital is a one time process. Once registered, students can use 
 
 <img src="https://github.com/vital2/virtual_lab/blob/master/vital_site/blog-resources/activation.png" width="600">
 
-The activation code sent to the email address needs to be submitted here to complete activation of the user. Once the user is activated, they can start enrolling for courses on the system. On successful activation, the system generates an sftp account and sends a "welcome" email with other details like SFTP.
+The activation code sent to the email address needs to be submitted here to complete activation of the user. Once the user is activated, he/she can start enrolling for courses on the system. On successful activation, the system generates an sftp account and sends a "welcome" email with other details like SFTP.
 
 ***
 
@@ -56,7 +54,7 @@ A course registration code will be provided to the student by the instructor. Th
 
 <img src="https://github.com/vital2/virtual_lab/blob/master/vital_site/blog-resources/course_added.png" width="600">
 
-After the course is successfully added, it appears on the Registered Courses Section. Once the course is complete, students can choose to de-register from the course to keep their profile clutter free. However, it should be noted that de-registering from the course deletes all user data from the VMs and **cannot be recovered**. The VMs and the private cloud created for the user will also be removed from the system. Registering back to the course will give you a new private cloud and virtual machines. Registration to courses is also restricted by number of students as advised by the instructor - In the case where you cannot register to the course dues to capacity errors, contact your instructor and Vital admins. 
+After the course is successfully added, it appears on the Registered Courses Section. Once the course is complete, students can choose to de-register from the course to keep their profile clutter free. However, it should be noted that de-registering from the course deletes all user data from the VMs and **cannot be recovered**. The VMs and the private cloud created for the user will also be removed from the system. Registering back to the course will give you a new private cloud and new virtual machines. Registration to courses is also restricted by number of students as advised by the instructor - In the case where you cannot register to the course dues to capacity errors, contact your instructor and Vital admins. 
 
 More courses can also be added by following the same above step.
 
@@ -83,7 +81,7 @@ Clicking on the green power on button will start the VM and required networks.
 
 <img src="https://github.com/vital2/virtual_lab/blob/master/vital_site/blog-resources/vm2.png" width="600">
 
-Clicking on the red power off button will stop the VM and required networks.
+Clicking on the red power off button will stop the VM and connected networks.
 
 
 ***
@@ -103,4 +101,29 @@ Clicking on the black console button will give you access to the VM.
 <img src="https://github.com/vital2/virtual_lab/blob/master/vital_site/blog-resources/vm2.png" width="600">
 
 Clicking on the blue rebase button will rebase the selected VM to its initial state. However, note that all the data stored in that particular VM will be lost and **cannot be recovered**.
+
+***
+
+***Reset passowrd***
+
+<img src="https://github.com/vital2/virtual_lab/blob/master/vital_site/blog-resources/reset_pass1.png" width="600">
+
+Once user is logged in, he can change his/her own password by clicking the Reset Password on the top menu. The password reset will happen not just with the vital system, but also with SFTP account making it easier to remember just one password.
+
+***
+
+***Can't access account?***
+
+<img src="https://github.com/vital2/virtual_lab/blob/master/vital_site/blog-resources/reset_pass2.png" width="600">
+
+If the user has forgotten his/her password, they can use the Can't access account? link on the home page to reset the password. The system will send a unique activation code/link to the email address registered to reset the forgotten password. Similar to resetting password, password is updated both on vital and sftp accounts.
+
+
+***
+
+***What should you do in case of error ?***
+For queries regarding to assignments and class work, please contact concerned TAs only. 
+
+For errors on the vital platform, contact vital admins. It would be easier for to find cause of issue if you give us the steps you did to receive the error, screenshot of the error and the time at which the error happened.
+
  
