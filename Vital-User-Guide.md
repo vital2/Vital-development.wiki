@@ -2,9 +2,8 @@ The ___Vital platform___ provides students a private cloud of virtual machines t
 
 _Courses currently supported_  
 _1. Network Security (CS GY6823)_  
-_2. Programming Languages_  
-
-
+_2. Programming Languages (CS GY3733)_  
+_3. Penetration Testing and Vulnerability Analysis (CS GY6573)_  
 ***
 
 ***Vital Home Page***  
