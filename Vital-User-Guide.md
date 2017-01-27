@@ -103,11 +103,11 @@ Clicking on the blue rebase button will rebase the selected VM to its initial st
 
 ***
 
-***Reset passowrd***
+***Reset password***
 
 <img src="https://github.com/vital2/virtual_lab/blob/master/vital_site/blog-resources/reset_pass1.png" width="600">
 
-Once user is logged in, he can change his/her own password by clicking the Reset Password on the top menu. The password reset will happen not just with the vital system, but also with SFTP account making it easier to remember just one password.
+Once user is logged in, he can change his/her own password by clicking the Reset Password on the top menu. The password reset will happen not just with the vital system, but also with SFTP account making it easier to remember just one password. 
 
 ***
 
@@ -117,6 +117,14 @@ Once user is logged in, he can change his/her own password by clicking the Reset
 
 If the user has forgotten his/her password, they can use the Can't access account? link on the home page to reset the password. The system will send a unique activation code/link to the email address registered to reset the forgotten password. Similar to resetting password, password is updated both on vital and sftp accounts.
 
+***
+
+***Accessing SFTP***  
+
+On successful activation of account on vital, the user will receive a welcome mail with sftp details specified. __As mentioned earlier, the sftp password will be same as the vital account password.__
+
+Format `sftp sftp_user_account@sftp_server_host`   
+Example `sftp rdj259@128.238.66.35`  # check your mail for this detail
 
 ***
 
