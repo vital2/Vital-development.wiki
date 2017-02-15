@@ -14,6 +14,8 @@ Each student is assigned a VM with a dedicated network segment. This configurati
 Username : student  
 Password : student 
 
+NFS drive mounted(read-only) : /nfs/impact
+
 ***
 
 ***Basic Exercises***  
