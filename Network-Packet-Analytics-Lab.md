@@ -10,7 +10,7 @@ Each student is assigned a VM with a dedicated network segment. This configurati
 
 ***Virtual Machine***
 
-1. Ubuntu – Vanila Ubuntu 16.0.4.1 machine with admin and internet access. 16G RAM, 4 VCPUS, 25 HDD
+1. Ubuntu – Vanila Ubuntu 16.0.4.1 machine with admin and internet access. 16G RAM, 4 VCPUS, 25 HDD   
 Username : student  
 Password : student 
 
