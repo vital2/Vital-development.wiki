@@ -132,6 +132,6 @@ Example `sftp rdj259@128.238.66.35`  # check your mail for this detail
 
 For queries regarding to assignments and class work, please contact concerned TAs only. 
 
-For errors on the vital platform, please raise a bug on [Bugzilla](https://bugzilla.poly.edu). It would be easier for us to find cause of issue if you give us the steps you performed to receive the error, screenshot of the error and the time at which the error had happened.
+For errors on the vital platform, please raise a bug on [NYU Bugzilla](https://bugzilla.poly.edu). It would be easier for us to find cause of issue if you give us the steps you performed to receive the error, screenshot of the error and the time at which the error had happened.
 
  
