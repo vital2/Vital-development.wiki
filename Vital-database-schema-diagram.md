@@ -1,1 +1,1 @@
-(https://github.com/vital2/virtual_lab/blob/master/vital_site/blog-resources/schema.pdf)
+[Test|[https://github.com/vital2/virtual_lab/blob/master/vital_site/blog-resources/schema.pdf]]
