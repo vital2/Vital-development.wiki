@@ -11,4 +11,4 @@
 
 ***
 
-* [Developer Guide](https://github.com/vital2/virtual_lab/wiki/Vital-User-Guide)  
+* [Developer Guide](https://github.com/vital2/virtual_lab/wiki/Developer-Guide)  
