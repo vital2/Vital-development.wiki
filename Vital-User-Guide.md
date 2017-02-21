@@ -1,5 +1,7 @@
 The ___Vital platform___ provides students a private cloud of virtual machines to have a hands-on experience of topics covered in class. Vital will act as a single hands-on platform for multiple courses. Vital can be accessed at [http://vital.poly.edu/vital](http://vital.poly.edu/vital)
 
+<div style='color:#FFFFFF'> Remember to always shutdown your VMs and logoff from Vital after you are done with the assignment/task. Do not leave the VMs running</div><br/>
+
 _Courses currently supported_  
 _1. Network Security (CS GY6823)_  
 _2. Programming Languages (CS GY3733)_  
