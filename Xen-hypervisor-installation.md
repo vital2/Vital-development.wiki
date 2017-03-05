@@ -12,9 +12,18 @@ After reboot, the Xen-hypervisor should be successfully installed. You can use
 
 `sudo xl list`
 
-to ensure that domU is running on Xen.
+to ensure that dom0 is running on Xen.
 
-**2.Installing Bridge-utils**
+**2.Installing bridge-utils**
+
+After installing the Xen-hypervisor, the bridge-utils package needs to be installed.
+
+`sudo apt-get install bridge-utils`
+
+once the installation is complete, we need to configure te network interfaces. In order to do this, we need to navigate to `/etc/network/interfaces` and update the file with the following changes
+
+
+
 
  
 
