@@ -61,7 +61,10 @@ To install pip, use
 Now we can use pip to install virtualenv and the virtualenv wrapper
 
 `pip install virtualenv
+
 pip install virtualenvwrapper`
+
+
 
 
 
