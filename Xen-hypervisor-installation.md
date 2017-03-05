@@ -14,7 +14,9 @@ After reboot, the Xen-hypervisor should be successfully installed. You can use
 
 to ensure that domU is running on Xen.
 
+**2.Installing Bridge-utils**
 
+ 
 
 
 
