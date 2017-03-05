@@ -28,7 +28,16 @@ Next, we need to navigate to `/etc/default/grub` and update the file
 
 **4. Updating hosts**
 
-**5. Installing Gluster FS client**
+**5. Installing GlusterFS client**
+
+First, install the GlusterFS client application by typing in
+
+`sudo apt-get install glusterfs-client`
+
+After the installation is complete, we need to create a mount point where we will mount the remote storage volume on the client computer. This is done by creating a new directory inside the existing `/mnt` directory. 
+
+`sudo mkdir /mnt/vlab-datastore`
+
 
 
 
