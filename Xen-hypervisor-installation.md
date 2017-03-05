@@ -22,6 +22,15 @@ After installing the Xen-hypervisor, the bridge-utils package needs to be instal
 
 once the installation is complete, we need to configure te network interfaces. In order to do this, we need to navigate to `/etc/network/interfaces` and update the file with the following changes
 
+**3. Updating grub2**
+
+Next, we need to navigate to `/etc/default/grub` and update the file
+
+**4. Updating hosts**
+
+**5. Installing Gluster FS client**
+
+
 
 
 
