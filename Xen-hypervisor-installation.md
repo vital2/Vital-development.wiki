@@ -8,5 +8,13 @@ After the package is successfully downloaded, a server reboot needs to be perfor
 
 `sudo reboot`
 
+After reboot, the Xen-hypervisor should be successfully installed. You can use 
+
+`sudo xl list`
+
+to ensure that domU is running on Xen.
+
+
+
 
 
