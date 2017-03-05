@@ -1,2 +1,2 @@
-** 1. Installing the Xen package**
+** 1. Installing the Xen package
 
