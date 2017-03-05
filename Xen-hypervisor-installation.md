@@ -44,6 +44,21 @@ Now we can mount the GlusterFS remote storage in this directory by typing in
 
 To check whether glusterFS is mounted in the correct location, we can use the **_df_** command.
 
+Additionally, we can also login to one of the Gluster machines(say 128.238.66.30) and probe the other one by typing in
+
+`sudo gluster peer probe 128.238.66.40` 
+
+**6. Installing Python packages**
+
+Before proceeding further, check which version of Python is installed on the client machine. Vital is built using Python 2.7. so for any older versions, we need to update Python. This can be done by 
+
+Once the correct version Python is installed on the client machine we can proceed by installing **_pip_**, the package installer in Python, and **_virtualenv_**.
+
+To install pip, use
+
+`sudo easy_install pip`
+
+
 
 
 
