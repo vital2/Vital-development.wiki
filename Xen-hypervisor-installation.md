@@ -34,7 +34,7 @@ First, install the GlusterFS client application by typing in
 
 `sudo apt-get install glusterfs-client`
 
-After the installation is complete, we need to create a mount point where we will mount the remote storage volume on the client computer. This is done by creating a new directory called *_vlab-datastore_* inside the existing `/mnt` directory. 
+After the installation is complete, we need to create a mount point where we will mount the remote storage volume on the client computer. This is done by creating a new directory called **_vlab-datastore_** inside the existing `/mnt` directory. 
 
 `sudo mkdir /mnt/vlab-datastore`
 
@@ -42,7 +42,7 @@ Now we can mount the GlusterFS remote storage in this directory by typing in
 
 `sudo mount -t glusterfs 128.238.66.30:volume1 /mnt/vlab-datastore`
 
-To check whether glusterFS is mounted in the correct location, we can use the *_df_* command.
+To check whether glusterFS is mounted in the correct location, we can use the **_df_** command.
 
 
 
