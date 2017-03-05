@@ -52,11 +52,20 @@ Additionally, we can also login to one of the Gluster machines(say 128.238.66.30
 
 Before proceeding further, check which version of Python is installed on the client machine. Vital is built using Python 2.7. so for any older versions, we need to update Python. This can be done by 
 
-Once the correct version Python is installed on the client machine we can proceed by installing **_pip_**, the package installer in Python, and **_virtualenv_**.
+Once the correct version Python is installed on the client machine we can proceed by installing **_pip_**, the package installer for Python, and **_virtualenv_**.
 
 To install pip, use
 
 `sudo easy_install pip`
+
+Now we can use pip to install virtualenv and the virtualenv wrapper
+
+`pip install virtualenv
+pip install virtualenvwrapper`
+
+
+
+
 
 
 
