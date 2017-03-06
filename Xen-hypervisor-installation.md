@@ -92,6 +92,12 @@ This command will create a virtual environment called **_vital_** inside the **_
 
 `workon vital`
 
+Next, type in 
+
+`pip install psycopg2==2.6.1`
+
+This command installs a Python package called **_psycopg_** which is a PostgresSQL database adapter. 
+
 We can use the command `deactivate` to exit from this virtual environment. 
 
 To know about additional functionalities inside the virtual environment, click [Here](http://docs.python-guide.org/en/latest/dev/virtualenvs/)
@@ -106,7 +112,13 @@ and then clone the git repository for Xen-api by
 
 `git clone https://github.com/vital2/xen-api`
 
-A Xen-api folder is created in the 
+A Xen-api directory is created in the 
+
+Inside this directory is another directory named **_scripts_**. Execution access has to be provided for all the files inside this directory. We can do this by using the command **_chmod_** with the proper arguments.
+
+`chmod -X scripts`
+
+To check whether proper access is granted to folder, we can use 
 
 
 
