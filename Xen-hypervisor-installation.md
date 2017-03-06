@@ -66,6 +66,8 @@ Now we can use pip to install virtualenv and the virtualenv wrapper
 
 The virtualenv package enables the creation of an isolated Python virtual environment such that there is no conflict between the dependencies of different projects. The virtualenv wrapper is an additional set of commands that makes working with virtualenv much easier. 
 
+For more information on virtualenv, visit [Here](http://docs.python-guide.org/en/latest/dev/virtualenvs/)
+
 **7. Updating Ubuntu terminal startup files**
 
 To navigate to the Ubuntu terminal startup files you need to type in 
