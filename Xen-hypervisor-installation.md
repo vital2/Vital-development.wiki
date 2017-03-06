@@ -118,8 +118,17 @@ Inside this directory is another directory named **_scripts_**. Execution access
 
 `chmod -X scripts`
 
-To check whether proper access is granted to folder, we can use 
+To check whether proper access is granted to folder, use 
 
+**10. Updating on_xen_startup.sh**
+
+**11. Updating config.ini file**
+
+**12. Giving Xen access to the database**
+
+**13. Updating Xen's IP address**
+
+**14. Creating upstart jobs**
 
 
 
