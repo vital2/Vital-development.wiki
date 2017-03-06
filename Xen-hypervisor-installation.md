@@ -64,6 +64,8 @@ Now we can use pip to install virtualenv and the virtualenv wrapper
 
 `pip install virtualenvwrapper`
 
+The virtualenv package enables the creation of an isolated Python virtual environment such that there is no conflict between the dependencies of different projects. The vitualenv wrapper is an additional set of commands that makes working with virtualenv much easier. 
+
 
 
 
