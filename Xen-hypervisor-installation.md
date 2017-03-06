@@ -108,7 +108,7 @@ First install Git by typing in
 
 `pip install git`
 
-and then clone the git repository for Xen-api by
+and then clone the git repository for Xen-api
 
 `git clone https://github.com/vital2/xen-api`
 
