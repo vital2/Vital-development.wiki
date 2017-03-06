@@ -66,7 +66,7 @@ Now we can use pip to install virtualenv and the virtualenv wrapper
 
 The virtualenv package enables the creation of an isolated Python virtual environment such that there is no conflict between the dependencies of different projects. The virtualenv wrapper is an additional set of commands that makes working with virtualenv much easier. 
 
-For more information on virtualenv, visit [Here](http://docs.python-guide.org/en/latest/dev/virtualenvs/)
+For more information on virtualenv, click [Here](http://docs.python-guide.org/en/latest/dev/virtualenvs/)
 
 **7. Updating Ubuntu terminal startup files**
 
@@ -80,7 +80,33 @@ After updating the file, run it by using the command
 
 `source ~/.bashrc`
 
-Now we are ready to create a virtual environment on Xen.
+Now we are ready to create the Vital virtual environment on Xen.
+
+**8. Creating the Vital virtual environment**
+
+Make a new directory **_vlab_** inside the home directory using `mkdir /home/vlab` and create a virtual environment called **_Vital_** inside it. To create a virtual environment we use the command 
+
+`mkvirtualenv vital`
+
+This command will create a virtual environment called **_vital_** inside the **_~/.virtualenvs/_** directory. To start working on this virtual environment we can simply type in 
+
+`workon vital`
+
+We can use the command `deactivate` to exit from this virtual environment. 
+
+To know about additional functionalities inside the virtual environment, click [Here](http://docs.python-guide.org/en/latest/dev/virtualenvs/)
+
+**9. Install Git and give access**
+
+First install Git by typing in 
+
+`pip install git`
+
+and then clone the git repository for Xen-api by
+
+`git clone https://github.com/vital2/xen-api`
+
+A Xen-api folder is created in the 
 
 
 
