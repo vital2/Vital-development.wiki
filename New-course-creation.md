@@ -12,4 +12,28 @@ Once the type id and the course_id are known, we can start editing the **vital_v
 
 **2. Creating the conf file**
 
+The clean conf files for all the courses in the system lie in `/mnt/vlab-datastore/vital/vm_conf/clean`. 
+
+Navigate to this directory and pick up any existing conf file inside the clean folder. Open it in a text editor like nano or vim, edit it according to the requirements and simply save it under a new name. 
+
+As a naming convention, we save all new conf files as course-id_vm-id.conf. Once a student registers for a course, a new conf file is created outside the clean folder with the student_id appended to its name. 
+
+**3. Creating the qcow file** 
+
+The qcow files are stored in `/mnt/vlab-datastore/vital/vm_dsk/clean`.
+
+To create a new qcow file, we will make use of the img file of the VM. The img files are stored at `/mnt/vlab-datastore/OS_images`. This folder does not need to be confused with the `/home/OS_images` folder as this folder too points to the same location using a symlink.
+
+Type in the following command to create a new qcow file
+
+`qemu-img create -f qcow2 -o compat=0.10,backing_file=/mnt/vlab-datastore/OS_images/file_name.img /mnt/vlab-datastore/vital/vm_dsk/clean/file_name.qcow`
+
+We follow the same naming convention for a qcow file as that of a conf file, that is, couse-id_vm-id.qcow. As with the conf files, here too a new qcow file is created outside the clean folder with the student_id appended when a new student registers.
+
+**4. Network Configuration**
+
+
+
+
+
 
