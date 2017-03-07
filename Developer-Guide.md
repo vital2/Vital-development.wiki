@@ -8,3 +8,5 @@ Environment Setup
 Vital Features  
 [Database Schema](https://github.com/vital2/virtual_lab/wiki/Vital-database-schema-diagram)  
 [Load Balancing](https://github.com/vital2/virtual_lab/wiki/Load-Balancing)
+
+[Xen Installation](https://github.com/vital2/virtual_lab/wiki/Xen-hypervisor-installation)
