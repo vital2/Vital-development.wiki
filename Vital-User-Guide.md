@@ -7,7 +7,17 @@ _1. Network Security (CS GY6823)_
 _2. Programming Languages (CS GY3733)_  
 _3. Penetration Testing and Vulnerability Analysis (CS GY6573)_  
 ***
+***Supported browser versions*** 
+From Windows OS:
+Firefox - 52.0 (32-bit)
+Chrome - Version 56.0.2924.87 (64 bit)
+Microsoft Edge - 38.14393.0.0
 
+From Ubuntu OS:
+Firefox - 51.0.1 (64-bit)
+Google Chrome - Version 56.0.2924.87 (64-bit)
+
+***
 ***Vital Home Page***  
 
 <img src="https://github.com/vital2/virtual_lab/blob/master/vital_site/blog-resources/login.png" width="600">  
