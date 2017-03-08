@@ -9,14 +9,18 @@ _3. Penetration Testing and Vulnerability Analysis (CS GY6573)_
 ***
 ***Supported browser versions*** 
 
-_From Windows OS:_
-* Firefox - 52.0 
-* Chrome - Version 56.0.2924.87 
-* Microsoft Edge - 38.14393.0.0
+_Windows OS:_
+* Firefox - 52.0 and above
+* Chrome - Version 56.0.2924.87 and above
+* Microsoft Edge - 38.14393.0.0and above
 
-_From Ubuntu OS:_
-* Firefox - 51.0.1 
-* Google Chrome - Version 56.0.2924.87 
+_Ubuntu OS:_
+* Firefox - 51.0.1 and above
+* Google Chrome - Version 56.0.2924.87 and above
+
+_Mac OS:_
+* Firefox - 51.0.1 and above
+* Google Chrome - 56.0.2924.87 and above
 
 ***
 ***Vital Home Page***  
