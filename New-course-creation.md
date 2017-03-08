@@ -28,11 +28,37 @@ Type in the following command to create a new qcow file
 
 `qemu-img create -f qcow2 -o compat=0.10,backing_file=/mnt/vlab-datastore/OS_images/file_name.img /mnt/vlab-datastore/vital/vm_dsk/clean/file_name.qcow`
 
-We follow the same naming convention for a qcow file as that of a conf file, that is, couse-id_vm-id.qcow. As with the conf files, here too a new qcow file is created outside the clean folder with the student_id appended when a new student registers.
+We follow the same naming convention for a qcow file as that of a conf file, that is, couse-id_vm-id.qcow. As with the conf files, here too a new qcow file is created outside the clean folder with the student_id appended on student registration.
 
 **4. Network Configuration**
 
+Next, we need to set up the network interfaces. To do that, first, create a new entry in the **vital_network_configuration** table using the relevant course_id and the virtual_machine_id. Take note of the network_id that was assigned to this entry as we will be using it to modify the .dhcpd files. 
 
+Now modify the .dhcpd files so that the DHCP server can assign an IP address to the VM via the virtual interface connected to the course bridge. The .dhcpd files are stored in `/home/vlab_scp/vmnet_conf/vlab-natdhcp/`. 
+
+Open up an existing .dhcpd file in a text editor and edit it according to the course.
+
+Keep in mind that a single entry for a particular VM in the **vital_network_configuration** table will create only one virtual interface for the VM. In order to create multiple interfaces, create multiple entries in the table for the same VM.
+
+**5. Bringing up the network**
+
+Once we have configured the virtual network, we need to bring them up on the Xen server. We will be running a few commands for that. However, before doing this make sure that the status of teh course in the **vital_course** is set to **ACTIVE**.
+
+Once this is ensured run the following command on each Xen server. 
+
+`sudo start vital_on_xen_start` 
+
+This command will bring up the enitre network for the course on Xen. In case of trouble, we can always check the log file. To access the log file just type in 
+
+`sudo tail -100 /va/log/upstart/vital/vital.log`
+
+We still need to set up communication lines between the Xen server and the web server. To do this, run 
+
+`sudo start vital_on_sever_start`
+
+If everything goes fine you will see the bond being created without any problems. In case of errors, check the log by running 
+
+`sudo tail -100 /var/log/upstart/vital_on_server_start.log`
 
 
 
