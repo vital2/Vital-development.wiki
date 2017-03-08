@@ -13,6 +13,7 @@ __2.0.2__
 * Started support for multiple networks within a single course in addition to the class network
 * New Load Balancer Module to use 5 Xen servers for providing virtualization
 * Supports 4 different courses including - ___Network Security, Programming Languages, Penetration Testing and Advanced Project : CAIDA Network Packet Data Analytics___
+* New User Manual published on wiki
 
 ***
 __2.0.1__
@@ -25,6 +26,7 @@ __2.0.1__
 
 ***
 __2.0.0.beta__
+* New open source online labs module. Code repository on Github
 * New Vital platform supporting multiple courses with a single VM and no network interfaces
 * User registration module which supports a single user to be registered for multiple courses
 * Virtualization provided by single Xen server (No Load Balancing)
