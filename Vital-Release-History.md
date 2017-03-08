@@ -3,7 +3,7 @@ __2.0.3__
 * Fixed logging and auditing issues
 * Fixed bugs 1,2,5,6,10
 * Enabled Auto shutdown VMs - Users will be blocked from vital if they do not shutdown VMs and log off after each use
-* Provision to provide Notification messages to all users of vital
+* Admin functions - Provision to provide Notification messages to all users of vital
 
 ***
 __2.0.2__
