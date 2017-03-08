@@ -2,7 +2,7 @@ __2.0.3__
 * Bugzilla introduced to keep track of bugs and enhancements
 * Fixed logging and auditing issues
 * Fixed bugs 1,2,5,6,10
-* Enabled Auto shutdown VMs - Users will be blocked from vital if they do not shutdown VMs and log off after each use
+* Enabled Auto shutdown VMs and logoff inactive users
 * Admin functions - Provision to provide Notification messages to all users of vital
 
 ***
