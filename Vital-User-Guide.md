@@ -8,12 +8,12 @@ _2. Programming Languages (CS GY3733)_
 _3. Penetration Testing and Vulnerability Analysis (CS GY6573)_  
 ***
 ***Supported browser versions*** 
-_From Windows OS:
+_From Windows OS:_
 * Firefox - 52.0 (32-bit)
 * Chrome - Version 56.0.2924.87 (64 bit)
 * Microsoft Edge - 38.14393.0.0
 
-_From Ubuntu OS:
+_From Ubuntu OS:_
 * Firefox - 51.0.1 (64-bit)
 * Google Chrome - Version 56.0.2924.87 (64-bit)
 
