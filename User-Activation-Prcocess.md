@@ -2,7 +2,8 @@ Afer the user completes the registration process the next step is to activate th
 
 The user record is checked to identify the user as active or inactive. If the user is not active then the activation code entered on the page is checked against the user record. If the activation code matches then the user is made active and an activation code is set to NULL. The user is logged in and redirected to the vital page.
 
-Two possible cases can prevent the user from completing the activation process:
+Three possible cases can prevent the user from completing the activation process:
 1. The user is not active and the activation code entered does not match with entry in VLAB_User, the system will throw up a message to check the activation code. 
 2.  The user is already active. The user is redirected to the login page.
 3.  The user does not exist. If the user record fetch from VLAB_User is not successful.
+
