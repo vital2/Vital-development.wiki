@@ -4,4 +4,4 @@ On a valid registration code, the vital_registered_course table is queried to ch
 
 If there are no records returned then the user has not registered for this course and the course capacity (number of users who can register) for the particular course is checked. If the course capacity limit has not been reached and the course is active then the user is the XENclient() is called to create the bridges, vif's (virtual interfaces), VM configuration files and VM disk image is created. A record is created in the vital_registered_course with the user ID
 
-If the course capacity has been reached then the registration fails until unless the course capacity is increased or other users deregister from the course.
+If the course is inactive or the course capacity has been reached then the registration fails until unless the course capacity is increased or other users deregister from the course.
