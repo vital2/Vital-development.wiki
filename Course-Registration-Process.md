@@ -6,4 +6,4 @@ If there are no records returned then the user has not registered for this cours
 
 If the course is inactive or the course capacity has been reached then the registration fails until unless the course capacity is increased or other users deregister from the course.
 
-![Flow diagram](vital_site/blog-resources/register_course_flow_diagram.png)
+![flow chart](vital_site/blog-resources/flow_diagram_course_registration_process.png)
