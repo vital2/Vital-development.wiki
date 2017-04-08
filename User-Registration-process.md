@@ -17,6 +17,6 @@ Every new user is registered as a normal user by default. This means that the va
 
 **SFTP account creation**
 
-An SFTP account for the student is created right when he registers. As soon as the details are received via the Registration form, an SFTP username and password is set using those details. This information is then fed into a shell script which in turn establishes a remote connection with the SFTP server and creates the respective user account. The details of this new SFTP account are emailed to the user after the corresponding vital account is activated. 
+An SFTP account for the student is created right when he registers. As soon as all the relevant details are received via the Registration form, an SFTP username and password is set using those details. This information is then fed into a shell script which in turn establishes a remote connection with the SFTP server and creates the respective user account. The credentials of this new SFTP account are emailed to the user after the corresponding vital account is activated. 
 
 
