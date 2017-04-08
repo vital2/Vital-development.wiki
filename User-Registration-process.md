@@ -8,5 +8,5 @@ Once the user enters all the details and hits submit, the data from the registra
 If no match for the extension is found in the database then an appropriate error message is displayed. 
 3. Once the email id is validated then an activation code is emailed to the user and the corresponding SFTP account is created.
 
-Every new user is registered as a normal user by default. This means that the values for the columns like is_faculty, is_staff and is_admin in the VLAB_user are automatically set to false. 
+Every new user is registered as a normal user by default. This means that the values for the columns like is_faculty, is_staff and is_admin in the **VLAB_user table** are automatically set to False. 
 
