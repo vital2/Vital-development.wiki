@@ -1,4 +1,4 @@
-** Default User Registration**
+**Default User Registration**
 
 The first thing a fresh user needs to do on vital is to create an account and that is done via the Register form on vital. The landing page for any user is the login page by default. When a new user clicks on the 'sign up for a new account' hyperlink, he is redirected to the URL **'users/register/'** which calls the register method from the **security_views.py** file, which in turn, renders the user_regitration.html page. This is a simple GET request from the user.
 
