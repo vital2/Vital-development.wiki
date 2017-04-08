@@ -4,7 +4,7 @@ The first thing a fresh user needs to do on vital is to create an account and th
 
 In Django, the views.py file can tell you the URLs to which users are being redirected to and the urls.py file can tell the functions that are being called from the views.py file. You can understand and set the user flow easily using these two python files. 
 
-Once the user enters all the details and hits submit, the data from the registration form goes to the URL **'users/register/'** since this is a POST request. This means the register function is called again and the form is validated in the following way.
+Once the user enters all the details and hits submit, the data from the registration form goes to the URL **'users/register/'** making this a POST request. This means the register function is called again and the form is validated in the following way.
 
 1. First Django tries to fetch the email id that is entered by the user in the form, from the database. If it finds a match, it means that the user already exists and an appropriate error message is displayed. 
 
