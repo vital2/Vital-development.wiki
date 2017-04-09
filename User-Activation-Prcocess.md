@@ -7,5 +7,5 @@ Three possible cases can prevent the user from completing the activation process
 2.  The user is already active. The user is redirected to the login page.
 3.  The user does not exist. If the user record fetch from vital_vlab_user is not successful.
 
-![Flow chart](vital_site/blog-resources/flow_diagram_user_activation_process.png)
+![](Flow chart](vital_site/blog-resources/flow_diagram_user_activation_process.png)
 
