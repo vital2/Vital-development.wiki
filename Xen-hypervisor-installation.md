@@ -76,7 +76,7 @@ To navigate to the Ubuntu terminal startup files you need to type in
 
 We need to update this file by adding 
 
-` export WORKON_HOME=~/Envs 
+`export WORKON_HOME=~/Envs 
   
 source /usr/local/bin/virtualenvwrapper.sh`
 
