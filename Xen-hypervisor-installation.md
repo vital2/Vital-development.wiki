@@ -74,12 +74,12 @@ To navigate to the Ubuntu terminal startup files you need to type in
 
 `vi /root/.bashrc`
 
-We need to update this file by adding 
+We need to update the .bashrc file by adding in the following lines of code at the very end.  
 
     export WORKON_HOME=~/Envs
     source /usr/local/bin/virtualenvwrapper.sh
 
-After updating the file, run it by using the command
+After editing the file, run it by using the command. This will update the bash profile to work with the virtualenvwrapper.
 
 `source ~/.bashrc`
 
@@ -87,7 +87,7 @@ Now we are ready to create the Vital virtual environment on Xen.
 
 **8. Creating the Vital virtual environment**
 
-Make a new directory **_vlab_** inside the home directory using `mkdir /home/vlab` and create a virtual environment called **_Vital_** inside it. To create a virtual environment we use the command 
+Create a virtual environment called **_Vital_** inside the `/home/rdj259/` directory. To create a virtual environment we use the command 
 
 `mkvirtualenv vital`
 
