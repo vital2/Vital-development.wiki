@@ -50,7 +50,7 @@ Once this is ensured run the following command on each Xen server.
 
 This command will bring up the enitre network for the course on Xen. In case of trouble, we can always check the log file. To access the log file just type in 
 
-`sudo tail -100 /va/log/upstart/vital/vital.log`
+`sudo tail -100 /var/log/upstart/vital/vital.log`
 
 We still need to set up communication lines between the Xen server and the web server. To do this, run 
 
