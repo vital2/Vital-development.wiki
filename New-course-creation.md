@@ -48,17 +48,22 @@ Once this is ensured run the following command on each Xen server.
 
 `sudo start vital_on_xen_start` 
 
-This command will bring up the enitre network for the course on Xen. In case of trouble, we can always check the log file. To access the log file just type in 
+This command will bring up the entire course network for the course on Xen and create all the necessary bonds. In case of errors, we can always check the log file. To access the log file just type in 
 
-`sudo tail -100 /var/log/upstart/vital/vital.log`
+`sudo tail -100 /var/log/upstart/vital_on_xen_start.log`
 
-We still need to set up communication lines between the Xen server and the web server. To do this, run 
+We also need to set up communication lines between the Xen server and the web server. In other words, we need to create bonds on the web server too. To do this, run the following command on the web server
 
 `sudo start vital_on_sever_start`
 
-If everything goes fine you will see the bond being created without any problems. In case of errors, check the log by running 
+If everything goes fine you will see the course bond being created without any problems. In case of errors, check the logs by 
 
 `sudo tail -100 /var/log/upstart/vital_on_server_start.log`
+
+You can check the logs to troubleshoot problems arising in the vital web console by 
+
+`sudo tail -100 /var/log/upstart/vital/vital.log`
+
 
 
 
