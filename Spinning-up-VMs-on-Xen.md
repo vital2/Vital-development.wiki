@@ -10,7 +10,7 @@ For example, to create a metasploitable2 VM,
 You need to note down the ID that is assigned to the VM you created from that list. 
 
 3. Once you have the VM ID, you need to run the following command to know on which vnc port is it being transmitted
-`xenstore-read /local/domain/_vm-id_/console/vnc-port`
+`xenstore-read /local/domain/vm-id/console/vnc-port`
 Replace the vm-id with the ID noted in the previous step and a port number value will be returned. 
 
 4. Now, you need to launch a noVNC script to listen on that port and start receiving. For this, we need to run 
