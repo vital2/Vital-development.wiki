@@ -3,7 +3,8 @@ Overall View
 
 Environment Setup  
 [Environment Setup - Postgres](https://github.com/vital2/virtual_lab/wiki/Environment-Setup-:-PostgreSQL)  
-[Xen Installation](https://github.com/vital2/virtual_lab/wiki/Xen-hypervisor-installation)   
+[Xen Installation](https://github.com/vital2/virtual_lab/wiki/Xen-hypervisor-installation)  
+[standalone VM creation on Xen](https://github.com/vital2/virtual_lab/wiki/Spinning-up-VMs-on-Xen) 
 [Course creation](https://github.com/vital2/virtual_lab/wiki/New-course-creation)   
 [Technology Stack](https://github.com/vital2/virtual_lab/wiki/Technology-Stack)   
 
