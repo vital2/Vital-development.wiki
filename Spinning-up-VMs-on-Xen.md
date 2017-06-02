@@ -13,8 +13,8 @@ You need to note down the ID that is assigned to the VM you created from that li
 `xenstore-read /local/domain/vm-id/console/vnc-port`
 Replace the vm-id with the ID noted in the previous step and a port number value will be returned. 
 
-4. Now, go back to the web server and launch a noVNC script to listen on that port and start receiving. For this, we need to run 
-`sh /var/www/interim/noVNC/utils/launch.sh --listen vm-port --vnc vlab-dev-xen1:vm-port`
+4. Now, go back to the web server and launch a noVNC script to listen on that port and start receiving. For this, we need to run    
+`sh /var/www/interim/noVNC/utils/launch.sh --listen vm-port --vnc vlab-dev-xen1:vm-port`    
 Here replace vm-port with the port number noted in the previous step.
 
 5. once you have successfully launched the script, navigate to correct url and port number in your browser. For the above example, the url is  _vital-dev2.poly.edu:5900/vital/_
