@@ -13,7 +13,7 @@ You need to note down the ID that is assigned to the VM you created from that li
 `xenstore-read /local/domain/vm-id/console/vnc-port`
 Replace the vm-id with the ID noted in the previous step and a port number value will be returned. 
 
-4. Now, you need to launch a noVNC script to listen on that port and start receiving. For this, we need to run 
+4. Now, go back to the web server and launch a noVNC script to listen on that port and start receiving. For this, we need to run 
 `sh /var/www/interim/noVNC/utils/launch.sh --listen vm-port --vnc vlab-dev-xen1:vm-port`
 Here replace vm-port with the port number noted in the previous step.
 
