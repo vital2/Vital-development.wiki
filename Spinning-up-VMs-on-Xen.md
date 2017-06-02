@@ -1,7 +1,7 @@
 This wiki can help you spin up a VM directly on Xen, without registering for a course. Before starting, the img file and the conf file needs to be configured and ready. 
 
 1. create the virtual machine using the command 
-`xl create _config-file_`
+`xl create conf-file`
 For example, to create a metasploitable2 VM,
 <img src
 
