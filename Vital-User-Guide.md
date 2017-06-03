@@ -5,7 +5,7 @@ __Remember to always shutdown your VMs and logoff from Vital after you are done 
 _Courses currently supported_  
 _1. Network Security (CS GY6823)_  
 _2. Programming Languages (CS GY3733)_  
-_3. Penetration Testing and Vulnerability Analysis (CS GY6573)_  
+_3. Computer Networks (CS GY 6843)_  
 ***
 ***Supported browser versions*** 
 
