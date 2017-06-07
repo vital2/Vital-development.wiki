@@ -13,24 +13,26 @@ This wiki can help you spin up a VM directly on Xen, without registering for a c
 
 2. create the virtual machine using the command    
 `xl create conf-file`    
-For example, to create a metasploitable2 VM    
-<img src 
+For example, to create a metasploitable2 VM, type in    
+`xl create metasploitable2.conf`
 
 3. you can check if the created virtual machine is running by using `xl list`    
-<img src 
+<img src="https://github.com/vital2/virtual_lab/blob/master/vital_site/blog-resources/xl-list.png">    
 You need to note down the ID that is assigned to the VM you created from that list. 
 
-4. Once you have the VM ID, you need to run the following command to know on which vnc port is it being transmitted    
+4. Once you have the VM ID, run the following command to know on which vnc port is the VM being hosted    
 `xenstore-read /local/domain/vm-id/console/vnc-port`    
-Replace the vm-id with the ID noted in the previous step and a port number value will be returned. 
+Replace the vm-id with the ID noted in the previous step and a port number value will be returned.    
+<img src="https://github.com/vital2/virtual_lab/blob/master/vital_site/blog-resources/xenstore-read.png">    
 
-5. Now, go back to the web server and launch a noVNC script to listen on that port and start receiving. For this, we need to run    
+5. Now, go back to the web server and launch a noVNC script to listen on the same port and start receiving. For this, run    
 `sh /var/www/interim/noVNC/utils/launch.sh --listen vm-port --vnc vlab-dev-xen1:vm-port`    
 Here replace vm-port with the port number noted in the previous step.
 
-6. once you have successfully launched the script, navigate to correct url and port number in your browser. For the above example, the url is  _vital-dev2.poly.edu:5900/vital/_
+6. once you have successfully launched the script, navigate to correct url and port number in your browser.     
+For the above example, the url is  _vital-dev2.poly.edu:5900/vital/_
 A simple HTML page would be displayed on the screen.  
-<img src
+<img src="https://github.com/vital2/virtual_lab/blob/master/vital_site/blog-resources/vncauto.png">
 click on vnc auto.html and you should be redirected to your VM console.
 
 7. Once you are finished, you can terminate the script running in the terminal by using ^C
@@ -38,4 +40,5 @@ In order to destroy or delete the VM once created, type in
 `xl destroy vm-id`    
 or    
 `xl destroy vm-name`    
-Both the vm-id and vm-name parameters can be found by using `xl list`
+Both the vm-id and vm-name parameters can be found by using `xl list`    
+
