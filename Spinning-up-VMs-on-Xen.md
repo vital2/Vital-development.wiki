@@ -35,7 +35,7 @@ A simple HTML page would be displayed on the screen.
 <img src="https://github.com/vital2/virtual_lab/blob/master/vital_site/blog-resources/vncauto.png">
 click on vnc auto.html and you should be redirected to your VM console.    
 
-7. Once you are finished, you can terminate the script running in the terminal by using ^C
+7. Once you are finished, you can terminate the script running in the terminal by using ^C    
 In order to destroy or delete the VM once created, type in    
 `xl destroy vm-id`    
 or    
