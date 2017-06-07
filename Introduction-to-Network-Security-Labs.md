@@ -16,7 +16,7 @@ Here is a brief description about the VM’s and the services they run.
 
 1. **Kali** - _user-id/password_: student/student
 Kali Linux is a Debian-derived Linux distribution designed for digital forensics and penetration
-testing. OpenVAS 8.0 is also installed on Kali.
+testing. OpenVAS 9.0 is also installed on Kali.
 
 1. **Internal Linux** - username/password : student/student
 The internal machine is an Ubuntu 16.04.2 LTS machine with wireshark and scapy installed.
