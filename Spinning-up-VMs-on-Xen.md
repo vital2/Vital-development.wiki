@@ -2,7 +2,7 @@ This wiki can help you spin up a VM directly on Xen, without registering for a c
 
 1. The .img file for the VM needs to be ready. Then, create a conf file in the same folder with the same name as the .img file (to avoid confusion) and make the following changes.    
 
-- Check the _memory_ and _vcpus_ and make sure the values are enough to run the VM    
+- Check the _*memory*_ and _vcpus_ and make sure the values are enough to run the VM    
 - Change the _disk_ in the conf file and change the path in there so that it is pointing towards the correct .img 
   file that you want to spin up    
 - change the _name_ for the VM. It is always a good idea to keep the name same as .img file as it helps avoid 
