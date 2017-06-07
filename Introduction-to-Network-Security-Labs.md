@@ -4,7 +4,7 @@ This guide explains the private cloud infrastructure which is setup for Network 
 
 ***Network Diagram***  
 
-<img src="https://github.com/vital2/virtual_lab/blob/master/vital_site/blog-resources/Network_Diagram.jpg" width="400">  
+<img src="https://github.com/vital2/virtual_lab/blob/master/vital_site/blog-resources/Network_Diagram.jpg" width="600">  
 
 Each student is assigned seven VMs and two dedicated network segments. This configuration will be used throughout the class, although not all VMs will be used for all labs. Above is the network map of the various systems and how they are connected.
 
