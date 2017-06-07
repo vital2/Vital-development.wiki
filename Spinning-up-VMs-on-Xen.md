@@ -2,15 +2,16 @@ This wiki can help you spin up a VM directly on Xen, without registering for a c
 
 1. The .img file for the VM needs to be ready. Then, create a conf file in the same folder with the same name as the .img file (to avoid confusion) and make the following changes.    
 
-- Check the _*memory*_ and _vcpus_ and make sure the values are enough to run the VM    
-- Change the _disk_ in the conf file and change the path in there so that it is pointing towards the correct .img 
-  file that you want to spin up    
-- change the _name_ for the VM. It is always a good idea to keep the name same as .img file as it helps avoid 
-  confusion    
-- uncomment the _vif_ and make sure that it has a mac id. This mac id needs to be unique. Hence if you spinning up 
-  another standalone VM, it needs to be ensured that the mac id for the new VM is different from any existing one.     
-  NOTE: To give the VM internet access, it needs to be connected to the _xenbr0_ bridge. For this, there needs to 
-  be a `bridge=xenbr0` parameter in the vif.
+- Check the **memory** and **vcpus** and make sure the values are enough to run the VM    
+- Change the **disk** in the conf file and change the path in there so that it is pointing towards the correct 
+  .img file that you want to spin up    
+- change the **name** for the VM. It is always a good idea to keep the name of the conf file same as the .img file 
+  as it helps avoid confusion    
+- uncomment the **vif** and make sure that it has a mac id. This mac id needs to be unique. Hence if you spinning 
+  up another standalone VM, it needs to be ensured that the mac id for the new VM is different from any existing 
+  one.     
+  NOTE: To give the VM internet access, it needs to be connected to the **xenbr0** bridge. For this, there needs 
+  to be a `bridge=xenbr0` parameter in the vif.    
 
 2. create the virtual machine using the command    
 `xl create conf-file`    
@@ -31,12 +32,12 @@ Replace the vm-id with the ID noted in the previous step and a port number value
 Here replace vm-port with the port number noted in the previous step.
 
 6. once you have successfully launched the script, navigate to correct url and port number in your browser.     
-For the above example, the url is  _vital-dev2.poly.edu:5900/vital/_
+For the above example, the url is  **vital-dev2.poly.edu:5900/vital/**
 A simple HTML page would be displayed on the screen.  
 <img src="https://github.com/vital2/virtual_lab/blob/master/vital_site/blog-resources/vncauto.png">
 click on vnc auto.html and you should be redirected to your VM console.    
 
-7. Once you are finished, you can terminate the script running in the terminal by using ^C    
+7. Once you are finished, you can terminate the script running in the terminal by using **^C**    
 In order to destroy or delete the VM once created, type in    
 `xl destroy vm-id`    
 or    
