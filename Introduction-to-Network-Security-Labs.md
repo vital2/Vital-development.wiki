@@ -12,75 +12,115 @@ Each student is assigned seven VMs and two dedicated network segments. This conf
 
 ***Virtual Machines***
 
-1. External Router (Ext-Router) - External router needed to access network resources not on the student network (ie, other VITAL servers). This machine also provides DHCP and DNS for the student network and should be started first if networking is needed on the student network.  
-Username : root  
-Password : badpassword  
+Here is a brief description about the VM’s and the services they run.
 
-2. Internal Router (Int-Router) – Internal router needed to access the Internal Machine to/from the student network.  
-Username : root  
-Password : badpassword
+1. **Kali** - _user-id/password_: student/student
+Kali Linux is a Debian-derived Linux distribution designed for digital forensics and penetration
+testing. OpenVAS 8.0 is also installed on Kali.
 
-3. Internal Machine (Int-Linux) – Internal machine running SSH, HTTP, and Telnet services. This machine is behind the Internal Router (Int-Router) and can not access the network unless that machine is also started.  
-Username : root  
-Password : badpassword  
+1. **Internal Linux** - username/password : student/student
+The internal machine is an Ubuntu 16.04.2 LTS machine with wireshark and scapy installed.
+This machine is behind the internal router and can only access (or be accessed) the student
+network if the internal router is turned on.
 
-4. BackTrack5 (BT5) - BackTrack is a Linux-based penetration testing platform that aids security professionals
-in the ability to perform assessments in a purely native environment dedicated to hacking. For more information, visit http://www.backtrack-linux.org.  
-Username : root  
-Password : toor  
+1. **Ubuntu (linux_student)** - username/password: student/student
+This is a basic Ubuntu 16.04.2 LTS machine with various networking analysis and security tools
+installed.
 
-5. Linux (Linux-Student) – Basic Linux machine with compiler (gcc) and other tools installed for class.  
-Username : student  
-Password : badpassword 
-The root password is also badpassword  
+1. **Win XP (xp)** – username/password: poly/[BLANK PASSWORD]
+This is a basic Windows XP machine with various applications installed for class.
 
-6. Win XP (WinXP) – Basic Windows XP machine with various application installed for class.  
-Username : poly  
-Password : [BLANK PASSWORD]  
+1. **Metasploitable2** - username/password : msfadmin/msfadmin
+The Metasploitable virtual machine is an intentionally vulnerable version of Ubuntu Linux
+designed for testing security tools and demonstrating common vulnerabilities. You can read
+more about the vulnerabilities in this VM at https://community.rapid7.com/docs/DOC-1875
 
-7. DVL (dvl) - Basic Debian machine with various application installed for class.  
-Username : root  
-Password : toor  
+1. **External router (rtr):** - _username/password_: student/student
+External router is needed to access network resources which are outside the student network
+(ie, other VITAL servers). This machine also provides DHCP and DNS for the student network
+and should be turned on first if networking needs to be enables on the student network
 
-***
+1. **Internal router (int-rtr):** - _username/password_: student/student
+Internal router is needed to access the internal machines from the student network and vice
+versa.
 
-***Basic Exercises***  
+Each router is a Ubuntu 16.04.2 LTS machine with 16GB of hard disk space. The services running on each router are listed below:
 
+* **Wireshark** - Wireshark is a free and open source packet analyzer. It is used for network
+troubleshooting, analysis, software and communications protocol development, and
+education.
 
-___EXERCISE 1: Start and Stop a Linux and Windows Machine___  
-Start and stop the Linux and Windows XP machine. Make sure you understand the difference between closing the VNC session and shutting down the machine.  
+* **Scapy** - Scapy is a powerful interactive packet manipulation program. It is able to forge
+or decode packets of a wide number of protocols, send them on the wire, capture them,
+match requests and replies, and much more. It can easily handle most classical tasks
+like scanning, tracerouting, probing, unit tests, attacks or network discovery (it can
+replace hping, 85% of nmap, arpspoof, arp-sk, arping, tcpdump, tethereal, p0f, etc.). It
+also performs very well at a lot of other specific tasks that most other tools can't handle,
+like sending invalid frames, injecting your own 802.11 frames, combining techniques
+(VLAN hopping+ARP cache poisoning, VOIP decoding on WEP encrypted channel) etc.
 
-Windows  
-Start up the Windows XP machine and begin a game of Minesweeper. Note your time and close the browser completely. Then, relogin to VITAL and re-establish your VNC session. Verify your time has increased (and finish your game using this hint: http://www.tunexp.com/tips/work_with_multimedia/how_to_cheat_at_minesweeper/). You may now shutdown the VM properly.  
+* **Iptables** - iptables is a user-space application program that allows a system
+administrator to configure the tables provided by the Linux kernel firewall (implemented
+as different Netfilter modules) and the chains and rules it stores
 
-Linux  
-Start up your Linux machine. Login (uid/pwd: root/badpassword), and type ”time cat” at the command line. Close the browser completely. Then, relogin to VITAL and re-establish your VNC session. Now, press the CTRL and ’c’ keys at the same time to stop the process. The ”real” time should display the amount of time it took you to relogin. You may now shutdown the VM properly.   
+* **Ebtables** - ebtables is an application program used to set up and maintain the tables of
+rules (inside the Linux kernel) that inspect Ethernet frames. It is analogous to the
+iptables application, but less complicated, due to the fact that the Ethernet protocol is
+much simpler than the IP protocol.
 
+* **UFW** or the Uncomplicated Firewall - The default firewall configuration tool for Ubuntu is
+ufw. Developed to ease iptables firewall configuration, ufw provides a user friendly way
+to create an IPv4 or IPv6 host-based firewall. By default UFW is disabled.
 
-___EXERCISE 2: Learn Basic OS Commands___   
-If you are unfamiliar with Linux, here are a few tutorial to review:   
-http://www.ee.surrey.ac.uk/Teaching/Unix/   
-http://www.linux.org/lessons/beginner/toc.html   
-http://tldp.org/LDP/gs/node5.html   
-You can also find out about specific command by typing ”man COMMAND NAME” from the command prompt.   
+* **Nmap** - Nmap (Network Mapper) is a security scanner, used to discover hosts and
+services on a computer network, thus building a "map" of the network. To accomplish its
+goal, Nmap sends specially crafted packets to the target host(s) and then analyzes the
+responses. The software provides a number of features for probing computer networks,
+including host discovery and service and operating-system detection. These features are
+extensible by scripts that provide more advanced service detection, vulnerability
+detection, and other features. Nmap can adapt to network conditions including latency
+and congestion during a scan.
 
-You will also have to be comfortable with Windows XP including networking. If you are not already, review the following:   
-http://www.baycongroup.com/windows_xp/index.htm   
-http://www.computerhope.com/overview.htm   
-http://www.networktutorials.info/windows_networking.html   
+* **OpenSSH** client and server - OpenSSH is a powerful collection of tools for the remote
+control of, and transfer of data between, networked computers. OpenSSH is a freely
+available version of the Secure Shell (SSH) protocol family of tools for remotely
+controlling, or transferring files between, computers. Traditional tools used to accomplish
+these functions, such as telnet or rcp, are insecure and transmit the user's password in
+cleartext when used. OpenSSH provides a server daemon and client tools to facilitate
+secure, encrypted remote control and file transfer operations, effectively replacing the
+legacy tools.
 
+* **Quagga** - Quagga is a network routing software suite providing implementations of Open
+Shortest Path First (OSPF), Routing Information Protocol (RIP), Border Gateway
+Protocol (BGP) and IS-IS for Unix-like platforms, particularly Linux.
+**FTP** -The File Transfer Protocol (FTP) is a standard network protocol used for the
+transfer of computer files from a server to a client using the client–server model on a
+computer network.
 
-___EXERCISE 3: Text Editor___   
-For Windows, I will assume everyone already knows how to use Notepad and/or Wordpad. If not, now is the time to figure them out.   
-For Linux, if you are already familiar with the vi, or nano, text editors, you can skip this exercise. If not, I recommend nano and reading this tutorial: http://www.debianadmin.com/nano-editor-tutorials.html.   
+* **SNMP** - Simple Network Management Protocol (SNMP) is an Internet-standard protocol
+for collecting and organizing information about managed devices on IP networks and for
+modifying that information to change device behavior.
 
+* **DHCP** - The Dynamic Host Configuration Protocol (DHCP) is a standardized network
+protocol used on Internet Protocol (IP) networks. The DHCP is controlled by a DHCP
+server that dynamically distributes network configuration parameters, such as IP
+addresses, for interfaces and services.
 
-___EXERCISE 4: Upload/Download File to/from VM___   
-Since VITAL is a closed network environment, you will not be able to upload/download files to/from your VM. In order to transfer files, you must first transfer the file to the SFTP server.Your SFTP account information (different from your VITAL account information) is provided in your registration email.   
+* **MySQL** - It is an open-source relational database management system (RDBMS).
 
-For this exercise, power up your External Router, login and create a small text file. Now use the ’sftp’ command to transfer the file up to the SFTP server. Next, download the file from the SFTP server to the Windows XP machine using the PUTTY SFTP client on the desktop. Note, the External Router will need to be powered on for the Windows XP machine to access the network properly. Once the file has been downloaded to the Windows XP machine,
-modify the file in some small way. Afterwards, upload the file back to the SFTP, and download the file to your PC. If you do not already have a SFTP client, I recommend Filezilla (http://filezilla-project.org/).   
+* **NTP** - Network Time Protocol (NTP) is a networking protocol for clock synchronization
+between computer systems over packet-switched, variable-latency data networks
 
+* **SNORT** - Snort is a free and open source network intrusion prevention system (NIPS)
+and network intrusion detection system (NIDS).
 
-___EXERCISE 5: Screenshots___   
-Your assignments will often require you to submit some screen output from your VM. For this assignment, simply show that you can take a screen shot from your PC to include two VMs which have been started.
+* **FW-SNORT** - fwsnort translates SNORT rules into iptables rules and generates a shell
+script that implements the resulting iptables commands. This ruleset allows network
+traffic that matches Snort signatures (i.e. attacks and other suspicious network behavior)
+to be logged and/or dropped by iptables directly without putting an interface into
+promiscuous mode or queuing packets from kernel to user space.
+
+* **PSAD**- psad is a collection of three lightweight system daemons (two main daemons and
+one helper daemon) that run on Linux machines and analyze iptables log messages to
+detect port scans and other suspicious traffic.
+
