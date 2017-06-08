@@ -9,7 +9,7 @@ Here is a brief description about the VM’s and the services they run.
 1. **Kali** - Kali Linux is a Debian-derived Linux distribution designed for digital forensics and
 penetration testing. The user-id/password: root/toor
 
-* **Linux** - Linux is a standard Ubuntu 16.04 Linux distribution with scapy and wireshark installed.
+1. **Linux** - Linux is a standard Ubuntu 16.04 Linux distribution with scapy and wireshark installed.
 
 1. **Routers** - Each router is an Ubuntu 16.04.2 LTS machine with 16GB of hard disk space. The
 routers R2, R3 and R4 are clones of router R1, meaning they have the same services loaded
