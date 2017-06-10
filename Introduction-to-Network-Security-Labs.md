@@ -124,3 +124,4 @@ promiscuous mode or queuing packets from kernel to user space.
 one helper daemon) that run on Linux machines and analyze iptables log messages to
 detect port scans and other suspicious traffic.
 
+* **DNS(BIND)** - BIND implements the DNS protocols. The DNS protocols are part of the core Internet standards. They specify the process by which one computer can find another computer on the basis of its name. The BIND software distribution contains all of the software necessary for asking and answering name service questions. See https://www.isc.org/downloads/bind/
