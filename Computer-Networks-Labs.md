@@ -87,13 +87,12 @@ between computer systems over packet-switched, variable-latency data networks
 * **SNORT** - Snort is a free and open source network intrusion prevention system (NIPS)
 and network intrusion detection system (NIDS).
 
-* **Snorby** - Snorby is a ruby on rails web application for network security monitoring that
-interfaces with current popular intrusion detection systems like SNORT.
-
 * **FW-SNORT** - fwsnort translates SNORT rules into iptables rules and generates a shell
 script that implements the resulting iptables commands. This ruleset allows network
 traffic that matches Snort signatures (i.e. attacks and other suspicious network behavior)
 to be logged and/or dropped by iptables directly without putting an interface into
 promiscuous mode or queuing packets from kernel to user space
 
-* **PSAD**- psad is a collection of three lightweight system daemons (two main daemons and one helper daemon) that run on Linux machines and analyze iptables log messages to detect port scans and other suspicious traffic.
+* **PSAD** - psad is a collection of three lightweight system daemons (two main daemons and one helper daemon) that run on Linux machines and analyze iptables log messages to detect port scans and other suspicious traffic.
+
+* **DNS(BIND)** - BIND implements the DNS protocols. The DNS protocols are part of the core Internet standards. They specify the process by which one computer can find another computer on the basis of its name. The BIND software distribution contains all of the software necessary for asking and answering name service questions. See https://www.isc.org/downloads/bind/
