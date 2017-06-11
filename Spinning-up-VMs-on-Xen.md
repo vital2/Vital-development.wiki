@@ -13,6 +13,10 @@ This wiki can help you spin up a VM directly on Xen, without registering for a c
   NOTE: To give the VM internet access, it needs to be connected to the **xenbr0** bridge. For this, there needs 
   to be a `bridge=xenbr0` parameter in the vif.    
 
+A complete conf file will look like this    
+
+<img src="https://github.com/vital2/virtual_lab/blob/master/vital_site/blog-resources/conf%20file.png">    
+
 2. create the virtual machine using the command    
 `xl create conf-file`    
 For example, to create a metasploitable2 VM, type in    
