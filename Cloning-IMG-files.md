@@ -6,7 +6,7 @@ We are using virtual box CLI to clone IMG files on the web server.
 
 3. Once the VDI file is in place, navigate to the `/home/OS_images/` folder on the web server and use the following command to create clones    
 `VBoxManage clonemedium <in_file.vdi> <out_file.img> --format RAW`    
-**NOTE: Use this command only on the web server. It would not work on the Xen servers. Also, it might take a while for the cloning to be completed.**    
+**NOTE: Use this command only on the web server. It would not work on the Xen servers. It might be a while for the cloning to get completed.**    
 
 4. The clones generated using the above command will have separate UUIDs and hence will be unique. Each clone can then be configured separately for separate VMS and be used in the course.    
 
