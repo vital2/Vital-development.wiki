@@ -7,6 +7,7 @@ Environment Setup
 [standalone VM creation on Xen](https://github.com/vital2/virtual_lab/wiki/Spinning-up-VMs-on-Xen)    
 [Course creation](https://github.com/vital2/virtual_lab/wiki/New-course-creation)   
 [Technology Stack](https://github.com/vital2/virtual_lab/wiki/Technology-Stack)   
+[Cloning IMG files](https://github.com/vital2/virtual_lab/wiki/Cloning-IMG-files)    
 
 Vital Features  
 [Database Schema](https://github.com/vital2/virtual_lab/wiki/Vital-database-schema-diagram)  
