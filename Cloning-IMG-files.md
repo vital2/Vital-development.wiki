@@ -2,7 +2,7 @@ We are using virtual box CLI to clone IMG files on the web server.
 
 1. Generate a VDI file by spinning up the VM on virtual box in your local machine using an ISO file. This VDI file will serve as the base image for the clones, therefore, any basic configuration like enabling ip forwarding or creating new user can be done on this file.    
 
-2. Transfer the VDI file form your local machine to the Vital web server using SFTP. Make sure you move the file to `/home/OS_images/` after the sftp is complete.   
+2. Transfer the VDI file from your local machine to the Vital web server using SFTP. Make sure you move the file to `/home/OS_images/` after the sftp is complete.   
 
 3. Once the VDI file is in place, navigate to the `/home/OS_images/` folder on the web server and use the following command to create clones    
 `VBoxManage clonemedium <in_file.vdi> <out_file.img> --format RAW`    
