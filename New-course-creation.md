@@ -26,7 +26,9 @@ To create a new qcow file, we will make use of the img file of the VM. The img f
 
 Type in the following command to create a new qcow file
 
-`qemu-img create -f qcow2 -o compat=0.10,backing_file=/mnt/vlab-datastore/OS_images/file_name.img /mnt/vlab-datastore/vital/vm_dsk/clean/file_name.qcow`
+`qemu-img create -f qcow2 -o compat=0.10,backing_file=/mnt/vlab-datastore/OS_images/file_name.img /mnt/vlab-datastore/vital/vm_dsk/clean/file_name.qcow`    
+
+**NOTE: This command has to be carried out on any one of the Xen server and not the web server**
 
 We follow the same naming convention for a qcow file as that of a conf file, that is, couse-id_vm-id.qcow. As with the conf files, here too a new qcow file is created outside the clean folder with the student_id appended on student registration.
 
