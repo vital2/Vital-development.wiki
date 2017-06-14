@@ -4,7 +4,7 @@ This guide explains the private cloud infrastructure which is setup for Network 
 
 ***Network Diagram***  
 
-<img src="https://github.com/vital2/virtual_lab/blob/master/vital_site/blog-resources/Network_Diagram.jpg" width="600">  
+<img src="https://github.com/vital2/virtual_lab/blob/master/vital_site/blog-resources/NS.jpg" width="600">  
 
 Each student is assigned seven individual VMs with two dedicated network segments. This configuration will be used throughout the class, although not all VMs will be used for all labs. Above is the network map of the various systems and how they are connected. There is also a vulnerable VM which is shared by all students called **Fakebook** which can be accessed at _http://fakebook.vlab.local_
 
