@@ -1,5 +1,7 @@
 The kpartx utility can be used to modify the file system in the guest OS image files, without needing to spin them up on Xen. It enables the user to mount the disk partition of the guest OS file system on the host OS. Kpartx can be used in the following way    
 
+**Before using kpartx, ensure that the IMG file that needs to be modified, is not being used by another user**    
+
 1. Select the OS IMG file that needs to be modified and map the partitions using the following command    
 `kpartx -av <img_file>`    
 
