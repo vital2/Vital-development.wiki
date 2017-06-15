@@ -8,7 +8,8 @@
 [Course creation](https://github.com/vital2/virtual_lab/wiki/New-course-creation)   
 [Technology Stack](https://github.com/vital2/virtual_lab/wiki/Technology-Stack)   
 [Cloning IMG files](https://github.com/vital2/virtual_lab/wiki/Cloning-IMG-files)    
-[VM types and features](https://github.com/vital2/virtual_lab/wiki/VM-Types-and-Features)        
+[VM types and features](https://github.com/vital2/virtual_lab/wiki/VM-Types-and-Features)     
+[using kpartx](https://github.com/vital2/virtual_lab/wiki/Modifying-IMG-files-using-kpartx)       
 
 **Vital Features**  
 [Database Schema](https://github.com/vital2/virtual_lab/wiki/Vital-database-schema-diagram)  
