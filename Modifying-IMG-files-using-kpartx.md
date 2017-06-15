@@ -8,7 +8,7 @@ The kpartx utility can be used to modify the file system in the guest OS image f
 2. Mount the partitions on the host using    
 `mount /dev/mapper/loop0p1 /mnt/tmp/`    
 
-3. **cd** into `/mnt/tmp` and do an **ls** to see if you can see the contents of the file system of the OS that you wish to modify    
+3. **cd** into `/mnt/tmp` and do an **ls** to see if you can see the contents of the file system of the OS image that you wish to modify    
 
 4. Once inside the `/mnt/tmp` folder, change the root so that any accidental modifications of the host OS can be avoided. This can be done by    
 `chroot /mnt/tmp`    
