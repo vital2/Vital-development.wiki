@@ -19,6 +19,7 @@ The kpartx utility can be used to modify the file system in the guest OS image f
 
 7. Unmount the guest OS file system by typing    
 `umount /mnt/tmp/`    
+
 **NOTE: Make sure that this command is run outside of the `/mnt/tmp/` directory or it can throw an error. If the umount is not done properly, it might create problems for another user while using the same guest OS image.**    
 
 8. In the end, remove the mappings of the guest OS file system by using    
