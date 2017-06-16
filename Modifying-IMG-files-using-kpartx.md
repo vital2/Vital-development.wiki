@@ -17,7 +17,7 @@ The kpartx utility can be used to modify the file system in the guest OS image f
 
 6. Once the changes are complete, type `exit` to get out of the changed root.  
 
-7. Close out any editors of files in /mnt/tmp nd cd to a directory outside of /mnt/tmp  
+7. Close out any editing of files in /mnt/tmp and cd to a directory outside of /mnt/tmp  
 
 8. Unmount the guest OS file system by typing    
 `umount /mnt/tmp/`    
