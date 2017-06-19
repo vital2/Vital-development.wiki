@@ -17,15 +17,15 @@ Finally, press W (this will write any changes to disk)
 
 Step5: Format new disk by running command "sudo mkfs.ext4 /dev/xvdb1"   
 
-Step6: Run command "sudo blkid /dev/xvdb1" and note the UUID number.
+Step6: Run command "sudo blkid /dev/xvdb1" and note the UUID number.    
 (output looks like - " /dev/sdb1: UUID="2115bee4-c800-41f5-bcbd-50c64cf843ac" TYPE="ext4" ")
 
-Step7: Run command "sudo gedit /etc/fstab" and add the UUID with mount path to fstab file to mount disk on reboot.
+Step7: Run command "sudo gedit /etc/fstab" and add the UUID with mount path to fstab file to mount disk on reboot.    
 ( The entry should look like "UUID=2115bee4-c800-41f5-bcbd-50c64cf843ac /media/DataDisk1 ext4 defaults 0 2")
 
-Step 9: Execute below commands
-sudo mkdir /media/DataDisk1
-sudo chmod -R 777 /media/DataDisk1
-sudo mount -a
+Step 9: Execute below commands    
+    sudo mkdir /media/DataDisk1    
+    sudo chmod -R 777 /media/DataDisk1     
+    sudo mount -a     
 
 Finally, reboot the VM and now the additional drive can be accessed.
