@@ -1,4 +1,4 @@
-Step1: On the Xen machine create a new disk of size 30GB using command 
+Step1: On the Xen machine create a new disk of size 30GB using command   
 "qemu-img create -f qcow2 -o compat=0.10 DataDisk1.qcow 30G"
 
 Step2: Add new disk to the configuration file
