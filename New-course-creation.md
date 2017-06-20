@@ -48,9 +48,9 @@ Keep in mind that a single entry for a particular VM in the **vital_network_conf
 
 **5. Bringing up the network**
 
-Once we have configured the virtual network, we need to bring them up on the Xen server. We will be running a few commands for that. However, before doing this make sure that the status of teh course in the **vital_course** is set to **ACTIVE**.
+Once we have configured the virtual network, we need to bring up the course bridge on each Xen server. We will be running a few commands for that. However, before doing this make sure that the status of teh course in the **vital_course** is set to **ACTIVE**.
 
-Once this is ensured run the following command on each Xen server. 
+Once this is ensured run the following command on **EACH** Xen server. 
 
 `sudo start vital_on_xen_start` 
 
