@@ -12,7 +12,8 @@ Once the type id and the course_id are known, we can start editing the **vital_v
 
 **2. Creating the conf file**
 
-The clean conf files for all the courses in the system lie in `/mnt/vlab-datastore/vital/vm_conf/clean`. 
+The clean conf files for all the courses in the system lie in    
+ `/mnt/vlab-datastore/vital/vm_conf/clean`    
 
 Navigate to this directory and pick up any existing conf file inside the clean folder. Open it in a text editor like nano or vim, edit it according to the requirements and simply save it under a new name. 
 
