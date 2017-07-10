@@ -8,7 +8,7 @@ After creating a course, the **vital_virtual_machine_type** table needs to be ch
 
 Once the type id and the course_id are known, we can start editing the **vital_virtual_machine** table. Create a new row in the table using the above information. Here, make note of the assigned unique **virtual_machine_id**.    
 
->**Each entry in the vital_virtual_machine table signifies a single VM. Hence, the number of new rows that are entered in the table should be equal to the number of VMs needed for the course**
+**Each entry in the vital_virtual_machine table signifies a single VM. Hence, the number of new rows that are entered in the table should be equal to the number of VMs needed for the course.**
 
 **2. Creating new conf files**
 
@@ -58,8 +58,13 @@ option lease  3600
 pidfile  /home/vlab_scpvmnet_conf/run/nat-<course_id>.pid    
 lease_file  /home/vlab_scp/vmnet_conf/leases/nat-<course_id>.leases    
 ```
+Save the modified file as *Nat-<course_id>.leases*.    
 
+The important thing to understand here is that each unique entry in the column *name* of the **vital_network_confiuration** table can be viewed as a single hub and each row in the table can be viewed as a connection to the hub.    
 
+The first entry that we create for the course in this table contains the VM that is connected to the course bridge and the column *is_course_net* is set to 't' or **true** (this is set to 'f' for all the entries following the first one).    
+
+Create the network by 
 
 **5. Bringing up the network**
 
