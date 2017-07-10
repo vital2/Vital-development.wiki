@@ -8,7 +8,7 @@ After creating a course, the **vital_virtual_machine_type** table needs to be ch
 
 Once the type id and the course_id are known, we can start editing the **vital_virtual_machine** table. Create a new row in the table using the above information. Here, make note of the assigned unique **virtual_machine_id**.    
 
->>Each entry in the vital_virtual_machine table signifies a single VM. Hence, the number of new rows that are entered in the table should be equal to the number of VMs needed for the course
+**Each entry in the vital_virtual_machine table signifies a single VM. Hence, the number of new rows that are entered in the table should be equal to the number of VMs needed for the course**
 
 **2. Creating new conf files**
 
