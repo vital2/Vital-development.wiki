@@ -60,11 +60,9 @@ lease_file  /home/vlab_scp/vmnet_conf/leases/nat-<course_id>.leases
 ```
 Save the modified file as *Nat-<course_id>.leases*.    
 
-The important thing to understand here is that each unique entry in the column *name* of the **vital_network_confiuration** table can be viewed as a single hub and each row in the table can be viewed as a connection to the hub.    
+The important thing to understand here is that each **unique** entry in the column *name* of the **vital_network_confiuration** table can be viewed as a single hub and each row in the table can be viewed as a connection to the hub.    
 
-The first entry that we create for the course in this table contains the VM that is connected to the course bridge and the column *is_course_net* is set to 't' or **true** (this is set to 'f' for all the entries following the first one).    
-
-Create the network by 
+The first entry that we create for the course in this table contains the VM that is connected to the course bridge and the column *is_course_net* is set to 't' or true (this is set to 'f' for all the entries following the first one).    
 
 **5. Bringing up the network**
 
