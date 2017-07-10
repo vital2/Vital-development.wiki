@@ -1,1 +1,1 @@
-each xen
+Each virtual machine that you create would need some basic configurations to be performed before they 
