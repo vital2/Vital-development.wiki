@@ -32,7 +32,9 @@ To create a new qcow2 file, we will make use of the img file of the VM. The img 
 
 ssh into any of the xen servers and type in the following command to create a new qcow2 file
 
-`qemu-img create -f qcow2 -o compat=0.10,backing_file=/mnt/vlab-datastore/OS_images/file_name.img /mnt/vlab-datastore/vital/vm_dsk/clean/file_name.qcow`    
+```
+qemu-img create -f qcow2 -o compat=0.10,backing_file=/mnt/vlab-datastore/OS_images/file_name.img /mnt/vlab-datastore/vital/vm_dsk/clean/file_name.qcow
+```
 
 **NOTE: This command has to be carried out on any one of the Xen servers and NOT on the web server**
 
