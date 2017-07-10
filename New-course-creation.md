@@ -46,7 +46,7 @@ Now modify the .dhcpd files so that the DHCP server can assign an IP address to 
 
 Open up an existing .dhcpd file in a text editor and edit it using the course_id.  
 
-`
+```
 start  10.<course_id>.1.10    
 end  10.<course_id>.1.250    
 interface  bond0.<course_id>    
@@ -57,7 +57,7 @@ option domain  vital-nat-<course_id>
 option lease  3600    
 pidfile  /home/vlab_scpvmnet_conf/run/nat-<course_id>.pid    
 lease_file  /home/vlab_scp/vmnet_conf/leases/nat-<course_id>.leases    
-`
+```
 
 
 
