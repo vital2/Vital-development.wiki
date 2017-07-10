@@ -18,7 +18,7 @@ The clean conf files for all the courses in the system lie in
 
 Navigate to this directory and pick up any existing conf file inside the clean folder. Open it in a text editor like nano or vim, edit it according to the requirements and simply save it under a new name. Each VM in the course will have a separate conf file.    
 
-As a naming convention, we save all new conf files as *<course-id>_<vm-id>.conf*.   
+As a naming convention, we save all new conf files as *<course_id>_<vm_id>.conf*.   
 
 Once a student registers for a course, a new conf file is created outside the clean folder with the student_id appended to its name.    
 
