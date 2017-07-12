@@ -44,6 +44,10 @@ We follow the same naming convention for a qcow2 file as that of a conf file, th
 
 Next, we need to set up the network for the course. To do that, first, create a new entry in the **vital_network_configuration** table using the relevant course_id and the virtual_machine_id (this is the id of the VM that is connected to the course bridge).    
  
+The important thing to understand here is that each **unique** entry in the column *name* of the **vital_network_confiuration** table can be viewed as a single hub and each row in the table can be viewed as a connection to the hub.    
+
+The first entry that we create for the course in this table contains the VM that is connected to the course bridge and the column *is_course_net* is set to 't' or true (this is set to 'f' for all the entries following the first one).    
+
 Now modify the .dhcpd files so that the DHCP server can assign an IP address to the VM via the virtual interface connected to the course bridge. The .dhcpd files are stored in `/home/vlab_scp/vmnet_conf/vlab-natdhcp/`.    
 
 Open up an existing .dhcpd file in a text editor and edit it using the course_id.  
@@ -60,11 +64,7 @@ option lease  3600
 pidfile  /home/vlab_scpvmnet_conf/run/nat-<course_id>.pid    
 lease_file  /home/vlab_scp/vmnet_conf/leases/nat-<course_id>.leases    
 ```
-Save the modified file as *Nat-<course_id>.leases*.    
-
-The important thing to understand here is that each **unique** entry in the column *name* of the **vital_network_confiuration** table can be viewed as a single hub and each row in the table can be viewed as a connection to the hub.    
-
-The first entry that we create for the course in this table contains the VM that is connected to the course bridge and the column *is_course_net* is set to 't' or true (this is set to 'f' for all the entries following the first one).    
+Save the modified file as *Nat-<course_id>.leases*.        
 
 **5. Bringing up the network**
 
