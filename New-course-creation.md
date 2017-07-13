@@ -4,8 +4,16 @@ Before starting with creating a course, the network architecture of the course n
 
 The first table in the database that needs to be edited is **vital_course**.    
 Here is what each column in the table means    
-* __id__ - This is a 
-
+* __id__ - This is a unique id or __courseid__ that is assigned to each new course. This column is 
+* __name__ - This column will contain the full name of the course that is being created.    
+* __course_number__ - This column includes the course code as it is mentioned in Albert.    
+* __registration_code__ - 
+* __capacity__ - 
+* __start_date__ - 
+* __created_date__ - 
+* __status__ - 
+* __auto_shutdown_after__ - 
+* __allow_long_running_vms__ - 
 
 After creating a course, the **vital_virtual_machine_type** table needs to be checked. If the type of OS that we need for the VMs already exists in the table, then we can simply make note of the **type id** and move on to the next step. If this is not the case, then we need to create a new row inside this table and add a png image of the OS logo (i.e. ubuntu, debian, windows) in the **STATIC** folder of the source code on the server.    
 
