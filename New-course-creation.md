@@ -38,7 +38,7 @@ qemu-img create -f qcow2 -o compat=0.10,backing_file=/mnt/vlab-datastore/OS_imag
 
 **NOTE: This command has to be carried out on any one of the Xen servers and NOT on the web server**
 
-We follow the same naming convention for a qcow2 file as that of a conf file, that is, couse-id_vm-id.qcow. As with the conf files, a new qcow2 file is created outside the clean folder with the student_id appended to it after student registration.    
+We follow the same naming convention for a qcow2 file as that of a conf file, that is, <couseid_vmid>.qcow. As with the conf files, a new qcow2 file is created outside the clean folder with the student_id appended to it after student registration.    
 
 **4. Network Configuration**
 
