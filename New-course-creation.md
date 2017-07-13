@@ -4,20 +4,24 @@ Before starting with creating a course, the network architecture of the course n
 
 The first table in the database that needs to be edited is **vital_course**.    
 Here is what each column in the table means    
-* __id__ - This is a unique id or __courseid__ that is assigned to each new course. This column is 
+* __id__ - This is a unique id or the __courseid__ that needs to be assigned to each new course. 
 * __name__ - This column will contain the full name of the course that is being created.    
 * __course_number__ - This column includes the course code as it is mentioned in Albert.    
-* __registration_code__ - 
-* __capacity__ - 
-* __start_date__ - 
+* __registration_code__ - An entry in this column will serve as the registration code that students will need to enter in order to register for the course on vital.       
+* __capacity__ - The number in this column signifies the maximum number of students that can register for a given course.
+* __start_date__ - This is the date on which the course is expected to start.
 * __created_date__ - 
 * __status__ - 
-* __auto_shutdown_after__ - 
-* __allow_long_running_vms__ - 
+* __auto_shutdown_after__ - The number in this column signifies the number of hours after which all running vms that are idle, will be automatically shutdown.     
+* __allow_long_running_vms__ - The default value for this column should always be __'f'__ unless a course has special requirements that need vms to run indefinitely even in idle state. 
 
-After creating a course, the **vital_virtual_machine_type** table needs to be checked. If the type of OS that we need for the VMs already exists in the table, then we can simply make note of the **type id** and move on to the next step. If this is not the case, then we need to create a new row inside this table and add a png image of the OS logo (i.e. ubuntu, debian, windows) in the **STATIC** folder of the source code on the server.    
+After creating a course, the **vital_virtual_machine_type** table needs to be checked. If the types of OSes that we need for the VMs already exists in the table, then we can simply make note of the **typeid** and move on to the next step. If this is not the case, then we need to create an entry for the new OS inside this table and add a png image of the OS logo (i.e. ubuntu, debian, windows) in the **STATIC** folder of the source code.    
 
-Once the type id and the course_id are known, we can start editing the **vital_virtual_machine** table. Create a new row in the table using the above information. Here, make note of the assigned unique **virtual_machine_id**.    
+Once the type id and the course_id are known, we can start editing the **vital_virtual_machine** table. Here we will make use of the __courseid__ and __typeid__ noted in the above steps.    
+
+
+
+Create a new row in the table using the above information. Here, make note of the assigned unique **virtual_machine_id**.    
 
 **Each entry in the vital_virtual_machine table signifies a single VM. Hence, the number of new rows that are entered in the table should be equal to the number of VMs needed for the course.**
 
