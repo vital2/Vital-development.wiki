@@ -1,8 +1,11 @@
-Before starting with creating a course, the network architecture of the course need to known beforehand. For example, the types and number of VMs needed for the course, the number of interfaces to be set up for each VM and their img image files. Once everything is on the table, we can proceed with the course creation.
+Before starting with creating a course, the network architecture of the course needs to be known beforehand. For example, the types and number of VMs needed for the course, the number of interfaces to be set up for each VM and their img image files. Once everything is on the table, we can proceed with the course creation.
 
 **1. adding entries to the database**
 
-The first table in the database that needs to be edited is **vital_course**. Here, create a new entry in the table, for the new course and take note of the unique **course_id** that you have assigned to it.
+The first table in the database that needs to be edited is **vital_course**.    
+Here is what each column in the table means    
+* __id__ - This is a 
+
 
 After creating a course, the **vital_virtual_machine_type** table needs to be checked. If the type of OS that we need for the VMs already exists in the table, then we can simply make note of the **type id** and move on to the next step. If this is not the case, then we need to create a new row inside this table and add a png image of the OS logo (i.e. ubuntu, debian, windows) in the **STATIC** folder of the source code on the server.    
 
@@ -18,7 +21,7 @@ The clean conf files for all the courses in the system lie in
 
 Navigate to this directory and pick up any existing conf file inside the clean folder. Open it in a text editor like nano or vim, edit it according to the requirements and simply save it under a new name. Each VM in the course will have a separate conf file.    
 
-As a naming convention, we save all new conf files as *<course_id>_<vm_id>.conf*.   
+As a naming convention, we save all new conf files as *<courseid_vmid>.conf*.   
 
 Once a student registers for a course, a new conf file is created outside the clean folder with the student_id appended to its name.    
 
