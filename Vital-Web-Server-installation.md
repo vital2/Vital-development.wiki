@@ -79,14 +79,11 @@ Set read+write+execution permission for scripts folder and the 4 scripts in vita
 Update below scripts with correct IP's of the servers
 
 listen_xen_stats.sh sftp_account.sh on_web_server_startup.sh ws_course_network_startup.sh
-
-
-
+------------------------------------------------------
 python manage.py collectstatic
 #run this command in the vital virtualenv
-
-
-**7. mounting the remote file system***
+----------------------------------------------------------
+**8. mounting the remote file system at '/mnt/vlab-datastore'**
 
 Install dependencies (note: login to client and check the gluster version - server and client must match or server version should be higher)
 
@@ -108,7 +105,7 @@ To mount, 2 mount options available
 **NOTE**: For ensure the file system is mounted on reboot add entry to '/etc/fstab'.
 
 
-**8. Install python modules 
+**9. Install python modules**
 
 `workon vital`
 
@@ -120,4 +117,40 @@ NOTE: pillow installation can give trouble because of missing packages. Install 
 
 `sudo ln -s /usr/lib/x86_64-linux-gnu/libjpeg.so /usr/lib`
 
+**10. update /etc/postgresql/9.3/main/postgresql.conf file for listen_addresses (host ip config) and /etc/postgresql/9.3/main/pg_hba.conf for specify access**
 
+**11. Create symlinks in the /home directory**
+
+vlab_scp -> /mnt/vlab-datastore/vlab_scp
+
+OS_images -> /mnt/vlab-datastore/OS_images
+
+vmdsk -> /mnt/vlab-datastore/vmdsk
+
+**12. Update '/usr/share/postgresql-common/init.d-functions' to emit postgres-started event**
+
+**13. Update '/etc/init.d/apache2' to emit apache2 started and stopped events**
+
+**14. Add jobs to cron under '/etc/init.d'**
+
+**15. Create upstart jobs:**
+ 
+/etc/init/vital_listen_xen_stats.conf
+
+/etc/init/vital_on_server_start.conf
+
+/etc/init/vital_autostart_resources.conf
+
+**16. Enable root passwordless access to Xen servers**
+
+**17. Update sudoers file to give apache2 access to run SFTP management command as root**
+
+`sudo visudo`
+
+**18. Add entry for auto kill VM's**
+
+`sudo crontab -e`
+
+**19. Update cron under '/etc/init.d'**
+
+**20. **
