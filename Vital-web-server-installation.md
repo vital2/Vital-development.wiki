@@ -6,11 +6,11 @@ Ensure that the installed version of Python is 2.7.x
 
 **1. Install the necessary packages**
 
-Install apache2 web server, postres, vlan, pip package management system, 
+Install apache2 web server, postres, vlan, pip package management system, nfs 
 
 `sudo apt-get update`
 
-`sudo apt-get install postgresql postgresql-contrib apache2 vlan python-pip`
+`sudo apt-get install postgresql postgresql-contrib apache2 vlan python-pip nfs-common`
 
 `sudo pip install -U pip setuptools`
 
@@ -52,9 +52,9 @@ Create user rdj259  and make directory vital2.0
 
 `mkdir /home/rdj259/vital2.0`
 
-**5.Under /home/rdj259, database configuration file 'config.ini' needs to be added**
+**5. Under /home/rdj259, database configuration file 'config.ini' needs to be added**
 
-**6.Create required directories to store source and log and grant READ & WRITE permissions to these**
+**6. Create required directories to store source and log and grant READ & WRITE permissions to these**
 
 `mkdir /home/rdj259/vital2.0/source`
 
@@ -62,7 +62,7 @@ Create user rdj259  and make directory vital2.0
 
 `mkdir /var/log/vital` 
 
-**7.Download virtual_lab code from GitHub and create vital_static folder to serve static files**
+**7. Download virtual_lab code from GitHub and create vital_static folder to serve static files**
 
 Install git in the vital virtual environment
 
@@ -85,5 +85,39 @@ listen_xen_stats.sh sftp_account.sh on_web_server_startup.sh ws_course_network_s
 python manage.py collectstatic
 #run this command in the vital virtualenv
 
+
+**7. mounting the remote file system***
+
+Install dependencies (note: login to client and check the gluster version - server and client must match or server version should be higher)
+
+`sudo apt-get install attr`
+
+`sudo apt-get install glusterfs-common`
+
+`sudo apt-get install glusterfs-client`
+
+
+To mount, 2 mount options available
+
+`mount -t glusterfs gusterfs1-dev:volume1 /mnt/vlab-datastore`
+
+(or)
+
+`mount -t nfs gusterfs1-dev:volume1 /mnt/vlab-datastore`
+
+**NOTE**: For ensure the file system is mounted on reboot add entry to '/etc/fstab'.
+
+
+**8. Install python modules 
+
+`workon vital`
+
+List of all necessary packages can be obtained from requirements.txt in virtual_lab/vital_site. **Install these into 'vital' virtual environment
+
+NOTE: pillow installation can give trouble because of missing packages. Install below packages.
+
+`sudo apt-get install libtiff5-dev libjpeg8-dev zlib1g-dev libfreetype6-dev liblcms2-dev libwebp-dev tcl8.6-dev tk8.6-dev python-tk`
+
+`sudo ln -s /usr/lib/x86_64-linux-gnu/libjpeg.so /usr/lib`
 
 
