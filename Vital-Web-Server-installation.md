@@ -79,10 +79,7 @@ Set read+write+execution permission for scripts folder and the 4 scripts in vita
 Update below scripts with correct IP's of the servers
 
 listen_xen_stats.sh sftp_account.sh on_web_server_startup.sh ws_course_network_startup.sh
-------------------------------------------------------
-python manage.py collectstatic
-#run this command in the vital virtualenv
-----------------------------------------------------------
+
 **8. mounting the remote file system at '/mnt/vlab-datastore'**
 
 Install dependencies (note: login to client and check the gluster version - server and client must match or server version should be higher)
@@ -153,4 +150,26 @@ vmdsk -> /mnt/vlab-datastore/vmdsk
 
 **19. Update cron under '/etc/init.d'**
 
-**20. **
+**20. Preparing database for vital system**
+
+Under directory run below command in vital virtualenv
+
+`python manage.py collectstatic`
+
+Create a new user postgres.
+
+`sudo -u postgres psql`
+
+Set password (This should match the password provided in the config.ini file
+#to enter postgres
+create database vital_db;
+#create a database first
+\dt
+#check the available relations
+\connect vital_db
+#to connect to a database
+\q
+# exit postgres
+
+
+
