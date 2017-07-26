@@ -182,7 +182,7 @@ Create a database first and exit.
 
 **24. Apache files need to be prepared for hosting the site '/etc/apache2/sites-enabled' &'etc/apache2/sites-available'**
 
-**25. Finally, restart Apache2, postgres and run the upstart jobs
+**25. Finally, restart Apache2, postgres and run the upstart jobs**
 
 `/etc/init.d/postgresql restart`
 
