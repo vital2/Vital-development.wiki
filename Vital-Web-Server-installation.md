@@ -160,16 +160,38 @@ Create a new user postgres.
 
 `sudo -u postgres psql`
 
-Set password (This should match the password provided in the config.ini file
-#to enter postgres
-create database vital_db;
-#create a database first
-\dt
-#check the available relations
-\connect vital_db
-#to connect to a database
-\q
-# exit postgres
+Set password for this user (This should match the password provided in the config.ini file)
 
+`\password`
 
+Create a database first and exit.
 
+`create database vital_db;`
+
+`exit postgres`
+
+**21. Provide read+write+execute permissions to the directory '/home/rdj259/vital2.0/'**
+
+**22. navigate to directory '/home/rdj359/vital2.0/source/virtual_lab/vital_site/' andrun commands to build database tables.
+
+`python manage.py makemigrations`
+
+`python manage.py migrate`
+
+**23. Populate /var/www/interim/**
+
+**24. Apache files need to be prepared for hosting the site '/etc/apache2/sites-enabled' &'etc/apache2/sites-available'**
+
+**25. Finally, restart Apache2, postgres and run the upstart jobs
+
+`/etc/init.d/postgresql restart`
+
+`/etc/init.d/apache2 restart`
+
+`sudo start /etc/init/vital_listen_xen_stats` (on vital machine)
+
+`sudo start /etc/init/vital_xen_api` (on xen machine)
+
+**26. Add users to /etc/ssh/sshd_config to enable ssh access to the system**
+
+**27. Install busybox**
