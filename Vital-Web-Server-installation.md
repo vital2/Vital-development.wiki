@@ -29,7 +29,7 @@ Add environment variable to ~/.bashrc
 
 Run below command to create new virtual environment
 
-`mkvirtualenv env1`
+`mkvirtualenv vital`
 
 Next, reload the profile
 
