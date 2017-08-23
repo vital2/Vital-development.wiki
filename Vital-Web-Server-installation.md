@@ -14,6 +14,8 @@ Install apache2 web server, postres, vlan, pip package management system, nfs
 
 `sudo pip install -U pip setuptools`
 
+`sudo apt install libapache2-mod-php`
+
 **2. Install Virtual environment and create virtual enviornment 'vital'**
 
 As a ROOT user run the following commands.
