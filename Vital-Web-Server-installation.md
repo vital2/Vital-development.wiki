@@ -172,7 +172,7 @@ Create a database first and exit.
 
 **21. Provide read+write+execute permissions to the directory '/home/rdj259/vital2.0/'**
 
-**22. navigate to directory '/home/rdj359/vital2.0/source/virtual_lab/vital_site/' andrun commands to build database tables.
+**22. navigate to directory '/home/rdj359/vital2.0/source/virtual_lab/vital_site/' and run commands to build database tables.**
 
 `python manage.py makemigrations`
 
