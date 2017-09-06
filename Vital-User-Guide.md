@@ -10,16 +10,16 @@ _3. Computer Networks (CS GY 6843)_
 ***Supported browser versions*** 
 
 _Windows OS:_
-* Firefox - 52.0 and above
+* Firefox - 52.0
 * Chrome - Version 56.0.2924.87 and above
 * Microsoft Edge - 38.14393.0.0and above
 
 _Ubuntu OS:_
-* Firefox - 51.0.1 and above
+* Firefox - 51.0.1
 * Google Chrome - Version 56.0.2924.87 and above
 
 _Mac OS:_
-* Firefox - 51.0.1 and above
+* Firefox - 51.0.1
 * Google Chrome - 56.0.2924.87 and above
 
 ***
