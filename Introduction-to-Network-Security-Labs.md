@@ -14,33 +14,33 @@ Each student is assigned seven individual VMs with two dedicated network segment
 
 Here is a brief description about the VM’s and the services they run.
 
-1. **Kali** - _user-id/password_: student/student
+1. **Kali** - _user-id/password_: root/toor    
 Kali Linux is a Debian-derived Linux distribution designed for digital forensics and penetration
 testing. OpenVAS 9.0 is also installed on Kali and can be accesses at https://localhost:9392
 
-1. **Internal Linux** - username/password : student/student
+1. **Internal Linux** - username/password : student/student    
 The internal machine is an Ubuntu 16.04.2 LTS machine with wireshark and scapy installed.
 This machine is behind the internal router and can only access (or be accessed) the student
 network if the internal router is turned on.
 
-1. **Ubuntu (linux_student)** - username/password: student/student
+1. **Ubuntu (linux_student)** - username/password: student/student    
 This is a basic Ubuntu 16.04.2 LTS machine with various networking analysis and security tools
 installed.
 
-1. **Win XP (xp)** – username/password: poly/[BLANK PASSWORD]
+1. **Win XP (xp)** – username/password: poly/[BLANK PASSWORD]    
 This is a basic Windows XP machine with various applications installed for class.
 
-1. **Metasploitable2** - username/password : msfadmin/msfadmin
+1. **Metasploitable2** - username/password : msfadmin/msfadmin    
 The Metasploitable virtual machine is an intentionally vulnerable version of Ubuntu Linux
 designed for testing security tools and demonstrating common vulnerabilities. You can read
 more about the vulnerabilities in this VM at https://community.rapid7.com/docs/DOC-1875
 
-1. **External router (rtr):** - _username/password_: student/student
+1. **External router (rtr):** - _username/password_: student/student    
 External router is needed to access network resources which are outside the student network
 (ie, other VITAL servers). This machine also provides DHCP and DNS for the student network
 and should be turned on first if networking needs to be enables on the student network
 
-1. **Internal router (int-rtr):** - _username/password_: student/student
+1. **Internal router (int-rtr):** - _username/password_: student/student    
 Internal router is needed to access the internal machines from the student network and vice
 versa.
 
