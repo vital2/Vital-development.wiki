@@ -22,7 +22,7 @@ The services running on each router is listed below:
 troubleshooting, analysis, software and communications protocol development, and
 education.
 
-* **Scapy**__- Scapy is a powerful interactive packet manipulation program. It is able to forge or
+* **Scapy**- Scapy is a powerful interactive packet manipulation program. It is able to forge or
 decode packets of a wide number of protocols, send them on the wire, capture them,
 match requests and replies, and much more. It can easily handle most classical tasks
 like scanning, tracerouting, probing, unit tests, attacks or network discovery (it can
