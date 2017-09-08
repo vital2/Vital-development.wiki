@@ -1,4 +1,4 @@
-The ___Vital platform___ provides students a private cloud of virtual machines to have a hands-on experience of topics covered in class. Vital will act as a single hands-on platform for multiple courses. Vital can be accessed at [http://vital.engineering.nyu.edu/vital](https://vital.engineering.poly.edu/vital)
+The ___Vital platform___ provides students a private cloud of virtual machines to have a hands-on experience of topics covered in class. Vital will act as a single hands-on platform for multiple courses. Vital can be accessed at [https://vital.engineering.nyu.edu/vital](https://vital.engineering.poly.edu/vital)
 
 __Remember to always shutdown your VMs and logoff from Vital after you are done with the assignment/task. Do not leave the VMs running!!__
 
