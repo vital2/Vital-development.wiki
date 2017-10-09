@@ -8,9 +8,7 @@ This guide explains the private cloud infrastructure which is setup for Network 
 
 Each student is assigned seven individual VMs with two dedicated network segments. This configuration will be used throughout the class, although not all VMs will be used for all labs. Above is the network map of the various systems and how they are connected. There is also a vulnerable VM which is shared by all students called **Fakebook** which can be accessed at _http://fakebook.vlab.local_
 
-***Network Security Labs
-
-**DHCP Starvation Attack** - <https://github.com/vital2/virtual_lab/blob/master/vital_site/blog-resources/Network_Security_Labs/DHCP_Starvation.pdf>
+***
 
 ***Virtual Machines***
 
