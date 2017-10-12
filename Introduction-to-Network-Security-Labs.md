@@ -10,6 +10,12 @@ Each student is assigned seven individual VMs with two dedicated network segment
 
 ***
 
+***Labs***
+
+1. 
+
+***
+
 ***Virtual Machines***
 
 Here is a brief description about the VM’s and the services they run.
