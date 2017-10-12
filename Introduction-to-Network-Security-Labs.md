@@ -12,7 +12,7 @@ Each student is assigned seven individual VMs with two dedicated network segment
 
 ***Labs***
 
-1. 
+1. [DHCP starvation](https://github.com/vital2/virtual_lab/blob/master/vital_site/blog-resources/DHCP%20Starvation.pdf)    
 
 ***
 
