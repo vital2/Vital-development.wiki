@@ -3,6 +3,10 @@ Each Student is assigned one Kali VM, one Linux VM and 4 router VMs in the follo
 <img src="https://github.com/vital2/virtual_lab/blob/master/vital_site/blog-resources/CN_Network_Final.jpg" width="600">
 
 The Connections (IP assignments) and services have not been configured and the student is expected to build and configure the network as the course progresses and labs are assigned.
+***
+***Computer Networking Labs
+
+***
 
 Here is a brief description about the VM’s and the services they run.
 
