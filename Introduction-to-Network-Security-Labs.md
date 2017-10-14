@@ -10,7 +10,7 @@ Each student is assigned seven individual VMs with two dedicated network segment
 
 ***
 
-***Labs***
+***Network Security Labs***
 
 1. [DHCP starvation](https://github.com/vital2/virtual_lab/blob/master/vital_site/blog-resources/DHCP%20Starvation.pdf)  
 2. [Port Scanning](https://github.com/vital2/virtual_lab/blob/master/vital_site/blog-resources/Port%20Scanning.pdf)
