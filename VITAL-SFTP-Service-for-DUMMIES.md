@@ -11,20 +11,23 @@
 
 4. Every SFTP account created has a 'home' directory users can upload to or download from.
 
+
 **Accessing your SFTP account from any Linux machine(including VM's)**
 
 Open Linux terminal and use command `sftp net_id@128.238.77.36` to connect to SFTP service.
 
-Use `put file_name` and `get file_name` to upload and retrieve files respectively.   
-
-Some useful commands:
-
-`lls` command provides the list of directories and files on the host machine.
-
-`lcd /path/` is used the current working directory of the host machine. 
-
-`lpwd` gives the path of the current working directory on the host machine.
 
 **Accessing your SFTP account from any Windows machine(including VM's)**
 
-Open PSFTP client that is installed along with Putty. Use command `open 128.238.77.36`   
+Open PSFTP client that is installed along with Putty. Use command `open 128.238.77.36` and enter login credentials.
+
+
+**Some useful commands:**
+
+1. `lls` command provides the list of directories and files on the host machine.
+
+2. `lcd /path/` is used the current working directory of the host machine. 
+
+3. `lpwd` gives the path of the current working directory on the host machine.
+
+4.  Use `put file_name` and `get file_name` to upload and retrieve files respectively.   
