@@ -5,7 +5,7 @@
 
 1. SFTP account has the same password as your VITAL account and will be updated if you update the VITAL account password.
 
-2. Kindly ensure your machine/VM has an IP address before attempting to connecting to the SFTP server.
+2. Ensure your machine/VM has an IP address before attempting to connecting to the SFTP server.
 
 3. Some course networks require an external router to be turned ON first before you can access your SFTP account.
 
