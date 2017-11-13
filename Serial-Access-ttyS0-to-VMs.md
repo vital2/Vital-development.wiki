@@ -2,8 +2,9 @@ Get a console connection to the VM directly on Xen (without noVNC).
 
 1. Configure base image of the VM for console access by editing the ***/etc/default/grub*** file.
 
--  Ensure that the below configuration lines are in the file.
-`GRUB_TIMEOUT=1`
+   -  Ensure that the below configuration lines are in the file.
+   
+      `GRUB_TIMEOUT=1`
 
 `GRUB_CMDLINE_LINUX="console=tty1 console=ttyS0,115200"`
 
