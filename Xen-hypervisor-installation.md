@@ -28,6 +28,8 @@ Next, we need to navigate to `/etc/default/grub` and update the file
 
 **4. Updating hosts**
 
+Navigate to `/etc/hosts` and update entries for all Vital related hosts.
+
 **5. Installing GlusterFS client**
 
 First, install the GlusterFS client application by typing in
@@ -44,7 +46,7 @@ Now we can mount the GlusterFS remote storage in this directory by typing in
 
 To check whether glusterFS is mounted in the correct location, we can use the **_df_** command.
 
-Additionally, we can also login to one of the Gluster machines(say 128.238.66.30) and probe the other one by typing in
+Additionally, we can also login to one of the Gluster machines(say 128.238.66.30) and probe the other one by typing in __(need to specify how to login)__
 
 `sudo gluster peer probe 128.238.66.40` 
 
@@ -87,7 +89,7 @@ Now we are ready to create the Vital virtual environment on Xen.
 
 **8. Creating the Vital virtual environment**
 
-Create a virtual environment called **_Vital_** inside the `/home/rdj259/` directory. To create a virtual environment we use the command 
+Create a virtual environment called **_Vital_** inside the `/home/vital/` directory. To create a virtual environment we use the command  __(Maybe this need to be updated. Check)__
 
 `mkvirtualenv vital`
 
@@ -126,6 +128,8 @@ To check whether proper access is granted to folder, use
 **10. Updating on_xen_startup.sh**
 
 **11. Updating config.ini file**
+
+Verify the IP address of the machine is the set to the address of the machine.
 
 **12. Giving Xen access to the database**
 
