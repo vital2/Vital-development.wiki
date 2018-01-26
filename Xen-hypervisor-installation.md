@@ -1,4 +1,4 @@
-**1. Installing the Xen package**
+**1. Installing the Xen package from Repository**
 
 The Xen-hypervisor package can be installed by using
 
@@ -13,6 +13,29 @@ After reboot, the Xen-hypervisor should be successfully installed. You can use
 `sudo xl list`
 
 to ensure that dom0 is running on Xen.
+
+**1. Installing the Xen package Manually**
+
+The package can be installed manually by following the instructions at 
+https://wiki.xenproject.org/wiki/Compiling_Xen_From_Source
+
+After the successful download of the source code you will need to follow the below instructions for a successful compilation (as of Xen v4.10).
+
+Get the lzma libraries not on the official repo as it still won’t help follow the following steps for lzma
+
+`wget http://tukaani.org/xz/xz-5.2.2.tar.gz
+cd xz-5.2.2
+./configure
+make && make install`
+
+Then install the systemd development library
+
+`apt-get install libsystemd-dev`
+
+Finally compile and install the code
+
+`./configure --enable-systemd --prefix=/usr/lib/xen-4.10/ --libdir=/usr/lib
+make && make install`
 
 **2.Installing bridge-utils**
 
@@ -138,21 +161,3 @@ On the Web Server navigate to `/etc/postgresql/<<version>>/main/pg_hba.conf` and
 **13. Updating Xen's IP address**
 
 **14. Creating upstart jobs**
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
