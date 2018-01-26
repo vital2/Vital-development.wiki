@@ -23,7 +23,8 @@ After the successful download of the source code you will need to follow the bel
 
 Get the lzma libraries not on the official repo as it still won’t help follow the following steps for lzma
 
-```wget http://tukaani.org/xz/xz-5.2.2.tar.gz
+```
+wget http://tukaani.org/xz/xz-5.2.2.tar.gz
 cd xz-5.2.2
 ./configure
 make && make install
@@ -35,7 +36,8 @@ Then install the systemd development library
 
 Finally compile and install the code
 
-```./configure --enable-systemd --prefix=/usr/lib/xen-4.10/ --libdir=/usr/lib
+```
+./configure --enable-systemd --prefix=/usr/lib/xen-4.10/ --libdir=/usr/lib
 make && make install
 ```
 
