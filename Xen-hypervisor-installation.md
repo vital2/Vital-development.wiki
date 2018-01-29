@@ -14,10 +14,10 @@ After reboot, the Xen-hypervisor should be successfully installed. You can use
 
 to ensure that dom0 is running on Xen.
 
-*Installing the Xen package Manually*
+**Installing the Xen package Manually**
 
 The package can be installed manually by following the instructions at 
-https://wiki.xenproject.org/wiki/Compiling_Xen_From_Source
+(https://wiki.xenproject.org/wiki/Compiling_Xen_From_Source)
 
 After the successful download of the source code you will need to follow the below instructions for a successful compilation (as of Xen v4.10).
 
@@ -89,9 +89,10 @@ To install pip, use
 
 Now we can use pip to install virtualenv and the virtualenv wrapper
 
-`pip install virtualenv`
-
-`pip install virtualenvwrapper`
+```
+pip install virtualenv
+pip install virtualenvwrapper
+```
 
 The virtualenv package enables the creation of an isolated Python virtual environment such that there is no conflict between the dependencies of different projects. The virtualenv wrapper is an additional set of commands that makes working with virtualenv much easier. 
 
@@ -150,18 +151,24 @@ Inside this directory is another directory named **_scripts_**. Execution access
 
 `chmod -X scripts`
 
-To check whether proper access is granted to folder, use 
+To check whether proper access is granted to folder, use `ls -l`
 
 **10. Updating on_xen_startup.sh**
 
 **11. Updating config.ini file**
 
-Verify the IP address of the machine is the set to the address of the machine.
+Verify the IP address of the machine is the set to the address of the machine, teh IP Address of the SFTP servers being used.
 
 **12. Giving Xen access to the database**
 
-On the Web Server navigate to `/etc/postgresql/<<version>>/main/pg_hba.conf` and verify that the access login permissions are provided for the Xen Server IP's.
+On the Web Server navigate to ` cd /etc/postgresql/<<version>>/main/pg_hba.conf` and verify that the access login permissions are provided for the Xen Server IP's.
 
 **13. Updating Xen's IP address**
 
+Update the ip address of the created Xen Machines in the `/etc/host`, `/<<vital_home>>/config.ini` files of the web server and the Xen Machines.
+
 **14. Creating upstart jobs**
+
+Navigate to the systemd folder of the **Xen Machine** `cd /etc/systemd/system/` and check whether the services for the Vital Jobs are present, if not copy them from an existing vital installation.
+
+Finally restart the apache2 service `sudo systemctl restart apache2` on the **web server** to pickup the updated changes.

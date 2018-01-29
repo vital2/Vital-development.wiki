@@ -19,8 +19,6 @@ After creating a course, the **vital_virtual_machine_type** table needs to be ch
 
 Once the type id and the course_id are known, we can start editing the **vital_virtual_machine** table. Here we will make use of the __courseid__ and __typeid__ noted in the above steps.    
 
-
-
 Create a new row in the table using the above information. Here, make note of the assigned unique **virtual_machine_id**.    
 
 **Each entry in the vital_virtual_machine table signifies a single VM. Hence, the number of new rows that are entered in the table should be equal to the number of VMs needed for the course.**
@@ -62,6 +60,8 @@ Next, we need to set up the network for the course. To do that, first, create a 
 The important thing to understand here is that each **unique** entry in the column *name* of the **vital_network_confiuration** table can be viewed as a single hub and each row in the table can be viewed as a connection to the hub.    
 
 The first entry that we create for the course in this table contains the VM that is connected to the course bridge and the column *is_course_net* is set to 't' or true (this is set to 'f' for all the entries following the first one).    
+
+Create new entries in the **vital_local_network_mac_address** table having the details of the macid to be assigned to the interfaces of the virtual machines with the **network_configuration_id** corresponding to the id of the created fields in the **vital_network_configuration** table. This should also correspond to the number of interfaces on the created machines apart from the one connected to the course bridge.
 
 Now modify the .dhcpd files so that the DHCP server can assign an IP address to the VM via the virtual interface connected to the course bridge. The .dhcpd files are stored in `/home/vlab_scp/vmnet_conf/vlab-natdhcp/`.    
 
