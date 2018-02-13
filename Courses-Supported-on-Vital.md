@@ -1,6 +1,4 @@
-This guide explains the private cloud infrastructure which is setup for Network Security labs. This entire private cloud is set up on the Vital platform and each student gets the exact same replica.
 
-***
 
 ***Network Security***  
 
