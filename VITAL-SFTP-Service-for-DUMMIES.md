@@ -22,6 +22,9 @@ Open Linux terminal and use command `sftp net_id@128.238.77.36` to connect to SF
 Open PSFTP client that is installed along with Putty. Use command `open 128.238.77.36` and enter login credentials.
 
 
+**Note: You can now use `VLAB-SFTP.ENGINEERING.NYU.EDU` to reach the SFTP server.
+
+
 **Some useful commands:**
 
 1. `lls` command provides the list of directories and files on the host machine.
