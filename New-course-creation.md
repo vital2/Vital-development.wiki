@@ -87,7 +87,7 @@ Once we have configured the virtual network, we need to bring up the course brid
 
 Once this is ensured run the following command on **EACH** Xen server. 
 
-`sudo start vital_on_xen_start` 
+`sudo systemctl restart vital_on_xen_start` 
 
 What this command essentially does is, run the on_xen_startup.sh script in the xen-api folder and bring up the entire course network for the course on Xen and create all the necessary bonds. In case of errors, we can always check the log file. To access the log file just type in 
 
@@ -95,7 +95,7 @@ What this command essentially does is, run the on_xen_startup.sh script in the x
 
 We also need to set up communication lines between the Xen server and the web server. In other words, we need to create bonds on the web server too. To do this, we run the following command on the web server which executes the on_web_server_startup.sh script. 
 
-`sudo start vital_on_sever_start`
+`sudo systemctl restart vital_on_sever_start`
 
 If everything goes fine you will see the course bond being created without any problems. In case of errors, check the logs by 
 
