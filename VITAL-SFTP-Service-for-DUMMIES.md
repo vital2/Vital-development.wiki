@@ -36,5 +36,7 @@ Open PSFTP client that is installed along with Putty. Use command `open 128.238.
 4.  Use `put file_name` and `get file_name` to upload and retrieve files respectively. 
 
 5.  SFTP allows recursive copy if the destination directory already exists. Create a directory with the same name as that you are trying to copy. Use the recursive command.
+
          `sftp> mkdir Documents`
+
          `sftp> put -r Documents`  
