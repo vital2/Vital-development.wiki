@@ -141,7 +141,7 @@ If the user has forgotten his/her password, they can use the Can't access accoun
 On successful activation of account on vital, the user will receive a welcome mail with sftp details specified. __As mentioned earlier, the sftp password will be same as the vital account password.__ User needs to be logged into the NYU Network (either On Campus Network or via NYU VPN) to access the SFTP Server.
 
 Format `sftp sftp_user_account@sftp_server_host`   
-Example `sftp jd1234@128.238.66.35`  # check your mail for this detail
+Example `sftp jd1234@128.238.77.36`  # check your mail for this detail
 
 ***
 
