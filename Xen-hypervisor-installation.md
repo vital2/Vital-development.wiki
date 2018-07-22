@@ -180,7 +180,7 @@ Verify the IP address of the machine is the set to the address of the machine, t
 
 **11. Giving Xen access to the database**
 
-On the PostgreSQL installation navigate to ` cd /etc/postgresql/<<version>>/main/pg_hba.conf` and verify that the access login permissions are provided for the Xen Server IP's.
+On the PostgreSQL installation navigate to `cd /etc/postgresql/<<version>>/main/pg_hba.conf` and verify that the access login permissions are provided for the Xen Server IP's.
 
 **12. Updating Xen's IP address**
 
