@@ -174,21 +174,19 @@ Inside this directory is another directory named **_scripts_**. Execution access
 
 To check whether proper access is granted to the folder, use `ls -l`
 
-**10. Updating on_xen_startup.sh**
-
-**11. Updating config.ini file**
+**10. Updating config.ini file**
 
 Verify the IP address of the machine is the set to the address of the machine, the IP Address of the SFTP servers being used.
 
-**12. Giving Xen access to the database**
+**11. Giving Xen access to the database**
 
 On the PostgreSQL installation navigate to ` cd /etc/postgresql/<<version>>/main/pg_hba.conf` and verify that the access login permissions are provided for the Xen Server IP's.
 
-**13. Updating Xen's IP address**
+**12. Updating Xen's IP address**
 
 Update the IP address of the created Xen Machines in the `/etc/host`, `/<<vital_home>>/config.ini` files of the web server and the Xen Machines.
 
-**14. Creating upstart jobs**
+**13. Creating upstart jobs**
 
 Navigate to the systemd folder of the **Xen Machine** `cd /etc/systemd/system/` and check whether the services for the Vital Jobs are present, if not copy them from an existing vital installation. Or if you're installing for the first time follow the below steps
 
