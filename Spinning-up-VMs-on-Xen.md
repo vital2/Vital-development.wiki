@@ -27,15 +27,15 @@ For example, to create a metasploitable2 VM, type in
 You need to note down the ID that is assigned to the VM you created from that list. 
 
 4. Once you have the VM ID, run the following command to know on which vnc port is the VM being hosted    
-`xenstore-read /local/domain/vm-id/console/vnc-port`    
+`xenstore-read /local/domain/<<vm-id>>/console/vnc-port`    
 Replace the vm-id with the ID noted in the previous step and a port number value will be returned.    
 <img src="https://github.com/vital2/virtual_lab/blob/master/vital_site/blog-resources/xenstore-read.png">    
 
 5. Now, go back to the web server and launch a noVNC script to listen on the same port and start receiving. For this, run    
-`sh /var/www/interim/noVNC/utils/launch.sh --listen vm-port --vnc vlab-dev-xen1:vm-port`    
-Here replace vm-port with the port number noted in the previous step.
+`/var/www/noVNC-0.6.2/utils/launch.sh --listen <<vnc-port>> --vnc <<Xen Machine>>:<<vm-port>>`    
+Here replace vm-port with the port number noted in the previous step, Xen Machine with the xen server to connect to and vnc-port with any available port on the web server.
 
-6. once you have successfully launched the script, navigate to correct url and port number in your browser.     
+6. Once you have successfully launched the script, navigate to correct url and port number in your browser.     
 For the above example, the url is  **vital-dev2.poly.edu:5900/vital/**
 A simple HTML page would be displayed on the screen.  
 <img src="https://github.com/vital2/virtual_lab/blob/master/vital_site/blog-resources/vncauto.png">
