@@ -15,6 +15,6 @@
 
 **Vital Features**  
 [Database Schema](https://github.com/vital2/virtual_lab/wiki/Vital-database-schema-diagram)  
-[Load Balancing](https://github.com/vital2/virtual_lab/wiki/Load-Balancing)
+[Load Balancing](https://github.com/vital2/virtual_lab/wiki/Load-Balancing)    
 [Django Custom Commands](https://github.com/vital2/virtual_lab/wiki/Vital-commands)
 
