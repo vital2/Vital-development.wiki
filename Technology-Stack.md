@@ -18,4 +18,10 @@
 [Apache HTTP server](https://httpd.apache.org/)
 
 **Server Host**   
-[Ubuntu 14.04](http://www.ubuntu.com/server)    
+[Ubuntu 18.04.1](http://www.ubuntu.com/server)   
+
+**Message Queues**   
+[ØMQ](http://zeromq.org/)
+
+**Process Manager**
+[Circus](https://circus.readthedocs.io/en/latest/)

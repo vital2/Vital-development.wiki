@@ -1,6 +1,6 @@
 Please make sure that you understand The Xen Project and its workings. You can start by reading [Xen Wiki](https://wiki.archlinux.org/index.php/xen).
 
-**1. Installing the Xen package from Repository**
+#### Installing the Xen package from Repository
 
 The Xen-hypervisor package can be installed by using
 
@@ -16,7 +16,7 @@ After reboot, the Xen-hypervisor should be successfully installed. You can use
 
 to ensure that dom0 is running on Xen.
 
-**Installing the Xen package Manually**
+#### Installing the Xen package Manually
 
 The package can be installed manually by following the instructions at 
 (https://wiki.xenproject.org/wiki/Compiling_Xen_From_Source).
@@ -43,11 +43,11 @@ Finally, compile and install the code
 make && make install
 ```
 
-**2.Installing bridge-utils**
+#### Installing bridge-utils
 
 After installing the Xen-hypervisor, the bridge-utils package needs to be installed.
 
-`sudo apt-get install bridge-utils`
+`sudo apt-get install bridge-utils vlan`
 
 once the installation is complete, we need to configure the network interfaces. In order to do this, we need to navigate to the file `/etc/network/interfaces` and update the file to support Vital installation.
 
@@ -70,15 +70,19 @@ iface bond0 inet static
 
 Here, we create a bond that is attached to the eth2 with the bond being the master. For more information please visit [VLAN Wiki](https://wiki.archlinux.org/index.php/VLAN).
 
-**3. Updating grub2**
+#### Updating grub2
 
 Next, we need to navigate to `/etc/default/grub` and update the file to set the boot into Xen as default.
 
-**4. Updating hosts**
+#### Using qemu Commands
+
+`sudo apt-get install qemu-utils`
+
+#### Updating hosts
 
 Navigate to `/etc/hosts` and update entries for all Vital related hosts.
 
-**5. Installing GlusterFS client**
+#### Installing GlusterFS client
 
 First, install the GlusterFS client application by typing in
 
@@ -98,28 +102,27 @@ Additionally, we can also login to one of the Gluster machines(say 128.238.66.30
 
 `sudo gluster peer probe <<IP Address>>` 
 
-**6. Installing Python packages**
+#### Installing Python packages
 
 Before proceeding further, check which version of Python is installed on the client machine. Vital is built using Python 2.7. so for any older versions, we need to update Python. This can be done by 
+
+`sudo apt-get upgrade python`
 
 Once the correct version Python is installed on the client machine we can proceed by installing **_pip_**, the package installer for Python, and **_virtualenv_**.
 
 To install pip, use
 
-`sudo easy_install pip`
+`sudo apt-get install python-pip`
 
 Now we can use pip to install virtualenv and the virtualenv wrapper
 
-```
-pip install virtualenv
-pip install virtualenvwrapper
-```
+`pip install virtualenv virtualenvwrapper`
 
 The virtualenv package enables the creation of an isolated Python virtual environment such that there is no conflict between the dependencies of different projects. The virtualenv wrapper is an additional set of commands that make working with virtualenv much easier. 
 
 For more information on virtualenv, click [Here](http://docs.python-guide.org/en/latest/dev/virtualenvs/)
 
-**7. Updating Ubuntu terminal startup files**
+#### Updating Ubuntu terminal startup files
 
 To navigate to the Ubuntu terminal startup files you need to type in 
 
@@ -127,16 +130,16 @@ To navigate to the Ubuntu terminal startup files you need to type in
 
 We need to update the .bashrc file by adding in the following lines of code at the very end.
 ```
-    export WORKON_HOME=~/Envs
+    export WORKON_HOME=~/.virtualenvs
     source /usr/local/bin/virtualenvwrapper.sh
 ```
-After editing the file, run it by using the command. This will update the bash profile to work with the virtualenvwrapper.
+After editing the file, run it by using the below command. This will update the bash profile to work with the virtualenvwrapper.
 
 `source ~/.bashrc`
 
 Now we are ready to create the Vital virtual environment on Xen.
 
-**8. Creating the Vital virtual environment**
+#### Creating the Vital virtual environment
 
 Create a virtual environment called **_Vital_** inside the `/home/vital/` directory. To create a virtual environment we use the command  __(Maybe this need to be updated. Check)__
 
@@ -148,7 +151,7 @@ This command will create a virtual environment called **_vital_** inside the **_
 
 Next, type in 
 
-`pip install psycopg2==2.6.1`
+`pip install psycopg2==2.7.5 pyxs pyzmq`
 
 This command installs a Python package called **_psycopg_** which is a PostgreSQL database adapter. 
 
@@ -156,13 +159,19 @@ We can use the command `deactivate` to exit from this virtual environment.
 
 To know about additional functionalities inside the virtual environment, click [Here](http://docs.python-guide.org/en/latest/dev/virtualenvs/)
 
-**9. Install Git and give access**
+#### Install Git, download Xen-API Code and give access
 
-First, install Git by typing in 
+First create a vlab user and give it sudo permissions, then login as the vlab user
+
+Then, create the following directory structure
+
+`mkdir log source`
+
+Then, install Git by typing in 
 
 `sudo apt-get install git`
 
-and then clone the git repository for Xen-API
+Change to the source directory and then clone the git repository for Xen-API
 
 `git clone https://github.com/vital2/xen-api`
 
@@ -174,46 +183,46 @@ Inside this directory is another directory named **_scripts_**. Execution access
 
 To check whether proper access is granted to the folder, use `ls -l`
 
-**10. Updating config.ini file**
+#### Updating config.ini file
 
 Verify the IP address of the machine is the set to the address of the machine, the IP Address of the SFTP servers being used.
 
-**11. Giving Xen access to the database**
+Update the IP address of the created Xen Machines in the `/etc/host`, `/<<vlab_user_home>>/config.ini` files of the web server and the Xen Machines.
+
+#### Giving Xen access to the database
+
+`sudo apt-get postgresql-client`
 
 On the PostgreSQL installation navigate to `cd /etc/postgresql/<<version>>/main/pg_hba.conf` and verify that the access login permissions are provided for the Xen Server IP's.
 
-**12. Updating Xen's IP address**
+#### Creating upstart jobs
 
-Update the IP address of the created Xen Machines in the `/etc/host`, `/<<vital_home>>/config.ini` files of the web server and the Xen Machines.
-
-**13. Creating upstart jobs**
-
-Navigate to the systemd folder of the **Xen Machine** `cd /etc/systemd/system/` and check whether the services for the Vital Jobs are present, if not copy them from an existing vital installation. Or if you're installing for the first time follow the below steps
+Get root permissions, Install postgres client `sudo apt-get install postgresql-client`. Navigate to the systemd folder of the **Xen Machine** `cd /etc/systemd/system/` and check whether the services for the Vital Jobs are present, if not copy them from an existing vital installation. Or if you're installing for the first time follow the below steps
 
 * Create a service by `sudo vi /etc/systemd/system/vital_on_xen_start.service` and add the below to the file.
 ```
-    [Unit]
-    Description=vital course network start service
-    After=network.target
+[Unit]
+Description=vital course network start service
+After=network.target
 
-    [Service]
-    Type=simple
-    ExecStart=<<Path to the installed xen-api from github above>>/xen-api/scripts/on_xen_startup.sh
+[Service]
+Type=simple
+ExecStart=<<Path to the installed xen-api from github above>>/xen-api/scripts/on_xen_startup.sh
 
-    [Install]
-    WantedBy=multi-user.target
+[Install]
+WantedBy=multi-user.target
 ```
 * Create a service by `sudo vi /etc/systemd/system/vital_xen_api.service` and add the below to the file.
 ```
-    [Unit]
-    Description=vital start xen-api
-    After=network.target
+[Unit]
+Description=vital start xen-api
+After=network.target
 
-    [Service] 
-    ExecStart=/root/.virtualenvs/vital/bin/python <<Path to the installed xen-api from github above>>/xen-api/xen_api_rpc.py
+[Service] 
+ExecStart=/root/.virtualenvs/vital/bin/python <<Path to the installed xen-api from github above>>/xen-api/xen_api_rpc.py
 
-    [Install]
-    WantedBy=multi-user.target
+[Install]
+WantedBy=multi-user.target
 ```
 
-Finally, restart the apache2 service `sudo systemctl restart apache2` on the **web server** to pick up the updated changes.
+Finally, restart the apache2 service `sudo systemctl restart vital_listen_xen_stats apache2` on the **web server** to pick up the updated changes.
