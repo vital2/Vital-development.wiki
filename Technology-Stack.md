@@ -9,7 +9,7 @@
 [Postgresql](http://www.postgresql.org/)    
 
 **Virtualization**    
-[Ubuntu Xen Hypervisor](https://help.ubuntu.com/community/Xen)     
+[Xen Hypervisor](https://help.ubuntu.com/community/Xen)     
 
 **Network File System**     
 [GlusterFS](https://www.gluster.org/)    
@@ -23,5 +23,5 @@
 **Message Queues**   
 [ØMQ](http://zeromq.org/)
 
-**Process Manager**
+**Process Manager**   
 [Circus](https://circus.readthedocs.io/en/latest/)
