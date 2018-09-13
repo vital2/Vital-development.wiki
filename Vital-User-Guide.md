@@ -143,7 +143,7 @@ On successful activation of account on vital, the user will receive a welcome ma
 Format `sftp sftp_user_account@sftp_server_host`   
 Example `sftp jd1234@<<SFTP IP ADDRESS>>`  # check your mail for the IP Address
 
-####NOTE:
+#### NOTE:
 If you encounter an error which is seen as below please proceed to remove the known_hosts file in your ~/.ssh directory with commands as described and try accessing again.
 
 <img src="https://github.com/vital2/virtual_lab/blob/master/vital_site/blog-resources/SFTP_Error.png" width="600">  
