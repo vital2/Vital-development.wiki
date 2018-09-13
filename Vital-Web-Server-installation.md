@@ -164,11 +164,22 @@ Finally, restart the apache2 service `sudo systemctl restart vital_listen_xen_st
     sudo systemctl restart apache2.service
     sudo systemctl status apache2.service
 
-#### Enable root passwordless access to Xen servers
+#### Enable root passwordless access to Xen servers and SFTP Server
 
 Log in as the root user, generate an ssh id and copy the id to the /root/.ssh/authorized_keys file in the Xen Servers.
 
+Create a config file under .ssh for the root user to specify the ports for each of the servers.
+
+    vim .ssh/config
+
+Following the below template
+
+    Host <<Name of the server to be SSH'd into>>
+        Port <<SSH port for the server>>
+
 #### Update sudoers file to give apache2 access to run SFTP management command as root
+
+Apached 2 User : *www-data*
 
      sudo visudo
 
@@ -231,6 +242,3 @@ On XEN Servers
 
     sudo systemctl restart vital_xen_api` (on xen machine)
 
-**26. Add users to /etc/ssh/sshd_config to enable ssh access to the system**
-
-**27. Install busybox**
