@@ -1,4 +1,4 @@
-**Currently, Vital system runs on Ubuntu 14.04 LTS**
+**Currently, Vital system runs on Ubuntu 18.04.1 LTS**
 
 Ensure that the installed version of Python is 2.7.x
 
@@ -17,7 +17,7 @@ As a ROOT user run the following commands.
 
     sudo pip install virtualenv virtualenvwrapper
 
-Add environment variable to ~/.bashrc
+Add an environment variable to ~/.bashrc
 
     export WORKON_HOME=$HOME/.virtualenvs
     source /usr/local/bin/virtualenvwrapper.sh
@@ -77,7 +77,7 @@ To mount, 2 mount options available
     sudo mkdir /mnt/vlab-datastore
     mount -t glusterfs gusterfs1-dev:volume1 /mnt/vlab-datastore
 
-(or)
+(on dev-environment)
 
     mount -t nfs gusterfs1-dev:volume1 /mnt/vlab-datastore
 
@@ -110,9 +110,98 @@ NOTE: pillow installation can give trouble because of missing packages. Install 
     sudo systemctl restart postgresql.service
     sudo systemctl status postgresql.service
 
-#### Add jobs to cron under '/etc/init.d'
+#### Install and configure Circus Process Manager
 
-### Create and enbale upstart jobs
+    sudo apt-get install circus
+
+Add watcher events to circus configuration.
+
+Copy-paste the code below into /etc/circus/conf.d/vital-events.ini
+```
+[watcher:vitallistenxenstats]
+working_dir = /home/vital/vital2.0/source/virtual_lab/vital_site
+cmd = python manage.py StartServerStatsCollection
+uid = www-data
+numprocesses = 1
+autostart = true
+send_hup = true
+stdout_stream.class = FileStream
+stdout_stream.filename = /home/vital/logs/xenstats.stdout.log
+stdout_stream.max_bytes = 10485760
+stdout_stream.backup_count = 4
+stderr_stream.class = FileStream
+stderr_stream.filename = /home/vital/logs/xenstats.stderr.log
+stderr_stream.max_bytes = 10485760
+stderr_stream.backup_count = 4
+
+[env:vitallistenxenstats]
+PATH = /home/vital/.virtualenvs/vital/bin:$PATH
+TERM=rxvt-256color
+SHELL=/bin/bash
+USER=www-data
+LANG=en_US.UTF-8
+HOME=/home/vital
+PYTHONPATH=/home/vital/.virtualenvs/vital/lib/python2.7/site-packages
+
+[watcher:vitalcollectxendomdetails]
+working_dir = /home/vital/vital2.0/source/virtual_lab/vital_site
+cmd = python manage.py CollectXenDomDetails
+uid = www-data
+numprocesses = 1
+autostart = true
+send_hup = true
+stdout_stream.class = FileStream
+stdout_stream.filename = /home/vital/logs/domDetails.stdout.log
+stdout_stream.max_bytes = 10485760
+stdout_stream.backup_count = 4
+stderr_stream.class = FileStream
+stderr_stream.filename = /home/vital/logs/domDetails.stderr.log
+stderr_stream.max_bytes = 10485760
+stderr_stream.backup_count = 4
+
+[env:vitalcollectxendomdetails]
+PATH = /home/vital/.virtualenvs/vital/bin:$PATH
+TERM=rxvt-256color
+SHELL=/bin/bash
+USER=www-data
+LANG=en_US.UTF-8
+HOME=/home/vital
+PYTHONPATH=/home/vital/.virtualenvs/vital/lib/python2.7/site-packages
+
+[watcher:vitalzmqslave]
+working_dir = /home/vital/vital2.0/source/virtual_lab/vital_site
+cmd = python manage.py ZmqSlave
+uid = www-data
+numprocesses = 5
+autostart = true
+send_hup = true
+stdout_stream.class = FileStream
+stdout_stream.filename = /home/vital/logs/zmqslave.stdout.log
+stdout_stream.max_bytes = 10485760
+stdout_stream.backup_count = 4
+stderr_stream.class = FileStream
+stderr_stream.filename = /home/vital/logs/zmqslave.stderr.log
+stderr_stream.max_bytes = 10485760
+stderr_stream.backup_count = 4
+
+[env:vitalzmqslave]
+PATH = /home/vital/.virtualenvs/vital/bin:$PATH
+TERM=rxvt-256color
+SHELL=/bin/bash
+USER=www-data
+LANG=en_US.UTF-8
+HOME=/home/vital
+PYTHONPATH=/home/vital/.virtualenvs/vital/lib/python2.7/site-packages
+```
+
+Reload the circusd configurations:
+
+    sudo systemctl restart circusd
+    sudo systemctl status circusd
+
+You can additionally monitor and control the circus functions using **circus-top** and **circusctl** respectively.
+
+#### Create and enable upstart jobs
 
 Get root permissions, Navigate to the systemd folder of the **Vital Server** `cd /etc/systemd/system/` and check whether the services for the Vital Jobs are present, if not copy them from an existing vital installation. Or if you're installing for the first time follow the below steps
 
@@ -126,19 +215,6 @@ After=vital_listen_xen_stats.service
 [Service]
 Type=simple
 ExecStart=<<Vital VirtualEnv Install Path>> <<Install path in Vital User directory >>/virtual_lab/vital_site/manage.py AutoStartVMs
-
-[Install]
-WantedBy=multi-user.target
-```
-* Create a service by `sudo vi /etc/systemd/system/vital_listen_xen_stats.service` and add the below to the file.
-```
-[Unit]
-Description=Vital web server service to get the xen server stats
-After=network.target
-
-[Service]
-Type=simple
-ExecStart=<<Install path in Vital User directory >/virtual_lab/vital_site/scripts/listen_xen_stats.sh
 
 [Install]
 WantedBy=multi-user.target
@@ -157,12 +233,7 @@ ExecStart=<<Install path in Vital User directory >/virtual_lab/vital_site/script
 WantedBy=multi-user.target 
 ```
 
-Finally, restart the apache2 service `sudo systemctl restart vital_listen_xen_stats apache2` on the **Vital server** to pick up the updated changes.
-
-#### Restart apache2 using systemctl
-
-    sudo systemctl restart apache2.service
-    sudo systemctl status apache2.service
+Finally, enable the services `sudo systemctl enable vital_on_server_start.service vital_autostart_resources.service` on the **Vital server** to pick up the updated changes.
 
 #### Enable root passwordless access to Xen servers and SFTP Server
 
@@ -179,15 +250,16 @@ Following the below template
 
 #### Update sudoers file to give apache2 access to run SFTP management command as root
 
-Apached 2 User : *www-data*
+Apache 2 User : *www-data*
 
      sudo visudo
 
-#### Add entry for auto kill VM's
+#### Add an entry for auto kill VM's
 
     sudo crontab -e
 
-#### Update cron under '/etc/init.d'
+NOTE : Remember to add cron command as **www-data** user.
+0 */1 * * * www-data \<\<Python instance from the virtual env created>> \<\<Directory where source is installed>>/virtual_lab/vital_site/manage.py ForceLogoutInactiveUsers
 
 #### Preparing database for vital system
 
@@ -242,3 +314,7 @@ On XEN Servers
 
     sudo systemctl restart vital_xen_api` (on xen machine)
 
+Restart Apache2
+
+    sudo systemctl restart apache2.service
+    sudo systemctl status apache2.service
