@@ -8,7 +8,7 @@ This is a short system architecture description to help you understand the way V
 Vital consists of 2 core (mandatory) modules:
 
 * Vital Front-End: Running on the web-server
-* Vital Xen-AP I: Running on the Xen Installations
+* Vital Xen-API: Running on the Xen Installations
 
 Vital Front-End is written in Django, python2 and serves the web-service to access the platform.
 
