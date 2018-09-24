@@ -259,7 +259,7 @@ Apache 2 User : *www-data*
     sudo crontab -e
 
 NOTE : Remember to add cron command as **www-data** user.
-0 */1 * * * www-data \<\<Python instance from the virtual env created>> \<\<Directory where source is installed>>/virtual_lab/vital_site/manage.py ForceLogoutInactiveUsers
+    0 */1 * * * www-data \<\<Python instance from the virtual env created>> \<\<Directory where source is installed>>/virtual_lab/vital_site/manage.py ForceLogoutInactiveUsers
 
 #### Preparing database for vital system
 
