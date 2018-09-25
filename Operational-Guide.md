@@ -56,10 +56,10 @@ The Vital platform is an MVC service architecture with back-end and front-end mo
 with Xen XMLRPC APIs via HTTP. The front-end module exposes views and services to end-users via controllers.
 
  ... to be continued ...
+ 
 
 *How do students use it?*
 
 Vital users can find additional information here: [https://github.com/vital2/virtual_lab/wiki/Vital-User-Guide]
 
 // I did the scapy homework :)
-
