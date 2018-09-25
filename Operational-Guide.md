@@ -1,8 +1,8 @@
-# Operational Guide
+#Vital Operational Guide
 
 *Vital - what is it?*
 
-Vital is an educational platform used to design courses and provision infrastructure. Educators use Vital to establish
+Vital is an education platform used to design courses and provision infrastructure. Educators use Vital to establish
 access controls and apply other operational services within their classes.
 
 Students can register for Vital by creating an account and using course registration codes.
@@ -17,10 +17,6 @@ In the process of adding courses Vital is redeployed:
     - VM and network configuration files are created and edited
     - Vital Xen and Vital Front-End are redeployed to implement DB, VM, and Network changes. Course resources are then
       made available.
-
-
-
-
 
 // Question: is there a web interface for instructors?
 // TODO - expose API?
@@ -40,14 +36,23 @@ In the process of adding courses Vital is redeployed:
         }
 
 
+*How does an admin add to/remove from the repository?*
+Developers need to install and configure Postgres and Xen Hypervisor to run Vital locally. Vital modules run on 
+Python 2.7+ (?). Developers are granted access to the source code repository via GitHub.
+    - branching practices: master / development / feature branches - pull request
+    - Navicat license?
+
+// Question: .py files to run locally for modules? 
+
+Operational capabilities: [https://github.com/vital2/virtual_lab/wiki/Vital-commands]
+
+*Vital - what is the architecture?*
+The Vital platform is an MVC service architecture with back-end and front-end modules. The back-end modules 
+
+
 *How do students use it?*
 
 Vital users can find additional information here: [https://github.com/vital2/virtual_lab/wiki/Vital-User-Guide]
 
+// I did the scapy homework :)
 
-*Vital - what is the architecture?*
-The Vital platform 
-
-
-*How does an admin add to/remove from the repository?*
-Setup guide
