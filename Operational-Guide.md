@@ -8,7 +8,7 @@ access controls and apply other operational services within their classes.
 
 Students can register for Vital by creating an account and using course registration codes.
 
-[https://vital.engineering.nyu.edu/vital]
+Get started: [https://vital.engineering.nyu.edu/vital]
 
 
 *How does an admin add to/remove from the repository?*
