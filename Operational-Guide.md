@@ -53,17 +53,16 @@ Question: is there a web interface for instructors?
 
 *Vital - what is the architecture?*
 
-Before attempting to understand the Vital application architecture, it's important to consider the underlying technology
-infrastructure. The application layer of the Vital platform interfaces with a virtualization layer exposed via a
-load-balanced HA proxy.  
+Before attempting to understand the Vital platform architecture, it's important to consider the assumptions, service 
+goals, and underlying technology infrastructure. The Vital platform aims to provide a customized VPC experience for 
+educators and students. The application layer of the Vital platform interfaces with a virtual cluster exposed via 
+HA proxy.   
 
 The Vital application architecture can then be described as an MVC service architecture with back-end and front-end 
-modules. The back-end module manages a postgres instance and interfaces with Xen XMLRPC APIs via HTTP. The front-end 
-module exposes views and services to end-users via django web controllers. Vital application modules use a messaging 
-queue to synchronize and process transactions
+modules. The back-end module manages state with a postgres instance and interfaces with Xen XMLRPC APIs via HTTP. The 
+front-end module exposes views and services to end-users via django web controllers. Vital application modules use a 
+messaging queue to synchronize and process transactions.
 
-
- 
 
 *How do students use it?*
 
