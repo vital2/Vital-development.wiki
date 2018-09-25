@@ -14,7 +14,7 @@ Get started: [https://vital.engineering.nyu.edu/vital]
 *How does an admin add to/remove from the repository?*
 
 Developers need to install and configure Postgres and Xen Hypervisor to run Vital locally. Vital modules run on 
-Python 2.7+ (?). Developers are granted access to the source code repository via GitHub.
+Python 2.7+. Developers are granted access to the source code repository via GitHub.
     - branching practices: master / feature branches - issue pull request
     - Navicat license?
 
