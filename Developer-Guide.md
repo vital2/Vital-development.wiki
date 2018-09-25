@@ -1,7 +1,25 @@
 **Overall View**  
-[Vital - Birds Eye View](https://github.com/vital2/virtual_lab/wiki/Bird's-eye-view)  
+[Vital - Birds Eye View](https://github.com/vital2/virtual_lab/wiki/Bird's-eye-view)
 
-**Environment Setup**  
+#### System Architecture Description
+
+This is a short system architecture description to help you understand the way Vital is built and works. Before you go any further in the installation, make sure you read this description to get a high-level overview.
+
+Vital consists of 2 core (mandatory) modules:
+
+* Vital Front-End: Running on the web-server
+* Vital Xen-API: Running on the Xen Installations
+
+Vital Front-End is written in Django, python2 and serves the web-service to access the platform.
+
+Vital Xen-API is mostly written in pure python2 and follows XMLRPC to expose the xl tool stack functions.
+
+The front-end is handled by an Apache web-server using mod_wsgi and serves the web pages. Django is written with PostgreSQL as the database and all the configuration and platform data are handled by the database. The backend communicates with the database to fetch the student details and network configurations. The system uses [gluster-fs](https://docs.gluster.org/en/latest/) (as a network service) as the file system to store the disk images and Xen configuration files. The system further uses [ØMQ](http://zeromq.org/intro:read-the-manual) as a message queue for a communication channel between Xen servers and vital front-end.
+
+Vital custom modules are managed by a process manager [Circus](https://circus.readthedocs.io/en/latest/) which ensure that the system runs without downtime.
+
+#### Environment Setup
+
 [Postgres Installation](https://github.com/vital2/virtual_lab/wiki/Environment-Setup-:-PostgreSQL)  
 [Xen Installation](https://github.com/vital2/virtual_lab/wiki/Xen-hypervisor-installation)  
 [standalone VM creation on Xen](https://github.com/vital2/virtual_lab/wiki/Spinning-up-VMs-on-Xen)    
@@ -13,7 +31,8 @@
 [Configuring VMs](https://github.com/vital2/virtual_lab/wiki/Configuring-VMs)    
 [Vital Web Server Installation](https://github.com/vital2/virtual_lab/wiki/Vital-Web-Server-installation)    
 
-**Vital Features**  
+#### Vital Features
+
 [Database Schema](https://github.com/vital2/virtual_lab/wiki/Vital-database-schema-diagram)  
 [Load Balancing](https://github.com/vital2/virtual_lab/wiki/Load-Balancing)    
 [Django Custom Commands](https://github.com/vital2/virtual_lab/wiki/Vital-commands)
