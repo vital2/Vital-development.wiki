@@ -1,5 +1,6 @@
 #Vital Operational Guide
 
+
 *Vital - what is it?*
 
 Vital is an education platform used to design courses and provision infrastructure. Educators use Vital to establish
@@ -10,7 +11,22 @@ Students can register for Vital by creating an account and using course registra
 [https://vital.engineering.nyu.edu/vital]
 
 
+*How does an admin add to/remove from the repository?*
+
+Developers need to install and configure Postgres and Xen Hypervisor to run Vital locally. Vital modules run on 
+Python 2.7+ (?). Developers are granted access to the source code repository via GitHub.
+    - branching practices: master / development / feature branches - pull request
+    - Navicat license?
+
+After cloning the repository, project dependencies are resolved with requirements.txt
+
+Question: .py files to run locally for modules? 
+
+Operational capabilities: [https://github.com/vital2/virtual_lab/wiki/Vital-commands]
+
+
 *How does an author include it into his/her course?*
+
 Instructors can create new courses by providing course information.
 In the process of adding courses Vital is redeployed:
     - postgres changes must be applied to create new courses or support new OS types
@@ -18,8 +34,7 @@ In the process of adding courses Vital is redeployed:
     - Vital Xen and Vital Front-End are redeployed to implement DB, VM, and Network changes. Course resources are then
       made available.
 
-// Question: is there a web interface for instructors?
-// TODO - expose API?
+Question: is there a web interface for instructors?
 
     POST https://vital.engineering.nyu.edu/course
         {
@@ -36,19 +51,11 @@ In the process of adding courses Vital is redeployed:
         }
 
 
-*How does an admin add to/remove from the repository?*
-Developers need to install and configure Postgres and Xen Hypervisor to run Vital locally. Vital modules run on 
-Python 2.7+ (?). Developers are granted access to the source code repository via GitHub.
-    - branching practices: master / development / feature branches - pull request
-    - Navicat license?
-
-// Question: .py files to run locally for modules? 
-
-Operational capabilities: [https://github.com/vital2/virtual_lab/wiki/Vital-commands]
-
 *Vital - what is the architecture?*
-The Vital platform is an MVC service architecture with back-end and front-end modules. The back-end modules 
+The Vital platform is an MVC service architecture with back-end and front-end modules. The back-end module interfaces 
+with Xen XMLRPC APIs via HTTP. The front-end module exposes views and services to end-users via controllers.
 
+ ... to be continued ...
 
 *How do students use it?*
 
