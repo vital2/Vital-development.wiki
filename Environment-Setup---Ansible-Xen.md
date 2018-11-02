@@ -24,7 +24,7 @@ You can follow the documentation on the ansible repo to run the playbooks.
 
 After you have run both the installation scripts:- Xen Project Installation and the Xen API installation on just one depending on the requirements follow the steps below to make it available on the Vital Network.
 
-#### Final Steps
+#### Final Steps (On the Clients - Xen Servers)
 
 Update the Network Configuration file located at /etc/netplan/01-netcfg.yaml to have the bond interface and the xenbr0 bridge (required for the course and student network creation). You can refer to example configs from already online Xen Servers or from a copy on the Gluster File Server.
 
