@@ -21,7 +21,10 @@ Vital custom modules are managed by a process manager [Circus](https://circus.re
 #### Environment Setup
 
 [Postgres Installation](https://github.com/vital2/virtual_lab/wiki/Environment-Setup-:-PostgreSQL)  
-[Xen Installation](https://github.com/vital2/virtual_lab/wiki/Xen-hypervisor-installation)  
+[Xen Installation From Source](https://github.com/vital2/virtual_lab/wiki/Xen-hypervisor-installation)  
+[Xen Installation Using Ansible](https://github.com/vital2/virtual_lab/wiki/Xen-hypervisor-installation)  
+[InfluxDB Setup](https://github.com/vital2/virtual_lab/wiki/Xen-hypervisor-installation)  
+[Grafana Setup](https://github.com/vital2/virtual_lab/wiki/Xen-hypervisor-installation)  
 [standalone VM creation on Xen](https://github.com/vital2/virtual_lab/wiki/Spinning-up-VMs-on-Xen)    
 [Course creation](https://github.com/vital2/virtual_lab/wiki/New-course-creation)   
 [Technology Stack](https://github.com/vital2/virtual_lab/wiki/Technology-Stack)   
