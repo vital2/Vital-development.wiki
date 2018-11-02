@@ -28,7 +28,7 @@ After you have run both the installation scripts:- Xen Project Installation and 
 
 Update the Network Configuration file located at /etc/netplan/01-netcfg.yaml to have the bond interface and the xenbr0 bridge (required for the course and student network creation). You can refer to example configs from already online Xen Servers or from a copy on the Gluster File Server.
 
-** Note: Make sure that you don't have conflicting IP's on the local network/VLAN as the addresses are all manually assigned**
+**Note: Make sure that you don't have conflicting IP's on the local network/VLAN as the addresses are all manually assigned**
 
 Update the /etc/hosts file to have common name resolutions. Again, an existing copy can be copied/referred to update the same.
 
