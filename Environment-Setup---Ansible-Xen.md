@@ -36,5 +36,5 @@ Make a copy of the config file on the gluster file server and create a symlink t
 
 ```
 sudo cp /mnt/vlab-datastore/vital/xen-config-files/<<parent File name>> /mnt/vlab-datastore/vital/xen-config-files/<<New File name>>
-sudo ln -s /mnt/vlab-datastore/vital/xen-config-files/<<parent File name>> /home/vital/config.ini
+sudo ln -s /mnt/vlab-datastore/vital/xen-config-files/<<New File name>> /home/vital/config.ini
 ```
