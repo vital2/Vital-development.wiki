@@ -3,11 +3,12 @@
 Influx DB s used to collect timeseries data stats fro monitoring and visualization with grafana.
 
 ### Installation
-1. Use this only if you know what you are doing. Doing this in development environment is OK. Check before running this in production.        
-`sudo apt-get update`  
-
-2.The below code installs and starts the database server    
-`sudo apt-get install influxdb`
+1. Use this only if you know what you are doing. Doing this in development environment is OK. Check before running this in production.
+2. The below code installs and starts the database server  
+```
+sudo apt-get update
+sudo apt-get install influxdb
+```
 
 ### Server setup
 To see the current configuration, just run the influxDB config command. The default configuration looks like this after installation.    

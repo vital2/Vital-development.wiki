@@ -15,7 +15,7 @@ Vital Web server is the Master from where the Ansible scripts would be run. Clie
 This needs to be done to make sure ansible runs fine on the servers where the Xen Project needs to be installed with the Xen-API.
 
 ```
-sudo apt install python ansible
+sudo apt-get install python ansible
 ```
 
 #### Installation
