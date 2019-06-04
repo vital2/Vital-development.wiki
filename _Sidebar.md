@@ -1,8 +1,3 @@
-***
-
-* [Student Guide](https://github.com/vital2/virtual_lab/wiki/Student-Guide)
-* [Developer Guide]
-* [Instructor Guide]
 
 ***
 
