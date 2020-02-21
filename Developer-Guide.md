@@ -1,6 +1,6 @@
 **Overall View**  
 [Vital - Birds Eye View](https://github.com/vital2/virtual_lab/wiki/Bird's-eye-view)
-
+Welcome onboard to Vital Labs. Vital consists of multiple small and bigger cogs working in symphony to provide the virtualization service used by Courses in NYU.
 #### System Architecture Description
 
 This is a short system architecture description to help you understand the way Vital is built and works. Before you go any further in the installation, make sure you read this description to get a high-level overview.
