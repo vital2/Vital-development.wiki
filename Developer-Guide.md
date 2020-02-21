@@ -1,6 +1,8 @@
 **Overall View**  
 [Vital - Birds Eye View](https://github.com/vital2/virtual_lab/wiki/Bird's-eye-view)
-Welcome onboard to Vital Labs. Vital consists of multiple small and bigger cogs working in symphony to provide the virtualization service used by Courses in NYU.
+
+Welcome onboard to Vital Labs! Vital consists of multiple small and bigger cogs working in symphony to provide the virtualization service used by Courses in NYU.
+
 #### System Architecture Description
 
 This is a short system architecture description to help you understand the way Vital is built and works. Before you go any further in the installation, make sure you read this description to get a high-level overview.
@@ -10,7 +12,7 @@ Vital consists of 2 core (mandatory) modules:
 * Vital Front-End: Running on the web-server
 * Vital Xen-API: Running on the Xen Installations
 
-Vital Front-End is written in Django, python2 and serves the web-service to access the platform.
+Vital Front-End is written in Django, python2 and serves the web-service to access the platform. Currently, we are in the middle of the process to migrate it to python3.
 
 Vital Xen-API is mostly written in pure python2 and follows XMLRPC to expose the xl tool stack functions.
 
