@@ -3,8 +3,9 @@
 
 Welcome onboard to Vital Labs! Vital consists of multiple small and bigger cogs working in symphony to provide the virtualization service used by Courses in NYU.
 
-## System Architecture Description
+## System Architecture 
 
+### Basic Overview
 This is a short system architecture description to help you understand the way Vital is built and works. Before you go any further in the installation, make sure you read this description to get a high-level overview.
 
 Vital consists of 2 core (mandatory) modules:
@@ -19,6 +20,14 @@ Vital Xen-API is mostly written in pure python2 and follows XMLRPC to expose the
 The front-end is handled by an Apache web-server using mod_wsgi and serves the web pages. Django is written with PostgreSQL as the database and all the configuration and platform data are handled by the database. The backend communicates with the database to fetch the student details and network configurations. The system uses [gluster-fs](https://docs.gluster.org/en/latest/) (as a network service) as the file system to store the disk images and Xen configuration files. The system further uses [ØMQ](http://zeromq.org/intro:read-the-manual) as a message queue for a communication channel between Xen servers and vital front-end.
 
 Vital custom modules are managed by a process manager [Circus](https://circus.readthedocs.io/en/latest/) which ensure that the system runs without downtime.
+
+
+### The system layout
+
+The architecture implementation varies slightly from development to production in terms of some database and services running on the web server itself rather than remotely on a separate machine. The following describes the entire architecture from a bird's eye-view on each environment.
+
+
+ 
 
 #### Environment Setup
 
