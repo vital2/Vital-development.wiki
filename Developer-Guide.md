@@ -1,11 +1,10 @@
 **Overall View**  
-[Vital - Birds Eye View](https://github.com/vital2/virtual_lab/wiki/Bird's-eye-view)
 
 Welcome onboard to Vital Labs! Vital consists of multiple small and bigger cogs working in symphony to provide the virtualization service used by Courses in NYU.
-![](https://drive.google.com/file/d/12pSWF87gUHh3lHgF2XSxqumoYJ9w5wE3/view?usp=sharing)
+
 
 ## System Architecture 
-
+There are 2 environments currently. Development and Production. The development environment is where the development work or feature testing is carried out before moving it to production. To understand how the development and maintenance work is carried out in vital, checkout the vital development process guide. The environments are completely separate in terms of functionality and use separate hardware machines. The production has a higher no of dedicated hardware machines, while development uses dockerized version of some of the services. 
 ### Basic Overview
 This is a short system architecture description to help you understand the way Vital is built and works. Before you go any further in the installation, make sure you read this description to get a high-level overview.
 
@@ -22,7 +21,10 @@ The front-end is handled by an Apache web-server using mod_wsgi and serves the w
 
 Vital custom modules are managed by a process manager [Circus](https://circus.readthedocs.io/en/latest/) which ensure that the system runs without downtime.
 
+### Architecture layout on Development
+![](https://user-images.githubusercontent.com/8259506/75084204-8ba3bc00-54ec-11ea-85c3-d4835f47a819.PNG)
 
+### Architecture Layout on Production
 
 ### The system layout
 
