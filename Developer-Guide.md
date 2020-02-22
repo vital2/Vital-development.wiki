@@ -1,10 +1,11 @@
-**Overall View**  
-
+  
 Welcome onboard to Vital Labs! Vital consists of multiple small and bigger cogs working in symphony to provide the virtualization service used by Courses in NYU.
 
 
 ## System Architecture 
-There are 2 environments currently. Development and Production. The development environment is where the development work or feature testing is carried out before moving it to production. To understand how the development and maintenance work is carried out in vital, checkout the vital development process guide. The environments are completely separate in terms of functionality and use separate hardware machines. The production has a higher no of dedicated hardware machines, while development uses dockerized version of some of the services. 
+There are 2 environments currently in vital- Development and Production. 
+The development environment is where the development work or feature testing is carried out before moving it to production with the exception of hotfixes. To understand how the development and maintenance work is carried out in vital, checkout the vital development process guide. The environments are completely separate in terms of functionality and use separate hardware machines. The production has a higher no of dedicated hardware machines, while development uses dockerized version of some of the services. 
+
 ### Basic Overview
 This is a short system architecture description to help you understand the way Vital is built and works. Before you go any further in the installation, make sure you read this description to get a high-level overview.
 
