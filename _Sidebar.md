@@ -6,6 +6,7 @@
  * [Network Security Labs](https://github.com/vital2/virtual_lab/wiki/Introduction-to-Network-Security-Labs) 
  * [Programming Language Labs](https://github.com/vital2/virtual_lab/wiki/Introduction-to-Programming-Languages-Labs)
  * [Computer Networks Labs](https://github.com/vital2/virtual_lab/wiki/Computer-Networks-Labs) 
+ * [Vital Development Workflow](https://github.com/vital2/vital-development/wiki/Vital-Software-Feature-Development-Process) 
 
 ***
 
