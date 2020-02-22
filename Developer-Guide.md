@@ -17,9 +17,10 @@ Vital Front-End is written in Django, python2 and serves the web-service to acce
 
 Vital Xen-API is mostly written in pure python2 and follows XMLRPC to expose the xl tool stack functions.
 
-The front-end is handled by an Apache web-server using mod_wsgi and serves the web pages. Django is written with PostgreSQL as the database and all the configuration and platform data are handled by the database. The backend communicates with the database to fetch the student details and network configurations. The system uses [gluster-fs](https://docs.gluster.org/en/latest/) (as a network service) as the file system to store the disk images and Xen configuration files. The system further uses [ØMQ](http://zeromq.org/intro:read-the-manual) as a message queue for a communication channel between Xen servers and vital front-end.
+The front-end is handled by an Apache web-server using mod_wsgi and serves the web pages. Django is written with PostgreSQL as the database and all the configuration and platform data are handled by the database. The backend communicates with the database to fetch the student details and network configurations. The system uses [gluster-fs] (https://docs.gluster.org/en/latest/) (as a network service)(On Production) and NFS (on Development) as the file system to store the disk images and Xen configuration files. The system further uses [ØMQ](http://zeromq.org/intro:read-the-manual) as a message queue for a communication channel between Xen servers and vital front-end.
 
 Vital custom modules are managed by a process manager [Circus](https://circus.readthedocs.io/en/latest/) which ensure that the system runs without downtime.
+
 
 
 ### The system layout
