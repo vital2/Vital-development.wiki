@@ -1,5 +1,4 @@
-## Technology Stack   
-
+## Resource Links
 **Web module**   
 [HTML5](https://www.w3.org/TR/html5/)   
 [Django 1.9.1](https://www.djangoproject.com/)   
