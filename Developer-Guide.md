@@ -57,7 +57,8 @@ The Webserver in vital is the only machine which has a public interface. It ther
 
 * **Vital Service**
 The vital service is the web application code that runs on the webserver. The code is written in python2.7 and Django framework. Like any python web framework, in non-developer mode, the web application uses a wsgi gateway called **gunicorn** which exposes the application to the webserver (nginx). 
-The web application is a service, as this is written into a Linux service config (to be controlled by systemctl) and other watchers.
+The web application is a service, as this is written into a Linux service config (to be controlled by systemctl) and other watchers. The vital web service is watched over the **circusd** service, which can be management interface **circusctl**.
+
  
 
  
