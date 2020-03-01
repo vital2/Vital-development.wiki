@@ -30,6 +30,9 @@ Vital custom modules are managed by a process manager [Circus](https://circus.re
 
 The development and production architecture vary slightly in terms of hardware resources but not from the functional standpoint of vital. The services like Redis, Docker, Postgresql are dockerized on development. The file server on production is a distributed file system (GlusterFs), while on development it runs only on 1 machine (non-distributed) NFS.
 
+There is a part and detail that has been left out in the high level design. The 2 parts are **details of the private network** and **metrics**. The Xen hypervisors and the web servers send metric data to **influxDB** and this can be seen on a Dashboard using a Graphana Interface. The Graphana Interface is purely for visualizing the details on a UI with regards to their memory status and the no of VM's which are running on each Hypervisor.
+
+The internal **private network** is setup using VLAN and Linux Bridges. If you are not sure, on how VLAN works, consider the resources and links section for more help in that area. In the high level design the VLAN, bridges and bonds have been left out for brevity.
 
 
 ### The system layout
