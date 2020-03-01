@@ -26,6 +26,11 @@ Vital custom modules are managed by a process manager [Circus](https://circus.re
 ![](https://user-images.githubusercontent.com/8259506/75084204-8ba3bc00-54ec-11ea-85c3-d4835f47a819.PNG)
 
 ### Architecture Layout on Production
+![](https://user-images.githubusercontent.com/8259506/75618075-a1d9f980-5b36-11ea-84f3-5ba52cc05e89.PNG)
+
+The development and production architecture vary slightly in terms of hardware resources but not from the functional standpoint of vital. The services like Redis, Docker, Postgresql are dockerized on development. The file server on production is a distributed file system (GlusterFs), while on development it runs only on 1 machine (non-distributed) NFS.
+
+
 
 ### The system layout
 
