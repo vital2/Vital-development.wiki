@@ -1,12 +1,23 @@
   
 Welcome onboard to Vital Labs! Vital consists of multiple small and bigger cogs working in symphony to provide the virtualization service used by Courses in NYU.
 
+Before you begin work on vital, make sure you have the following prerequisites checked.
+## Checks/Guidlines:
+1. Make sure you are added to the Github team for vital, and can see the private repositories , the project board etc.
+2. Request the professor for view access on the credentials for the machines.
+3. Make sure you are able to access all the machines and have superuser privileges on all machines.
+4. Make sure you have a navicat installed on your machine for administrative work
+5. Make sure you have a SSH client for accessing the machine. I personally prefer this https://termius.com/.
+6. Make sure you read through this guide, and the vital workflow guide and the resources links. 
+7. For working on python code, you may use any IDE or text editor of your choice.
+8. Get your email added to the vital.nyu.edu alias so that you are in the mail chain for communications.
+9. Always be aware of the machine you are logging in, and especially when carrying out actions as super users.
 
-## System Architecture 
+## Vital Environments 
 There are 2 environments currently in vital- Development and Production. 
 The development environment is where the development work or feature testing is carried out before moving it to production with the exception of hotfixes. To understand how the development and maintenance work is carried out in vital, checkout the vital development process guide. The environments are completely separate in terms of functionality and use separate hardware machines. The production has a higher no of dedicated hardware machines, while development uses dockerized version of some of the services. 
 
-### Basic Overview
+## Basic Overview
 This is a short system architecture description to help you understand the way Vital is built and works. Before you go any further in the installation, make sure you read this description to get a high-level overview.
 
 Vital consists of 2 core (mandatory) modules:
@@ -35,10 +46,19 @@ There is a part and detail that has been left out in the high level design. The 
 The internal **private network** is setup using VLAN and Linux Bridges. If you are not sure, on how VLAN works, consider the resources and links section for more help in that area. In the high level design the VLAN, bridges and bonds have been left out for brevity.
 
 
-### The system layout
+## The system layout
 
 The architecture implementation varies slightly from development to production in terms of some database and services running on the web server itself rather than remotely on a separate machine. The following describes the entire architecture from a bird's eye-view on each environment.
 
+The following subsections will elaborate briefly on how the small parts fit in making vital work and provide the platform as a service model.
+
+### Webserver
+The Webserver in vital is the only machine which has a public interface. It thereby sits in the DMZ. The webserver of vital is runs the following services. The dockerized services which run on the same hardware in development have been excluded as these are not functionally part of the webserver.
+
+* **Vital Service**
+The vital service is the web application code that runs on the webserver. The code is written in python2.7 and Django framework. Like any python web framework, in non-developer mode, the web application uses a wsgi gateway called **gunicorn** which exposes the application to the webserver (nginx). 
+The web application is a service, as this is written into a Linux service config (to be controlled by systemctl) and other watchers.
+ 
 
  
 
