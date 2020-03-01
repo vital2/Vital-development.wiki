@@ -1,7 +1,7 @@
   
 Welcome onboard to Vital Labs! Vital consists of multiple small and bigger cogs working in symphony to provide the virtualization service used by Courses in NYU.
 
-Author of this document: Yuvraj Singh @reg1reg1
+Author of this document: Yuvraj Singh https://github.com/reg1reg1
 
 Before you begin work on vital, make sure you have the following prerequisites checked.
 ## Checks/Guidlines:
@@ -99,7 +99,8 @@ The web application logic must be able to control VM's being started on Xen hype
 ### GlusterFs / NFS
 The VM images and qcow files must be stored on a hardware which is large (dedicated) and can be accessed by the Webservers and the hypervisor. Since there is only 1 machine in dev, the choice for the filesystem is a simple NFS. In production, however, the distributed file system GlusterFs is used. There are multiple isolated hardware which are hosting the same file system, hence there is a need for managing updates and distributing these, which is why there is a need for the distributed file system.
 
-### 
+### Redis
+Redis is an in-memory database which is extremely fast (due to being in-memory) and serves caching needs well. The redis service in vital is used to map the tokens assigned to each student vm being run to a port number on the xen for the vnc client to map to. This needs to be done on the webserver and fast, and here the redis service is used to get the xen hypervisor on which the vm is running, along with the vnc port number the vnc-server is currently using.
 
 #### Environment Setup
 
