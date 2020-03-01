@@ -1,6 +1,8 @@
   
 Welcome onboard to Vital Labs! Vital consists of multiple small and bigger cogs working in symphony to provide the virtualization service used by Courses in NYU.
 
+Author of this document: Yuvraj Singh @reg1reg1
+
 Before you begin work on vital, make sure you have the following prerequisites checked.
 ## Checks/Guidlines:
 1. Make sure you are added to the Github team for vital, and can see the private repositories , the project board etc.
@@ -65,8 +67,39 @@ The DHCP service is used by the course VM's. This is discussed in the network la
 * **Firewalls**
 The webserver sits in the DMZ and uses firewalls and port forwarding for controlling packet flow and forwarding between the public and private interfaces.
  
+* **Django Management**
+There are django management commands which run on the webserver that are managed by circus and have access to the application interface. 
 
+* **Websockify**
+Websockify is a service that proxies the vnc connections received over the vnc client to vnc server over tcp connections. This service comes along with the noVNC service, and this proxies the vnc traffic between xen and the webserver.
+
+On web server as root user, you may see the services by going into the circus interface by typing __circusctl__
  
+### Xen Hypervisors
+Xen is a type 1 hypervisor. A type 1 hypervisor sits directly on top of kernel , and managing user & system calls (both privileged and unprivileged). If you are new to virtualization, check out the resources guide in the wiki. A hypervisor like Xen is used for supporting cloud's version of platform as a service and was used by AWS until 2019 , where they later announced a move to the newer KVM. Xen hypervisor is Open source, however there is a Citrix Xen Project which is an enterprise version of the open source. Xen enables vital to have virtual machines run for the courses. The hardware emulation is done by qemu which is used by xen internally.
+In Vmware, the memory, no of network interfaces and other hardware configurations are  specified in a human-readable file called VMX. Similar to that xen uses conf files which specify the virtual machines configurations for each student and each VM.
+The Xen hypervisor related issues are harder to debug, as to understand xen in depth, there are lot of virtualization and operating system concepts one has to understand. The documentation on xen is often hard to locate due to multiple products using the name.
+
+### Qemu
+Qemu is responsible for hardware emulation. Hardware emulation is achieved by xen which uses the qemu library. There is another aspect of qemu library used by vital. Instead of having a hard disk copy for every copy of the virtual machine being run on xen, qcow file systems come into play. Check out how qcow file systems work through links posted in Resources section, and search more online to delve into a greater depth. In short, qcow stands for (QEMU Copy on Write)- Each student has a small sized version of qcow which points to the base img file. The qcow files stores the changes made by each user ( on top of base img- sort of like a delta of changes or diff), and each student has his own qcow. Since qcow files grow only with delta of changes on top of base img, a ton of hard disk space is saved when compared to the approach of each student have a separate hard disk. This approach also makes implementing and scaling vital easier by decoupling used filesystem from the hard disk of vm, and opens up avenues for horizontal scaling.
+
+### VNC
+The vnc service is used to provide a GUI to the VM's being brought up on the Xen hypervisor. VNC is an application layer protocol. You may get a brief overview at wiki https://en.wikipedia.org/wiki/Virtual_Network_Computing
+The VNC has 3 major components. 1) The VNC Client, 2)The VNC server and 3)The VNC protocol. The VNC server is what runs on the xen hypervisor. The vnc client which runs on the web server, and there are options to choose from here like TightVNC, TigerVNC , but vital uses noVNC because of its native websockify support. The VNC protocol is what runs between the webserver and the browser client which acts as a proxy , converting http based traffic to tcp (for transfer between web server and Xen hypervisor).
+
+### PostGres and InfluxDB
+Postgress is the database of choice for vital. It is a relational database which acts as the ACID backend database for vital. Since vital does not involve a lot of updates, so far there has been no identified need for a NoSQL database. The InfluxDB collects statistics from the webserver and hypervisors alike, such as uptime, free memory , and vm's running to be displayed on a graphical GUI called graphana which aids in remote management and administration of vital.
+
+### ZMQ
+ZeroMQ is a queuing mechanism used by vital as an asynchronous way of getting the status of starting and stopping machines between Xen's and the webserver to avoid long http polling before vm start and stop requests are completed.Note that the status of the actions are communicated via the Q, the actual functionality is performed by XML-RPC. Whenever a student requests the vm start, the vlab server being the master takes note of the request and instructs the slaves sitting on xen hypervisors to start and stop the VM. The web server is relieved of this responsibility and awaits the response only from the ZMQ Master.
+
+### XML RPC
+The web application logic must be able to control VM's being started on Xen hypervisors remotely. Here there is a need for a remote procedure call, and the web application logic uses XML-RPC to communicate the required action via a remote procedure call. The python xml-rpc api is used in the application logic, and is one of the major hurdles of migrating to 3.x.
+
+### GlusterFs / NFS
+The VM images and qcow files must be stored on a hardware which is large (dedicated) and can be accessed by the Webservers and the hypervisor. Since there is only 1 machine in dev, the choice for the filesystem is a simple NFS. In production, however, the distributed file system GlusterFs is used. There are multiple isolated hardware which are hosting the same file system, hence there is a need for managing updates and distributing these, which is why there is a need for the distributed file system.
+
+### 
 
 #### Environment Setup
 
