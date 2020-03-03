@@ -16,8 +16,8 @@ Before you begin work on vital, make sure you have the following prerequisites c
 9. Always be aware of the machine you are logging in, and especially when carrying out actions as super users.
 
 ## Vital Environments 
-There are 2 environments currently in vital- Development and Production. 
-The development environment is where the development work or feature testing is carried out before moving it to production with the exception of hotfixes. To understand how the development and maintenance work is carried out in vital, checkout the vital development process guide. The environments are completely separate in terms of functionality and use separate hardware machines. The production has a higher no of dedicated hardware machines, while development uses dockerized version of some of the services. 
+There are two separate clusters of servers currently - Development and Production. 
+The development environment is where the development work or feature testing is carried out before moving it to production with the exception of hotfixes. To understand how the development and maintenance work is carried out in vital, checkout the vital development process guide. The environments are completely separate in terms of functionality and use separate hardware machines. The production has a higher number of dedicated machines, while development uses dockerized version of some of the services. 
 
 ## Basic Overview
 This is a short system architecture description to help you understand the way Vital is built and works. Before you go any further in the installation, make sure you read this description to get a high-level overview.
