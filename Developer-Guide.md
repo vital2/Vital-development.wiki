@@ -6,7 +6,7 @@ Author of this document: Yuvraj Singh https://github.com/reg1reg1
 Before you begin work on vital, make sure you have the following prerequisites checked.
 ## Checks/Guidlines:
 1. Make sure you are added to the Github team for vital, and can see the private repositories , the project board etc.
-2. Request the professor for view access on the credentials for the machines.
+2. Request the professor for view access to google docs for the credentials of the server machines.
 3. Make sure you are able to access all the machines and have superuser privileges on all machines.
 4. Make sure you have a navicat installed on your machine for administrative work
 5. Make sure you have a SSH client for accessing the machine. I personally prefer this https://termius.com/.
