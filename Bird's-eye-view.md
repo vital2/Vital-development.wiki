@@ -1,1 +1,0 @@
-![](https://github.com/vital2/virtual_lab/blob/master/vital_site/blog-resources/vital.jpg)
