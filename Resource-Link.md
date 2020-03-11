@@ -34,3 +34,5 @@
 [ Linux Grub ](https://www.dedoimedo.com/computers/grub.html#mozTocId29646)
 
 [ Inter VLAN Routing ](http://gcharriere.com/blog/?p=620)
+
+[ Github Useful Resources ](https://gist.github.com/jaseemabid/1321592)
