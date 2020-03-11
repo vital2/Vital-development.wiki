@@ -9,7 +9,7 @@
 
 **Virtualization**    
 [Xen Hypervisor](https://help.ubuntu.com/community/Xen)     
-
+[Xen configuration files] (https://wiki.xenproject.org/wiki/Main_Page)
 **Network File System**     
 [GlusterFS](https://www.gluster.org/)    
 
@@ -24,3 +24,13 @@
 
 **Process Manager**   
 [Circus](https://circus.readthedocs.io/en/latest/)
+
+## Helpful Links to topics
+
+[Linux Bridges] (https://developers.redhat.com/blog/2018/10/22/introduction-to-linux-interfaces-for-virtual-networking/)
+
+[Bonds in Networking] (https://www.interserver.net/tips/kb/network-bonding-types-network-bonding/)
+
+[ Linux Grub ] (https://www.dedoimedo.com/computers/grub.html#mozTocId29646)
+
+[ Inter VLAN Routing ] (http://gcharriere.com/blog/?p=620)
