@@ -18,11 +18,42 @@ It is important that he developers know the basics of the remote version control
 6. The technical requirements should describe in great detail the work being done on the issue, the technical difficulties faced, as these are done with the purpose of serving as an useful to developers referencing this in the future.
 7. Often, a code snippet or command may also be added as part of the technical requirements or in the comments.
 8. This is what some of the issues should aim to look like. Be concise and clear, so these may serve as reference or guidelines to issues succeeding them.
-Eg: - https://github.com/vital2/Vital-Architecture/issues/1
-    - https://github.com/vital2/ansible/issues/22
+- https://github.com/vital2/Vital-Architecture/issues/1
+- https://github.com/vital2/ansible/issues/22
 9. Also, it is always a good idea to get the functional requirements approved and agreed before hand by the team during a discussion. Once this is done, get the technical requirements reviewed by a peer or the professor so that any changes in approaches may be suggested.
+10. There are some issues which require changes to the code, or configuration files while others involve administrative work , or starting a service or setting up a new course. **Unless explicitly mentioned, all changes must be made to the development environment before moving on to the production environment.**
 
 
-## Issues with code change
+## Issues with code change/ configuration file change
+- The issues or tasks being worked on may or may not involve changes to the code, which could be scripts or django scripts or a new script being added all together.
+- These issues also include those which have changes being made to the configuration files of each environment.
+- The process of pushing a code change has been highlighted here.
+- There are 2 environments in vital where the webserver code runs- the development and production environment.
+  - The vital-development repo is https://github.com/vital2/vital-development
+  - The vital-production repo is https://github.com/vital2/vital-development
+  - Each of these repositories have 2 permanent branches which are the master branch, and the other which is the development branch.
+  - The development and master branch of both environments cannot be committed directly to and a pull request must be generated for these branches.
+  - The master branch, unless in middle of development cycle always represents the running code for each environment.
+
+- So, the first step of the process is to identify what to change and where. If the issue is **not a HOTFIX**, it always starts of at the vital-development branch.
+- Create a branch off of vital-development's dev branch. The branch name should be your git id or nick {gitid}-issue{issueNo} to represent the issue this was created to address.
+- Once the branch is created, clone the remote into a working copy. This should be inside your user home directory in the development environment. **Never clone this into the running code on the environment.**
+- Begin work on this copy, and commit it when the work is done on this working copy. 
+- To test out your code, you may want to run it. For this shutdown the vital service using circus. Then copy your code change to the directory where the vital code is running. Refer to the log/service guide if you are not sure where this is. **Never perform this on production without prior consent** as it involves temporarily shutting down the vital web service.
+- Once you have copied it, restart the vital service and see whether the functionality being pushed works as expected.
+- If it does not work, or if you want to restore it to the old code, clone the repository master branch and copy the code to overwrite the changes made by you.
+- Have the change approved by a peer, and then open a pull request to the 'dev' base branch once this change is approved.
+- This pull request may only be merged when reviewed by a peer code reviewer or administrator.
+- Once the review has been approved , merge it to 'dev'.
+- Once the changes have been merged to dev, seek team consent and open a pull-request from 'dev' to 'master'. Some changes might need holding off to based on their nature before production code is altered.
+- Once this change has been merged to production, the code needs a plan to be moved to production environment. This is usually done when classes are not active or the course load is less to avoid affecting vital users.
+- The process for moving the code to production is similar.
+- - Create a branch off of 'dev' branch from vital-production with the naming convention
+  - Make the changes as you did on development.
+  - Validate that the changes work by swapping out the running code. Restart vital. Replace from master branch if the code does not work.
+  - Once the changes work, open a pull request from 'dev' to 'master' 
+  - Once this is approved, make sure the production runs the master branch code, by doing a pull or update.
+
+
 
 
