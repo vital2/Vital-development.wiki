@@ -12,4 +12,4 @@
 
 * [Developer Guide](https://github.com/vital2/virtual_lab/wiki/Developer-Guide)
 * [Resource Link](https://github.com/vital2/vital-development/wiki/Resource-Link)
-* [Vital Development Workflow] (https://github.com/vital2/vital-development/wiki/Github-Development-Guide)  
+* [Vital Development Workflow](https://github.com/vital2/vital-development/wiki/Github-Development-Guide)  
