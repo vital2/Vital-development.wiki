@@ -27,10 +27,10 @@
 
 ## Helpful Links to topics
 
-[Linux Bridges] (https://developers.redhat.com/blog/2018/10/22/introduction-to-linux-interfaces-for-virtual-networking/)
+[Linux Bridges](https://developers.redhat.com/blog/2018/10/22/introduction-to-linux-interfaces-for-virtual-networking/)
 
-[Bonds in Networking] (https://www.interserver.net/tips/kb/network-bonding-types-network-bonding/)
+[Bonds in Networking](https://www.interserver.net/tips/kb/network-bonding-types-network-bonding/)
 
-[ Linux Grub ] (https://www.dedoimedo.com/computers/grub.html#mozTocId29646)
+[ Linux Grub ](https://www.dedoimedo.com/computers/grub.html#mozTocId29646)
 
-[ Inter VLAN Routing ] (http://gcharriere.com/blog/?p=620)
+[ Inter VLAN Routing ](http://gcharriere.com/blog/?p=620)
