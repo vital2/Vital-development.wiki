@@ -24,7 +24,7 @@ It is important that he developers know the basics of the remote version control
 10. There are some issues which require changes to the code, or configuration files while others involve administrative work , or starting a service or setting up a new course. **Unless explicitly mentioned, all changes must be made to the development environment before moving on to the production environment.**
 
 
-## Issues with code change/ configuration file change
+## Issues involving code/configuration file change
 - The issues or tasks being worked on may or may not involve changes to the code, which could be scripts or django scripts or a new script being added all together.
 - These issues also include those which have changes being made to the configuration files of each environment.
 - The process of pushing a code change has been highlighted here.
@@ -54,6 +54,9 @@ It is important that he developers know the basics of the remote version control
   - Once the changes work, open a pull request from 'dev' to 'master' 
   - Once this is approved, make sure the production runs the master branch code, by doing a pull or update.
 
+## Administrative / Network Issues
+There may be issues and bugs which do not require explicit code change. These may involve clean up, or retrieval or updating of the database, or creating a course. Refer to the course creation guide for more info on this from this wiki.
+These issues must be documented well, as these do not have code changes to track the changes being made. For these, the issues are often addressed in the environment of concern (development, production or xen) unless decided upon otherwise.
 
-
-
+## Hotfix issues
+Occasionally there are code changes which need to be made during the semesters to fix something in a short span of time and have it reflected in production. These issues then are fixed directly on production and the development environment is not included in testing out these changes. The same steps as followed in other issues need to be followed here, however begin from the step where the branch off of production's 'dev' branch is created and move forward. 
