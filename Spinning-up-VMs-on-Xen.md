@@ -33,11 +33,16 @@ Replace the vm-id with the ID noted in the previous step and a port number value
 
 This is the port on the Xen machine, where the VM can be accessed. You need to map this port to a port on the web server, as you are going to access the VM via VNC, which is hosted on the webserver. iptables rules need to be modified on the webserver, in order to allow traffic to the port you are choosing.
 
+Currently, iptables file is in dev at the path /home/sahil/iptables.rules. Add a rule in that file and execute it as a shell script
+
 5. Now, go back to the web server and launch a noVNC script to listen on the same port and start receiving. For this, run    
 `/var/www/noVNC-0.6.2/utils/launch.sh --listen <<vnc-port>> --vnc <<Xen Machine>>:<<vm-port>>`    
 Here replace vm-port with the port number noted in the previous step, Xen Machine with the xen server to connect to and vnc-port with any available port on the web server.
 
 6. Once you have successfully launched the script, the command line output will show a link to directly access the VM. 
+
+Navigate to that link and access the VM
+
 
 7. Once you are finished, you can terminate the script running in the terminal by using **^C**    
 In order to destroy or delete the VM once created, type in    
