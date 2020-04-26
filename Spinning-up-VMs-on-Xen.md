@@ -40,7 +40,7 @@ Currently, iptables file is in dev at the path /home/sahil/iptables.rules. Add a
 Here replace vm-port with the port number noted in the previous step, Xen Machine with the xen server to connect to and vnc-port with any available port on the web server.
 
 6. Once you have successfully launched the script, the command line output will show a link to directly access the VM. 
-
+<img src="https://github.com/vital2/virtual_lab/blob/master/vital_site/blog-resources/launch-vnc-output.png">
 Navigate to that link and access the VM
 
 
