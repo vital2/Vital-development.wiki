@@ -1,5 +1,5 @@
 # Github Agile workflow process
-**Document Author/Owner:** @reg1reg1
+**Document Author/Owner:** [@reg1reg1](https://github.com/reg1reg1)
 Github Development Life cycle for Vital Guide is for developers working for vital. Vital follows an agile development process and uses a project tracking board which can be found here. 
 [Vital Development Board](https://github.com/orgs/vital2/projects/1)
 
