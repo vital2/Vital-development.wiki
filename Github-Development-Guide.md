@@ -1,6 +1,8 @@
 # Github Agile workflow process
 **Document Author/Owner:** [@reg1reg1](https://github.com/reg1reg1)
 
+Make sure you understand the basic git and version control system concepts as it would help you in utilizing this guide better.
+
 Github Development Life cycle for Vital Guide is for developers working for vital. Vital follows an agile development process and uses a project tracking board which can be found here. 
 [Vital Development Board](https://github.com/orgs/vital2/projects/1)
 
@@ -95,6 +97,16 @@ git commit -m "Commit message"
 git push
 ```
 12. Now you have to test your code by deploying it, i.e replace the running code with your code. Before doing that, make sure you stop the vital service from circusctl.
-13. 
+13. Go into /home/vital/vital2.0/source/virtual_lab. Switch to your branch by using checkout. 
+```
+git checkout {branch}
+git pull
+```
+This may fail if someone or you made changes to the current running code which is untracked where you might be prompted to stash these changes. This step may also fail due to merge conflicts. Act accordingly, ideally no direct change should be made to running copy of the code. If it is, commit and push them to the remote branch.
+14. Once you are done testing your changes, make sure you get the original running code back by doing a checkout of the master branch.
+```
+git checkout master
+```
+
 
 
