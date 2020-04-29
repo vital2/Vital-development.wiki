@@ -60,3 +60,12 @@ These issues must be documented well, as these do not have code changes to track
 
 ## Hotfix issues
 Occasionally there are code changes which need to be made during the semesters to fix something in a short span of time and have it reflected in production. These issues then are fixed directly on production and the development environment is not included in testing out these changes. The same steps as followed in other issues need to be followed here, however begin from the step where the branch off of production's 'dev' branch is created and move forward. 
+
+
+
+## Deployment Guide (Deploying and testing your code).
+1. This is for the web server code only. The configuration file changes and xml rpc changes need to be tested and deployed separately. Some of the portions with regards to git configuration might be similar.
+2. Log into the environment of your choice (dev/prod) on the webserver.
+3. Make sure that you create a branch on the github before starting where you will work on. If this is a hotfix, you don't need to create one, you would be working off master directly.
+4. In your /home/{user} create a folder "Github". And change your directory to this folder.
+5. Clone the remote repo you will be working on here. For the development code this repository would be vital-development. For production this repository would be vital-production. If the repository is private, you would need a github username and password that is authenticated with vital. When prompted, enter your username, and for password you would need to enter a valid github oauth token associated with your account.
