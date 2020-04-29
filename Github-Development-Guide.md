@@ -63,9 +63,14 @@ Occasionally there are code changes which need to be made during the semesters t
 
 
 
-## Deployment Guide (Deploying and testing your code).
+# Deployment Guide (Deploying and testing your code).
 1. This is for the web server code only. The configuration file changes and xml rpc changes need to be tested and deployed separately. Some of the portions with regards to git configuration might be similar.
 2. Log into the environment of your choice (dev/prod) on the webserver.
 3. Make sure that you create a branch on the github before starting where you will work on. If this is a hotfix, you don't need to create one, you would be working off master directly.
-4. In your /home/{user} create a folder "Github". And change your directory to this folder.
-5. Clone the remote repo you will be working on here. For the development code this repository would be vital-development. For production this repository would be vital-production. If the repository is private, you would need a github username and password that is authenticated with vital. When prompted, enter your username, and for password you would need to enter a valid github oauth token associated with your account.
+4. In your /home/{user} create a folder "Github". And change your directory to this folder. This is for your usability, you may name this folder differently.
+5. Clone the remote repo you will be working on here. For the development code this repository would be vital-development. For production this repository would be vital-production. If the repository is private, you would need a github username and password that is authenticated with vital. When prompted, enter your username, and your password. ( **Note: If you have 2fa enabled, you need to enter a personal access token instead of your password**. See [Link](https://help.github.com/en/github/authenticating-to-github/accessing-github-using-two-factor-authentication#when-youll-be-asked-for-a-personal-access-token-as-a-password).
+6.Once this is done, you should have a cloned repository in your folder /home/username/Github. Change into the cloned repository.
+7. Next step is to checkout our remote branch. Note that our local copy/branch must always have an upstream or remote upstream set. To make this step easier create the remote branch before doing this step. Let's say you created branch user-issuex branch off of development. Do this to change the branch (from within the
+```
+github
+```
