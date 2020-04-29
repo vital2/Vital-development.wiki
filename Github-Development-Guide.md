@@ -71,42 +71,45 @@ Occasionally there are code changes which need to be made during the semesters t
 3. Make sure that you create a branch on the github before starting where you will work on. If this is a hotfix, you don't need to create one, you would be working off master directly.
 4. In your /home/{user} create a folder "Github". And change your directory to this folder. This is for your usability, you may name this folder differently.
 5. Clone the remote repo you will be working on here. For the development code this repository would be vital-development. For production this repository would be vital-production. If the repository is private, you would need a github username and password that is authenticated with vital. When prompted, enter your username, and your password. ( **Note: If you have 2fa enabled, you need to enter a personal access token instead of your password**. See [Link](https://help.github.com/en/github/authenticating-to-github/accessing-github-using-two-factor-authentication#when-youll-be-asked-for-a-personal-access-token-as-a-password).
-6.Once this is done, you should have a cloned repository in your folder /home/username/Github. Change into the cloned repository.
+6. Once this is done, you should have a cloned repository in your folder /home/username/Github. Change into the cloned repository.
 7. Next step is to checkout our remote branch. Note that our local copy/branch must always have an upstream or remote upstream set. To make this step easier create the remote branch before doing this step. Let's say you created branch user-issuex branch off of development. (Example shown below for the development repository).
-```bash
-git clone https://github.com/vital2/vital-development.git
-```
-You can change directory into the newly cloned repo. Checkout the branch (on which you are working on). Later you can check the current branch by using "git branch" command.
-```bash
-git checkout {branchName}
-git branch -vvv 
-```
+     ```
+     git clone https://github.com/vital2/vital-development.git
+     ```
+You can change directory into the newly cloned repo. Checkout the branch (on which you are working on). Later you can 
+check the current branch by using "git branch" command.
+    ```
+    git checkout {branchName}
+    git branch -vvv 
+    ```
+
 8. Before you go ahead and start making changes, make sure you have edited the local git configuration of the folder you are working on.This is to make sure that your username is reflected against your commits. List the git config changes.
-```bash
-git config --list
-```
+    ```bash
+    git config --list
+    ```
 9. Change the config locally to reflect your git credentials by following this [link](https://help.github.com/en/github/setting-up-and-managing-your-github-user-account/setting-your-commit-email-address#setting-your-email-address-for-a-single-repository). Also make sure to add your git username by changing "git.user" in the same way as you changed the email. Check the configuration again like Step 8 to see your changes.
 10. You are now ready to make changes to the code. Whenever you add a folder/file or delete a file , you have to make sure you add it to the tracking by doing the following. Else, the git won't pick up the change.
-```git
-git add .
-git add * (might show some warning with gitignore
-```
+    ```git
+    git add .
+    git add * (might show some warning with gitignore
+    ```
 11. Once you want to test your changes, commit and push the code. 
-```git
-git commit -m "Commit message"
-git push
-```
+    ```git
+    git commit -m "Commit message"
+    git push
+    ```
 12. Now you have to test your code by deploying it, i.e replace the running code with your code. Before doing that, make sure you stop the vital service from circusctl.
 13. Go into /home/vital/vital2.0/source/virtual_lab. Switch to your branch by using checkout. 
-```
-git checkout {branch}
-git pull
-```
-This may fail if someone or you made changes to the current running code which is untracked where you might be prompted to stash these changes. This step may also fail due to merge conflicts. Act accordingly, ideally no direct change should be made to running copy of the code. If it is, commit and push them to the remote branch.
-14. Once you are done testing your changes, make sure you get the original running code back by doing a checkout of the master branch.
-```
-git checkout master
-```
+     ```
+     git checkout {branch}
+     git pull
+    ```
+    This may fail if someone or you made changes to the current running code which is untracked where you might be prompted to stash these changes. This step may also fail due to merge conflicts. Act accordingly, ideally no direct change should be made to running copy of the code. If it is, commit and push them to the remote branch.
+14. Once you are done testing your changes, make sure you get the original running code back by doing a checkout of the 
+master branch.
+    ```
+    git checkout master
+    ```
 
 
 
