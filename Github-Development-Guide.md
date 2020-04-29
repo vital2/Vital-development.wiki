@@ -1,5 +1,5 @@
 # Github Agile workflow process
-
+**Document Author/Owner:** @reg1reg1
 Github Development Life cycle for Vital Guide is for developers working for vital. Vital follows an agile development process and uses a project tracking board which can be found here. 
 [Vital Development Board](https://github.com/orgs/vital2/projects/1)
 
@@ -7,7 +7,6 @@ More details about the different columns of the project board can be found here:
 [Project Pane Details](https://github.com/orgs/vital2/projects)
 
 It is important that he developers know the basics of the remote version control system, Github before proceeding with the vital guide.
-
 ## The development process: working on a issue/feature/bug
 
 1. Any assigned task that you work on, unless it is a simple command to start or stop services, must be converted to an "issue".
