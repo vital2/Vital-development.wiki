@@ -6,7 +6,7 @@ The purpose of this page is to guide vital developers on where the valid log loc
 
 - To modify the locations of logs written by webserver logic or django services, a good idea would be to checkout config.ini which might contain the log paths hardcoded. The config.ini currently points to an absolute path which exists at **/home/vital/config.ini** which is referred to by the webserver code.
 
-- Modifying services managed by circusctl. Some of the log locations as those managed by circus are controlled by the circus config file. 
+- Modifying services managed by circusctl. The log locations can be controlled by altering the config file present in ***/etc/circus/conf.d/vital.ini***
 
 # Development Webserver
 The log locations , along with the description have been shown below.
@@ -19,6 +19,10 @@ There are logs located at */home/vital/vital2.0/log/*. The following are their d
 - **Gunicorn logs**: These are used to identify why the vital application failed to start. If you start a vital service from circusctl and it fails, the stderr are the logs you should be looking at. The log **gunicorn.stdout.log** just prints out stuff for debugging.
 
 - **forceLogoutUsers**: The logs for this service identify the diagnosis for the service by the same name which ensures that users are being logged out periodically. **This has a massive error count being logged from 43 periodically, which suggests something is not functioning properly and needs to be looked into.**
+
+The following (valid) logs are present in the */home/vital/logs*. The redundant logs present here have been discussed int the subsequent "Logging Issues" section. These are controlled by the circusctl config file as mentioned in the **"Modifying Logs"** section.
+
+- xenstats.log:
 
 ## Logging issues
 
