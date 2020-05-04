@@ -18,11 +18,13 @@ There are logs located at */home/vital/vital2.0/log/*. The following are their d
 
 - **Gunicorn logs**: These are used to identify why the vital application failed to start. If you start a vital service from circusctl and it fails, the stderr are the logs you should be looking at. The log **gunicorn.stdout.log** just prints out stuff for debugging.
 
-## Redundant log files/paths
+- **forceLogoutUsers**: The logs for this service identify the diagnosis for the service by the same name which ensures that users are being logged out periodically. **This has a massive error count being logged from 43 periodically, which suggests something is not functioning properly and needs to be looked into.**
 
-- **Due to inconsistencies in the cirucs config file located at */etc/circus/conf.d/vital.ini*, the log files appear to be present for some of the services in /home/vital/logs and some services for /home/vital/vital2.0/log.**
+## Logging issues
 
-- The services not managed by circus have some log files present in /home/vital/logs. One of the examples 
+- **Due to inconsistencies in the cirucs config file located at */etc/circus/conf.d/vital.ini*, the log files appear to be present for some of the services in /home/vital/logs and some services for /home/vital/vital2.0/log.** . This is not a feasible scenario, and these logs should be coalesced into one place and kept there. The circus config file must be later committed to the config repo for maintaining that change.
+
+- The services not managed by circus have some log files present in /home/vital/logs. One of the examples is the nginx service. The nginx logs present in this path have not been modified recently.
 
 # Production Webserver
 
