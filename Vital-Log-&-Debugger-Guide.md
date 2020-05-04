@@ -28,9 +28,9 @@ The log locations , along with the description have been shown below.
 grep 'Mounted' /var/log/syslog*
 ```
 
-- *Redis Logs*: These log files are located at ***/var/log/redis/redis-server.log***, and contain information the redis service being started and stopped.
+- **Redis Logs**: These log files are located at ***/var/log/redis/redis-server.log***, and contain information the redis service being started and stopped.
 
-- *Grafana Logs*: The grafana service logs are present at ***/var/log/grafana/***. The grafana.log stores the access requests (upon initial inspection) and the file xorm.log seems to be empty.
+- **Grafana Logs**: The grafana service logs are present at ***/var/log/grafana/***. The grafana.log stores the access requests (upon initial inspection) and the file xorm.log seems to be empty.
 
 There are logs located at */home/vital/vital2.0/log/*. The following are their descriptions and what information they contain.
 - **Websockify logs**:  These display errors which are related to the websockify. Whenever issues related to vnc not being reached occurs, this is one of the places one should look at to see everything is working. The stderr log contains most of the information, the stdout log contains mostly debug information manually output. The */websockify/token_plugins.py* within the websockify service being used is the one which is used to control the parsing of redis tokens.
