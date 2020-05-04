@@ -6,5 +6,9 @@ The log locations , along with the description have been shown below.
 
 - **vital.log**: This is located at */var/log/vital/vital.log* . This stores the important information and logs related to the vital web logic. It contains the error and debug level logs of vital. They are useful for diagnosing on the top level the exceptions thrown by the web server code.
 
+There are logs located at */home/vital/vital2.0/log/*. The following are their descriptions and what information they contain.
+- **Websockify logs**:  These display errors which are related to the websockify. Whenever issues related to vnc not being reached occurs, this is one of the places one should look at to see everything is working. The stderr log contains most of the information, the stdout log contains mostly debug information manually output. The */websockify/token_plugins.py* within the websockify service being used is the one which is used to control the parsing of redis tokens.
+- **Gunicorn logs**: These are used to identify why the vital application failed to start. If you start a vital service from circusctl and it fails, the stderr are the logs you should be looking at. The log **gunicorn.stdout.log** just prints out stuff for debugging.
+
 
 
