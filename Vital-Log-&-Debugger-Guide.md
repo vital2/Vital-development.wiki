@@ -1,5 +1,5 @@
 
-The purpose of this page is to guide vital developers on where the valid log locations are, and what do they contain that would help in debugging.There could be areas where the logs will differ when it comes to production and development environment especially in the webservers, as some services like postgres do not run on the same machine in production. Their locations on the respective machines, and the information they provide will be the same.
+The purpose of this page is to guide vital developers on where the valid log locations are, and what do they contain that would help in debugging.There could be areas where the logs will differ when it comes to production and development environment especially in the webservers, as some services like postgres do not run on the same machine in production. Their paths on the respective machines, and the information they provide will be the same.
 
 ## Development Webserver
 The log locations , along with the description have been shown below.
