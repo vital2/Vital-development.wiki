@@ -8,7 +8,7 @@ The purpose of this page is to guide vital developers on where the valid log loc
 
 - Modifying services managed by circusctl. The log locations can be controlled by altering the config file present in ***/etc/circus/conf.d/vital.ini***
 
-# Development Webserver
+# Webserver
 The log locations , along with the description have been shown below.
 
 - **vital.log**: This is located at */var/log/vital/vital.log* . This stores the important information and logs related to the vital web logic. It contains the error and debug level logs of vital. They are useful for diagnosing on the top level the exceptions thrown by the web server code.
@@ -58,6 +58,10 @@ The following (valid) logs are present in the */home/vital/logs*. The redundant 
 - It must be made sure that all the logs are being actively rotated.
 
 # Production Webserver
+Most of the log locations are similar to that of the webserver development environment. Some of the key differences and outliers are mentioned here.
 
+- *Glusterfs*: Production has the glusterfs unlike Webserver, and the client logs for that can be found at ***/var/log/glusterfs/mnt-vlab-datastore.log***. These are useful for issues or diagnosis related to the gluster filesystem. Additional logs can be found at the glusterfs nodes themselves.
+
+- The production uses circusctl as well, and this too has inconsistencies with the log locations like the dev counterpart.
 
 
