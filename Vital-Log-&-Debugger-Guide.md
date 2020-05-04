@@ -1,8 +1,12 @@
 
 The purpose of this page is to guide vital developers on where the valid log locations are, and what do they contain that would help in debugging.There could be areas where the logs will differ when it comes to production and development environment especially in the webservers, as some services like postgres do not run on the same machine in production. Their paths on the respective machines, and the information they provide will be the same.
 
-To modify the locations of logs written by webserver logic or django services, a good idea would be to checkout config.ini which might contain the log paths hardcoded.
 
+# Modifying the log locations
+
+- To modify the locations of logs written by webserver logic or django services, a good idea would be to checkout config.ini which might contain the log paths hardcoded. The config.ini currently points to an absolute path which exists at **/home/vital/config.ini** which is referred to by the webserver code.
+
+- Modifying services managed by circusctl. Some of the log locations as those managed by circus are controlled by the circus config file. 
 
 # Development Webserver
 The log locations , along with the description have been shown below.
@@ -16,8 +20,9 @@ There are logs located at */home/vital/vital2.0/log/*. The following are their d
 
 ## Redundant log files/paths
 
-- **/home/vital/logs/** contains logs which are no longer being updated. Hence these logs can be considered redundant and no longer being actively written to. There are a lot of logs in this location such as the nginx logs, multiple gunicorn logs with different case/spelling, domDetails logs, and most of them haven't been updated in over a year. The hypothesis is that these were used during testing, but no longer being used now. The only log which is being actively written to is the domDetails log, and the contents are similar to those which are found in gunicorn logs
+- **Due to inconsistencies in the cirucs config file located at */etc/circus/conf.d/vital.ini*, the log files appear to be present for some of the services in /home/vital/logs and some services for /home/vital/vital2.0/log.**
 
+- The services not managed by circus have some log files present in /home/vital/logs. One of the examples 
 
 # Production Webserver
 
