@@ -1,6 +1,9 @@
 
 The purpose of this page is to guide vital developers on where the valid log locations are, and what do they contain that would help in debugging.There could be areas where the logs will differ when it comes to production and development environment especially in the webservers, as some services like postgres do not run on the same machine in production. Their paths on the respective machines, and the information they provide will be the same.
 
+To modify the locations of logs written by webserver logic or django services, a good idea would be to checkout config.ini which might contain the log paths hardcoded.
+
+
 ## Development Webserver
 The log locations , along with the description have been shown below.
 
