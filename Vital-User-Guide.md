@@ -1,26 +1,37 @@
-The ___Vital platform___ provides students a private cloud of virtual machines to have a hands-on experience of topics covered in class. Vital will act as a single hands-on platform for multiple courses. Vital can be accessed at [https://vital.engineering.nyu.edu/vital](https://vital.engineering.nyu.edu/vital)
+The ___Vital platform___ provides students a private cloud of virtual machines to have a hands-on experience of topics covered in class. Vital will act as a single hands-on platform for multiple courses. Vital can be accessed at [https://vital.engineering.nyu.edu/login](https://vital.engineering.nyu.edu/login)
 
 __Remember to always shutdown your VMs and logoff from Vital after you are done with the assignment/task. Do not leave the VMs running!!__
 
 _Courses currently supported_  
-_1. Network Security (CS GY6823)_  
-_2. Programming Languages (CS GY3733)_  
-_3. Computer Networks (CS GY 6843)_  
+1. Network Security (CS GY6823)
+2. Programming Languages (CS GY3373)
+3. Computer Networks (CS GY 6843)
+4. Computer Architecture (CS GY 6133)
+5. Compiler Design (CS 6513)
+6. Design and Implementation of Programming Languages (CS UY3314)
+7. Operating Systems (CS UY3224)
+8. Penetration Testing (CS 9855)
+9. Parallel and Distributed Systems (CS UY3254)
+10. Penn Testing (CS 6823)
+11. UNIX Systems Programming (CS UY3393)
+12. HS Cyber Program (HS CP 0001)
 ***
 ***Supported browser versions*** 
 
 _Windows OS:_
-* Firefox - 52.0
-* Chrome - Version 56.0.2924.87 and above
-* Microsoft Edge - 38.14393.0.0and above
+* Firefox - 68.80esr and above (Preferably 76.0.1 and above)
+* Chrome - Version 83.0.4103 and above
+* Microsoft Edge - 40.15063 and above
 
 _Ubuntu OS:_
-* Firefox - 51.0.1
-* Google Chrome - Version 56.0.2924.87 and above
+* Firefox - 68.8.0esr and above (Preferably 76.0.1 and above)
+* Google Chrome - Version 83.0.4103 and above
 
 _Mac OS:_
-* Firefox - 51.0.1
-* Google Chrome - 56.0.2924.87 and above
+* Firefox - 68.8.0esr (Preferably 76.0.1 and above)
+* Google Chrome - Version 83.0.4103 and above
+* Safari - Version 13.1 or higher
+* Microsoft Edge - Versions 44.18362 or 81.0.416
 
 ***
 ***Vital Home Page***  
