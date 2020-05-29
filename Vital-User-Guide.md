@@ -10,11 +10,10 @@ _Courses currently supported_
 5. Compiler Design (CS 6513)
 6. Design and Implementation of Programming Languages (CS UY3314)
 7. Operating Systems (CS UY3224)
-8. Penetration Testing (CS 9855)
+8. Penetration Testing (CS GY 9855)
 9. Parallel and Distributed Systems (CS UY3254)
-10. Penn Testing (CS 6823)
-11. UNIX Systems Programming (CS UY3393)
-12. HS Cyber Program (HS CP 0001)
+10. UNIX Systems Programming (CS UY3393)
+
 ***
 ***Supported browser versions*** 
 
