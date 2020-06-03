@@ -7,7 +7,7 @@ _Courses currently supported_
 2. Programming Languages (CS GY3373)
 3. Computer Networks (CS GY 6843)
 4. Computer Architecture (CS GY 6133)
-5. Compiler Design (CS 6513)
+5. Compiler Design (CS GY 6413)
 6. Design and Implementation of Programming Languages (CS UY3314)
 7. Operating Systems (CS UY3224)
 8. Penetration Testing (CS GY 9855)
