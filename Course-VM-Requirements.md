@@ -15,3 +15,15 @@ This course has 4 machines. The following packages are installed. The 4 machines
 - vim
 ```
 
+### Computer Architecture
+The current course VM runs **Ubuntu 18.04**.
+The course has xilinx installed and setup from vivado. The credentials used for the installation were provided in an email from the last course instructor for this course Prof. Anam Waheed.
+
+Additionally, these are the packages that are installed on the system.
+```
+- gcc 
+- build-essentials
+- resolvconf (to make changes to resolv.conf) persistent
+- vim
+```
+
