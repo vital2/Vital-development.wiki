@@ -1,0 +1,2 @@
+# Objective
+The aim of this page is to keep track of the different packages installed on each vital VM for the developers and the course instructors to keep track. Originally, this was done using Ansible, but due to consistencies with ansible versions across VM's, the current plan is to move to a different centralized Ansible approach. In the meanwhile, this will be used to track the VM versions and package installation requirements, and updated as things change.
