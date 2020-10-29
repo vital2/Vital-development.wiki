@@ -169,6 +169,6 @@ rm -f .ssh/known_hosts
 
 For queries regarding to assignments and class work, please contact concerned TAs only. 
 
-For errors on the vital platform, please raise a bug on [NYU Bugzilla](https://bugzilla.poly.edu). It would be easier for us to find cause of issue if you give us the steps you performed to receive the error, screenshot of the error and the time at which the error had happened.
+For errors on the vital platform, please email us at vital@nyu.edu. Please include your name, email ID, the steps you performed when you received the error, screenshot of the error, the time at which the error had happened, course name and the VMs in which it occurred.
 
  
