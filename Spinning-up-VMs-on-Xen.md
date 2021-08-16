@@ -44,7 +44,22 @@ Here replace vm-port with the port number noted in the previous step, Xen Machin
 Navigate to that link and access the VM
 
 
-7. Once you are finished, you can terminate the script running in the terminal by using **^C**    
+
+7. To connect to the previously selected `vnc-port`, use NYU VPN or open an ssh tunnel. If you use VPN, go in your browser to:
+```
+http://<<vital_web_ip>>:<<vnc_port>>/vnc_auto.html
+```
+Alternatively, you can set up an SSH tunnel. To do that, use your terminal to run the following command:
+```shell
+ssh -L 127.0.0.1:8001:<<vital_web_ip>>:<<vnc_port>> <<your_username>>@<<vital_web_ip>> -p <<vital_ssh_port>>  
+example: ssh -L 127.0.0.1:8001:128.238.77.21:3389 ns4463@128.238.77.21 -p 59990
+```
+As the result, vnc to the created machine will be available at:
+```
+http://127.0.0.1:8001/vnc_auto.html
+```
+
+8. Once you are finished, you can terminate the script running in the terminal by using **^C**    
 In order to destroy or delete the VM once created, type in    
 `xl destroy vm-id`    
 or    
