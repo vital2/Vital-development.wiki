@@ -1,4 +1,4 @@
-> the information below was recorded as on October-2021: An overview of the currently running containers on both prod and dev
+> the information below was recorded as on October-2021 as per information provided by @Nikolai: An overview of the currently running containers on both prod and dev
 
 
 ### PRODUCTION
@@ -52,3 +52,28 @@ NoVNC client - provides remote desktop client for users to run in their browser
 
 #### ZMQ master:
 - Attached to ports 5000, 5001
+
+
+<br>
+
+***
+
+<br>
+
+#### Services that we can deploy as containers:
+
+- Postgres - we use it as a primary database
+- Influx - stores usage information to be presented in Grafana; is hardcoded in many places in code, so we really need to keep it running or everything will crash
+- SFTP - with slight modifications, in our repository
+- Redis - used to store VNC tokens
+- NoVNC client - provides remote desktop client for users to run in their browser
+- ZMQ master - Passes signals from shut down VMs to zmqslave
+
+#### Other services that can be deployed on containers - Currently prefer to run as services:
+
+- ZMQ slave - Passes signals from shut down VMs to zmqslave, It then removes shutdown VMs from database so that the vital UI reflects that they are closed
+- Collect Xen Usage - for load balancing
+- Collect Xen dom details - for Grafana to visualize usage data/ metrics
+- Force logout - periodically logs out inactive users
+
+
