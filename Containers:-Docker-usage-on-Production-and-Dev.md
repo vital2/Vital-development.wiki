@@ -48,7 +48,8 @@ Containers are stored on ***vital_dev (128.238.77.20)***:
 #### Redis:
 - Attached to port 6379
 
-NoVNC client - provides remote desktop client for users to run in their browser 
+#### NoVNC client:
+- provides remote desktop client for users to run in their browser 
 
 #### ZMQ master:
 - Attached to ports 5000, 5001
