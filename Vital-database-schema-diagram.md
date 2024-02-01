@@ -13,4 +13,7 @@ __vital_faculty__ : Specifies if a user is a faculty and the course the user is 
 
 __vital_course__ : Store all basic information about a course including the status of the course.
 
+__vital_virtual_machine__ : Stores all the information about the virtual machines.
+
+__vital_virtual_machine_type__ : Stores all basic information about the virtual machine types, here id is the type_id of the table vital_virtual_machine.
 
