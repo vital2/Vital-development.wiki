@@ -15,5 +15,5 @@ __vital_course__ : Store all basic information about a course including the stat
 
 __vital_virtual_machine__ : Stores all the information about the virtual machines.
 
-__vital_virtual_machine_type__ : Stores all basic information about the virtual machine types, here id is the type_id of the table vital_virtual_machine.
+__vital_virtual_machine_type__ : Stores all basic information about the virtual machine types, here id is the type_id of the table vital_virtual_machine, type_id points to png icons of the VMs.
 
