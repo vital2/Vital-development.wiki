@@ -117,7 +117,7 @@ Redis is an in-memory database which is extremely fast (due to being in-memory) 
 #### Course Creation and Virtual Machines Setup and Updates
     
 [Course creation](https://github.com/vital2/virtual_lab/wiki/New-course-creation)   
-[Updating and Adding VMs in an existing course](https://github.com/vital2/Vital-development/wiki/Update-or-Add-VMs-on-existing-course-on-Vital)
+[Updating and Adding VMs in an existing course](https://github.com/vital2/Vital-development/wiki/Update-or-Add-VMs-on-existing-course-on-Vital)  
 [VM types and features](https://github.com/vital2/virtual_lab/wiki/VM-Types-and-Features)
 
 #### Vital Features
