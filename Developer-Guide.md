@@ -109,12 +109,17 @@ Redis is an in-memory database which is extremely fast (due to being in-memory) 
 [Xen Installation Using Ansible](https://github.com/vital2/virtual_lab/wiki/Environment-Setup---Ansible-Xen)  
 [InfluxDB Setup](https://github.com/vital2/virtual_lab/wiki/Environment-Setup---InfluxDB)  
 [Grafana Setup](https://github.com/vital2/virtual_lab/wiki/Xen-hypervisor-installation)  
-[standalone VM creation on Xen](https://github.com/vital2/virtual_lab/wiki/Spinning-up-VMs-on-Xen)    
+[standalone VM creation on Xen](https://github.com/vital2/virtual_lab/wiki/Spinning-up-VMs-on-Xen)
+
+#### Course Creation and Virtual Machines Setup and Updates
+    
 [Course creation](https://github.com/vital2/virtual_lab/wiki/New-course-creation)   
-[Updating and Adding VMs in an existing course](https://github.com/vital2/Vital-development/wiki/Update-or-Add-VMs-on-existing-course-on-Vital)   
+[Updating and Adding VMs in an existing course](https://github.com/vital2/Vital-development/wiki/Update-or-Add-VMs-on-existing-course-on-Vital)
+[VM types and features](https://github.com/vital2/virtual_lab/wiki/VM-Types-and-Features)
+   
 [Technology Stack](https://github.com/vital2/virtual_lab/wiki/Technology-Stack)   
 [Cloning IMG files](https://github.com/vital2/virtual_lab/wiki/Cloning-IMG-files)    
-[VM types and features](https://github.com/vital2/virtual_lab/wiki/VM-Types-and-Features)     
+     
 [Using kpartx](https://github.com/vital2/virtual_lab/wiki/Modifying-IMG-files-using-kpartx)    
 [Configuring VMs](https://github.com/vital2/virtual_lab/wiki/Configuring-VMs)    
 [Vital Web Server Installation](https://github.com/vital2/virtual_lab/wiki/Vital-Web-Server-installation)    
