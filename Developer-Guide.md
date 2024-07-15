@@ -102,6 +102,8 @@ The VM images and qcow files must be stored on a hardware which is large (dedica
 ### Redis
 Redis is an in-memory database which is extremely fast (due to being in-memory) and serves caching needs well. The redis service in vital is used to map the tokens assigned to each student vm being run to a port number on the xen for the vnc client to map to. This needs to be done on the webserver and fast, and here the redis service is used to get the xen hypervisor on which the vm is running, along with the vnc port number the vnc-server is currently using.
 
+#### [Infrastructure Management](https://github.com/vital2/Vital-development/wiki/Infrastructure-Management)
+
 #### Environment Setup
 
 [Postgres Installation](https://github.com/vital2/virtual_lab/wiki/Environment-Setup-:-PostgreSQL)  
