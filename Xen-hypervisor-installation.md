@@ -1,128 +1,101 @@
 Please make sure that you understand The Xen Project and its workings. You can start by reading [Xen Wiki](https://wiki.archlinux.org/index.php/xen).
 
-#### Installing the Xen package from Repository
+_Run the commands mentioned below as a privileged user (ideally root)._
+
+# Installing Xen
+## Installing Xen package from `apt`
 
 The Xen-hypervisor package can be installed by using
 
-`sudo apt-get install xen-hypervisor-amd64`
+`apt-get install xen-hypervisor-amd64`
 
 After the package is successfully downloaded, a server reboot needs to be performed. this can be done by
 
-`sudo reboot`
+`reboot`
 
 After reboot, the Xen-hypervisor should be successfully installed. You can use 
 
-`sudo xl list`
+`xl list`
 
 to ensure that dom0 is running on Xen.
 
-#### Installing the Xen package Manually
+## Installing the Xen package Manually (Compiling from Source)
 
-The package can be installed manually by following the instructions at 
-(https://wiki.xenproject.org/wiki/Compiling_Xen_From_Source).
+### Compile Xen from source
 
-After the successful download of the source code, you will need to follow the below instructions for a successful compilation (as of Xen v4.11).
+The package can be installed manually by following the instructions on
+[Xen Wiki](https://wiki.xenproject.org/wiki/Compiling_Xen_From_Source).
 
-Get the lzma libraries not on the official repo as it still won’t help follow the following steps for lzma
+After downloading of the source code, follow the instructions below (tested on Xen v4.18):
 
-```
-wget http://tukaani.org/xz/xz-5.2.2.tar.gz
-cd xz-5.2.2
-./configure
-make && make install
-```
-
-Then install the systemd development library
-
-`apt-get install libsystemd-dev`
-
-Finally, compile and install the code
+_Adapted from and improved upon the [Xen Wiki](https://wiki.xenproject.org/wiki/Compiling_Xen_From_Source)._
 
 ```
-./configure --enable-systemd --prefix=/usr/lib/xen-4.10/ --libdir=/usr/lib
-make && make install
+# Install dependencies
+apt install libsystemd-dev     # system development library
+apt build-dep xen              # xen dependencies
+apt install ninja-build        # ninja
+
+# configure Xen installation
+./configure --enable-systemd
+
+# install Xen on the machine
+make install
 ```
 
-#### Installing bridge-utils
+### Update grub config
+```
+update-grub                          # regenerate the GRUB menu entries for all installed kernels (entries with Xen Hypervisor are added)
+grep menuentry /boot/grub/grub.cfg   # get the menu entry from `/boot/grub/grub.cfg` for booting with Xen
+# On Ubuntu 22.04, it is `Ubuntu GNU/Linux, with Xen hypervisor`
+
+## /etc/default/grub
+GRUB_DEFAULT="Ubuntu GNU/Linux, with Xen hypervisor"
+
+
+update-grub                          # regenerate the GRUB menu entries
+```
+
+# Install supporting packages
+
+## Install qemu utils (used for creating and managing .qcow files for Xen VMs)
+
+```sudo apt-get install qemu-utils```
+
+## Install bridge-utils
 
 After installing the Xen-hypervisor, the bridge-utils package needs to be installed.
 
-`sudo apt-get install bridge-utils vlan`
+`apt install bridge-utils vlan`
 
-once the installation is complete, we need to configure the network interfaces. In order to do this, we need to navigate to the file `/etc/network/interfaces` and update the file to support Vital installation.
-
-```
-auto eth2
-
-iface eth2 inet manual
-        bond-master bond0
-
-auto bond0
-iface bond0 inet static
-        address <<Internal IP Address for the Xen Server>>
-        netmask <<Internal Netmask for the Xen Server>>
-        gateway <<Internal Gateway Address for the Xen Server>>
-        dns-nameservers 8.8.8.8
-        bond-mode active-backup
-        bond-miimon 100
-        bond-slaves none
-```
-
-Here, we create a bond that is attached to the eth2 with the bond being the master. For more information please visit [VLAN Wiki](https://wiki.archlinux.org/index.php/VLAN).
-
-#### Updating grub2
-
-Next, we need to navigate to `/etc/default/grub` and update the file to set the boot into Xen as default.
-
-#### Using qemu Commands
-
-`sudo apt-get install qemu-utils`
-
-#### Updating hosts
+## Update hosts
 
 Navigate to `/etc/hosts` and update entries for all Vital related hosts.
 
-#### Installing GlusterFS client
 
-First, install the GlusterFS client application by typing in
+## Install python packages
 
-`sudo apt-get install glusterfs-client`
+### Upgrade python (if required)
 
-After the installation is complete, we need to create a mount point where we will mount the remote storage volume on the client computer. This is done by creating a new directory called **_vlab-datastore_** inside the existing `/mnt` directory. 
+Before proceeding further, check which version of Python is installed on the client machine. Vital is developed using Python 3.10.12, older versions need to be updated.
 
-`sudo mkdir /mnt/vlab-datastore`
+```sudo apt-get upgrade python```
 
-Now we can mount the GlusterFS remote storage in this directory by typing in 
+Once the correct version Python is installed on the client machine, we can proceed by installing **_pip_**, the package installer for Python, and **_virtualenv_**.
 
-`sudo mount -t glusterfs <<IP Address/HostName for the Gluster Master Server>>:volume1 /mnt/vlab-datastore`
+### Install pip (python package manager)
 
-To check whether glusterFS is mounted in the correct location, we can use the **_df_** command.
+```sudo apt-get install python-pip```
 
-Additionally, we can also login to one of the Gluster machines(say 128.238.66.30) and probe the other one by typing in
+### Install utils to create python virtual environments
 
-`sudo gluster peer probe <<IP Address>>` 
-
-#### Installing Python packages
-
-Before proceeding further, check which version of Python is installed on the client machine. Vital is built using Python 2.7. so for any older versions, we need to update Python. This can be done by 
-
-`sudo apt-get upgrade python`
-
-Once the correct version Python is installed on the client machine we can proceed by installing **_pip_**, the package installer for Python, and **_virtualenv_**.
-
-To install pip, use
-
-`sudo apt-get install python-pip`
-
-Now we can use pip to install virtualenv and the virtualenv wrapper
-
-`pip install virtualenv virtualenvwrapper`
+```pip install virtualenv virtualenvwrapper```
 
 The virtualenv package enables the creation of an isolated Python virtual environment such that there is no conflict between the dependencies of different projects. The virtualenv wrapper is an additional set of commands that make working with virtualenv much easier. 
 
-For more information on virtualenv, click [Here](http://docs.python-guide.org/en/latest/dev/virtualenvs/)
+For more information on virtualenv, click [here](http://docs.python-guide.org/en/latest/dev/virtualenvs/)
 
-#### Updating Ubuntu terminal startup files
+### Updating Ubuntu terminal startup files
 
 To navigate to the Ubuntu terminal startup files you need to type in 
 
@@ -226,3 +199,55 @@ WantedBy=multi-user.target
 ```
 
 Finally, restart the apache2 service `sudo systemctl restart vital_listen_xen_stats apache2` on the **web server** to pick up the updated changes.
+
+<details>
+
+<summary> DEPRECATED: Set up VLAN </summary>
+
+**Note: Bridge and bond creation is handled with `netplan` in newer Ubuntu versions (>22.04).**
+
+Once `vlan` is installed, we need to configure the network interfaces. In order to do this, we need to navigate to the file `/etc/network/interfaces` and update the file to support Vital installation.
+
+```
+auto eth2
+
+iface eth2 inet manual
+        bond-master bond0
+
+auto bond0
+iface bond0 inet static
+        address <<Internal IP Address for the Xen Server>>
+        netmask <<Internal Netmask for the Xen Server>>
+        gateway <<Internal Gateway Address for the Xen Server>>
+        dns-nameservers 8.8.8.8
+        bond-mode active-backup
+        bond-miimon 100
+        bond-slaves none
+```
+
+Here, we create a bond that is attached to the eth2 with the bond being the master. For more information please visit [VLAN Wiki](https://wiki.archlinux.org/index.php/VLAN).
+
+</details>
+
+<details>
+<summary> DEPRECATED: Install GlusterFS client </summary>
+
+First, install the GlusterFS client application by typing in
+
+`sudo apt-get install glusterfs-client`
+
+After the installation is complete, we need to create a mount point where we will mount the remote storage volume on the client computer. This is done by creating a new directory called **_vlab-datastore_** inside the existing `/mnt` directory. 
+
+`sudo mkdir /mnt/vlab-datastore`
+
+Now we can mount the GlusterFS remote storage in this directory by typing in 
+
+`sudo mount -t glusterfs <<IP Address/HostName for the Gluster Master Server>>:volume1 /mnt/vlab-datastore`
+
+To check whether glusterFS is mounted in the correct location, we can use the **_df_** command.
+
+Additionally, we can also login to one of the Gluster machines(say 128.238.66.30) and probe the other one by typing in
+
+`sudo gluster peer probe <<IP Address>>` 
+
+</details>
