@@ -73,7 +73,7 @@ After installing the Xen-hypervisor, the bridge-utils package needs to be instal
 Navigate to `/etc/hosts` and update entries for all Vital related hosts.
 
 
-## Install python packages
+## Set up python and virtual environment
 
 ### Upgrade python (if required)
 
@@ -81,31 +81,28 @@ Before proceeding further, check which version of Python is installed on the cli
 
 ```sudo apt-get upgrade python```
 
-Once the correct version Python is installed on the client machine, we can proceed by installing **_pip_**, the package installer for Python, and **_virtualenv_**.
-
 ### Install pip (python package manager)
 
-```sudo apt-get install python-pip```
-
-### Install utils to create python virtual environments
-
-```pip install virtualenv virtualenvwrapper```
-
-The virtualenv package enables the creation of an isolated Python virtual environment such that there is no conflict between the dependencies of different projects. The virtualenv wrapper is an additional set of commands that make working with virtualenv much easier. 
-
-For more information on virtualenv, click [here](http://docs.python-guide.org/en/latest/dev/virtualenvs/)
-
-### Updating Ubuntu terminal startup files
-
-To navigate to the Ubuntu terminal startup files you need to type in 
-
-`vi /root/.bashrc`
-
-We need to update the .bashrc file by adding in the following lines of code at the very end.
 ```
-    export WORKON_HOME=~/.virtualenvs
-    source /usr/local/bin/virtualenvwrapper.sh
+sudo apt-get install python3-pip
 ```
+
+### Install packages to create python virtual environments
+
+The virtualenv package enables the creation of an isolated Python virtual environment such that there is no conflict between the dependencies of different projects. The virtualenv wrapper is an additional set of commands that make working with virtualenv much easier. For more information on virtualenv, click [here](http://docs.python-guide.org/en/latest/dev/virtualenvs/).
+
+```
+pip3 install virtualenv virtualenvwrapper
+```
+
+#### Set environment variables in `.bashrc`
+
+Update `/root/.bashrc` file by adding in the following lines of code at the very end:
+```
+export WORKON_HOME=~/.virtualenvs
+source /usr/local/bin/virtualenvwrapper.sh
+```
+
 After editing the file, run it by using the below command. This will update the bash profile to work with the virtualenvwrapper.
 
 `source ~/.bashrc`
@@ -114,53 +111,69 @@ Now we are ready to create the Vital virtual environment on Xen.
 
 #### Creating the Vital virtual environment
 
-Create a virtual environment called **_Vital_** inside the `/home/vital/` directory. To create a virtual environment we use the command  __(Maybe this need to be updated. Check)__
+Create a new virtual environment to install required packages for Vital:
 
-`mkvirtualenv vital`
+```
+mkvirtualenv vital
+```
 
-This command will create a virtual environment called **_vital_** inside the **_~/.virtualenvs/_** directory. To start working on this virtual environment we can simply type in 
+This command will create a virtual environment called `vital` inside `/root/.virtualenvs/`.
 
-`workon vital`
+To source the created virtual environment, use
 
-Next, type in 
+```
+workon vital
+```
 
-`pip install psycopg2==2.7.5 pyxs pyzmq`
+#### Install packages
 
-This command installs a Python package called **_psycopg_** which is a PostgreSQL database adapter. 
+```
+# build dependencies for psycopg (check list at https://www.psycopg.org/docs/install.html#build-prerequisites)
+apt install libpq-dev
+```
 
-We can use the command `deactivate` to exit from this virtual environment. 
+#### Download source code for Xen API
 
-To know about additional functionalities inside the virtual environment, click [Here](http://docs.python-guide.org/en/latest/dev/virtualenvs/)
+First create a new user named `vital` and give it sudo permissions, then login as the user
 
-#### Install Git, download Xen-API Code and give access
+```
+useradd -m vital           # -m creates the user's home directory "/home/vital"
+usermod -aG sudo vital
+```
 
-First create a vlab user and give it sudo permissions, then login as the vlab user
+Install `git` if not already available:
+
+```
+sudo apt install git
+```
 
 Then, create the following directory structure
 
-`mkdir log source`
+```
+mkdir log source
+cd source
+```
 
-Then, install Git by typing in 
+Clone the xen-api git repo in the source directory and install required packages
 
-`sudo apt-get install git`
+```
+git clone https://github.com/vital2/xen-api
+pip install -r requirements.txt
+```
 
-Change to the source directory and then clone the git repository for Xen-API
+Provide execute access to `scripts` (verify with `ls -l`):
 
-`git clone https://github.com/vital2/xen-api`
+```
+chmod +x scripts
+```
 
-A Xen-API directory is created in the 
+#### Create and update config.ini
 
-Inside this directory is another directory named **_scripts_**. Execution access has to be provided for all the files inside this directory. We can do this by using the command **_chmod_** with the proper arguments.
+- Copy `config.ini` from an existing active xen server to `/home/vital`.
 
-`chmod +x scripts`
+- Update the IP address of the machine is the set to the address of the machine, the IP Address of the SFTP servers being used.
 
-To check whether proper access is granted to the folder, use `ls -l`
-
-#### Updating config.ini file
-
-Verify the IP address of the machine is the set to the address of the machine, the IP Address of the SFTP servers being used.
-
-Update the IP address of the created Xen Machines in the `/etc/host`, `/<<vlab_user_home>>/config.ini` files of the web server and the Xen Machines.
+- Update the IP address of the created Xen Machines in the `/etc/host`, `/<<vlab_user_home>>/config.ini` files of the web server and the Xen Machines.
 
 #### Giving Xen access to the database
 
